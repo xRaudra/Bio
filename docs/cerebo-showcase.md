@@ -48,3 +48,4 @@ Install the repository dependencies with `npm ci`, then run `npm run build` and 
 - The verification uses desktop Chromium with mobile-sized touch emulation. Individual physical mobile GPUs and Safari/Firefox performance were not measured.
   
 Detailed machine-readable results are in `docs/qa/cerebo/`.
+`nThe loading regression test delays an unrelated homepage image by 15 seconds and verifies that the showcase mounts before that request completes.

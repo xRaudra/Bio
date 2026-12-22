@@ -155,6 +155,13 @@ function mount() {
   observer.observe(root, { childList: true, subtree: true });
 }
 
-// Mount after the existing page's asynchronous hydration, not into its SSR tree.
-if (document.readyState === 'complete') requestAnimationFrame(() => requestAnimationFrame(mount));
-else window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(mount)), { once: true });
+// The main Framer module signals when it has executed. This avoids waiting
+// for all page images and other unrelated resources, while keeping the new
+// section out of the server-rendered tree during initial hydration.
+function mountWhenRuntimeReady() {
+  const schedule = () => requestAnimationFrame(() => requestAnimationFrame(mount));
+  if (window.__bioFramerReady || document.readyState === 'complete') schedule();
+  else window.addEventListener('bio:framer-ready', schedule, { once: true });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountWhenRuntimeReady, { once: true });
+else mountWhenRuntimeReady();

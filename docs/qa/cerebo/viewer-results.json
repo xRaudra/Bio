@@ -7,24 +7,25 @@
     "external": [],
     "assetHits": 1,
     "consoleErrors": [],
+    "mountedBeforeUnrelatedImage": true,
     "viewer": {
       "initial": {
-        "yaw": -0.00983,
+        "yaw": -0.00979,
         "distance": 0.366961,
         "azimuth": -0.71826,
-        "frames": 36,
+        "frames": 30,
         "triangles": 215110,
         "drawCalls": 46,
         "dpr": 1
       },
-      "scrolled": 0.00343,
+      "scrolled": 0.01633,
       "rotatedAzimuth": -0.49826,
       "zoomIn": 0.300908,
       "zoomOut": 0.367108,
-      "rotationImageDifference": 3.5438425925925925,
+      "rotationImageDifference": 3.5250694444444446,
       "initiallyFetched": 0
     },
-    "dragAzimuthChange": 0.75982,
+    "dragAzimuthChange": 0.7592599999999999,
     "keyboardOrbit": true,
     "responsiveResize": true,
     "overflow": {
@@ -43,22 +44,22 @@
     "consoleErrors": [],
     "viewer": {
       "initial": {
-        "yaw": -0.01151,
+        "yaw": -0.0111,
         "distance": 0.366961,
         "azimuth": -0.71826,
-        "frames": 46,
+        "frames": 20,
         "triangles": 215110,
         "drawCalls": 46,
         "dpr": 1
       },
-      "scrolled": 0.01262,
+      "scrolled": 0.01266,
       "rotatedAzimuth": -0.49826,
       "zoomIn": 0.300908,
       "zoomOut": 0.367108,
-      "rotationImageDifference": 2.8676041666666667,
+      "rotationImageDifference": 2.867355324074074,
       "initiallyFetched": 0
     },
-    "dragAzimuthChange": 0.7868799999999999,
+    "dragAzimuthChange": 0.78724,
     "keyboardOrbit": true,
     "overflow": {
       "viewport": 768,
@@ -76,22 +77,22 @@
     "consoleErrors": [],
     "viewer": {
       "initial": {
-        "yaw": -0.01193,
+        "yaw": -0.01241,
         "distance": 0.373633,
         "azimuth": -0.71826,
-        "frames": 17,
+        "frames": 35,
         "triangles": 215110,
         "drawCalls": 46,
         "dpr": 1.25
       },
-      "scrolled": 0.0129,
+      "scrolled": 0.01291,
       "rotatedAzimuth": -0.49826,
       "zoomIn": 0.306379,
       "zoomOut": 0.373783,
-      "rotationImageDifference": 3.7890625,
+      "rotationImageDifference": 3.7913425925925925,
       "initiallyFetched": 0
     },
-    "dragAzimuthChange": 0.84635,
+    "dragAzimuthChange": 0.8465900000000001,
     "keyboardOrbit": true,
     "overflow": {
       "viewport": 390,
@@ -140,7 +141,7 @@
     "external": [],
     "assetHits": 0,
     "consoleErrors": [
-      "Error: WebGL not supported\n    at new j (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:1:8193)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:128:6715\n    at gs (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:22075)\n    at rc (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:39637)\n    at Hs (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:33994)\n    at ra (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:6:2685)\n    at nc (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:38545)\n    at tc (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:37545)\n    at Ls (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:33106)\n    at wt (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:1:10651)",
+      "Error: WebGL not supported\n    at new j (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:1:8193)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:128:6715\n    at gs (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:22075)\n    at rc (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:39637)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:8:37986\n    at wt (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:1:10651)\n    at MessagePort.Et (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/react.CNKaugwk.mjs:1:11006)",
       "A code component crashed while rendering due to the error above. To find and fix it, open the project in the editor → open Quick Actions (press Cmd+K or Ctrl+K) → paste this: code-crash:gkudb4Dk9:QMiT__vX7 → click “Show Layer”. \n    at Z (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:128:6563)\n    at X (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:128:6369)\n    at div\n    at K (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/AnimatedLiquidBackground_Prod.DMf8U7Km.mjs:128:1451)\n    at tC (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1031:716)\n    at Suspense\n    at ml (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:70021)\n    at bl (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:70685)\n    at yl (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:70547)\n    at Cl (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:70956)\n    at cf (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:72182)\n    at na (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:23544)\n    at div\n    at c (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:5742)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1031:1471\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1024:32229\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1024:32042\n    at div\n    at div\n    at div\n    at header\n    at main\n    at div\n    at c (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:5742)\n    at cf (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:72182)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/phbuUY6eNeO04eam6DXAI-DfOEmop6IzW44ptXxqAlE.DmuQ284P.mjs:4:57090\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:112:34587\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:3:757\n    at div\n    at c (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:5742)\n    at cf (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:72182)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/script_main.DiA0SeUP.mjs:28:67390\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:112:34587\n    at kr (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/script_main.DiA0SeUP.mjs:28:76141)\n    at vd (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:51:6131)\n    at lv (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:112:6184)\n    at Suspense\n    at ml (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:70021)\n    at XS (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1024:32329)\n    at qu (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:89230)\n    at Ar (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:7161)\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1031:2511\n    at http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:112:34587\n    at Ot (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:3:2957)\n    at _d (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:51:2003)\n    at Xu (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:90086)\n    at zw (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1031:17060)\n    at vn (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:7:9152)\n    at oa (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/motion.Cdwpmkjz.mjs:9:1423)\n    at br (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:49:6495)\n    at Od (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:51:7396)\n    at DC (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:1031:6145)\n    at Bn (http://127.0.0.1:4190/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/framer.CEbmQ9nX.mjs:7:14043)"
     ],
     "fallback": true,

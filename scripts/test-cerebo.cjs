@@ -28,11 +28,24 @@ async function check(browser, width, mode = 'normal') {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(base)) result.external.push(request.url());
   });
   page.on('console', message => { if (message.type() === 'error') result.consoleErrors.push(message.text()); });
+  const delayedImage = { requested: false, released: false };
+  if (width === 1440 && mode === 'normal' && !process.env.REPLICA_URL) {
+    await page.route('**/images/QbwCMwB20SHY9eXU2NeR2HA.png*', async route => {
+      delayedImage.requested = true;
+      await new Promise(resolve => setTimeout(resolve, 15000));
+      await route.continue();
+      delayedImage.released = true;
+    });
+  }
   try {
-    await page.goto(base, { waitUntil: 'load', timeout: 90000 });
+    await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await page.evaluate(() => document.fonts.ready);
     const section = page.locator('#cerebo-showcase');
     await section.waitFor({ state: 'visible' });
+    if (width === 1440 && mode === 'normal' && !process.env.REPLICA_URL) {
+      result.mountedBeforeUnrelatedImage = delayedImage.requested && !delayedImage.released;
+      assert.equal(result.mountedBeforeUnrelatedImage, true, 'Showcase must mount without waiting for unrelated page imagery');
+    }
     assert.equal(await section.count(), 1);
     assert.equal(await section.evaluate(element => element.previousElementSibling?.dataset.framerName), 'Hero');
     assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /Your smart AI assist in pocket/);
