@@ -1,0 +1,101 @@
+{
+  "weightedScore": 9.94592020929773,
+  "criteria": [
+    {
+      "name": "Layout, dimensions and spacing",
+      "weight": 0.15,
+      "score": 10.0,
+      "evidence": "72/72 headings match text and measured geometry within 1.5 px, 8/8 document heights match"
+    },
+    {
+      "name": "Original assets and illustrations",
+      "weight": 0.15,
+      "score": 10.0,
+      "evidence": "8/8 offline production runs have zero blocked external assets, HTTP errors or broken visible images"
+    },
+    {
+      "name": "Backgrounds, gradients and visual effects",
+      "weight": 0.15,
+      "score": 9.94721296358833,
+      "evidence": "Mean settled hero SSIM 0.994721 across eight widths"
+    },
+    {
+      "name": "Animation accuracy and timing",
+      "weight": 0.15,
+      "score": 9.969273245484509,
+      "evidence": "Mean SSIM 0.996927 across twelve virtual-clock entrance frames"
+    },
+    {
+      "name": "Typography and colors",
+      "weight": 0.1,
+      "score": 10.0,
+      "evidence": "72/72 sampled headings match computed font, size, weight and foreground color"
+    },
+    {
+      "name": "Scroll-triggered effects",
+      "weight": 0.1,
+      "score": 9.783657868067571,
+      "evidence": "Mean full-page SSIM 0.989449; six synchronized scroll frames mean SSIM 0.967283"
+    },
+    {
+      "name": "Hover effects and interactions",
+      "weight": 0.1,
+      "score": 9.800814911300467,
+      "evidence": "8/8 functional checks, mean interaction screenshot SSIM 0.960163"
+    },
+    {
+      "name": "Responsive behavior",
+      "weight": 0.1,
+      "score": 10.0,
+      "evidence": "8/8 production widths pass and prohibit horizontal scrolling; 8/8 page heights match"
+    }
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "weightedLowerBound": 1.4812065133062164
+    },
+    {
+      "iteration": 2,
+      "weightedLowerBound": 6.746830895106734
+    },
+    {
+      "iteration": 3,
+      "score": 9.94592020929773
+    }
+  ],
+  "functionalChecks": [
+    [
+      "1440px cookie dismissed",
+      true
+    ],
+    [
+      "1440px pricing monthly and yearly values",
+      true
+    ],
+    [
+      "1440px FAQ expanded",
+      true
+    ],
+    [
+      "Desktop Features link destination",
+      true
+    ],
+    [
+      "390px cookie dismissed",
+      true
+    ],
+    [
+      "390px pricing monthly and yearly values",
+      true
+    ],
+    [
+      "390px FAQ expanded",
+      true
+    ],
+    [
+      "Mobile navigation opened",
+      true
+    ]
+  ]
+}

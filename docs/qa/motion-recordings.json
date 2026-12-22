@@ -1,0 +1,26 @@
+[
+  {
+    "label": "reference",
+    "width": 1440,
+    "frames": 94,
+    "durationSeconds": 11.006598949432373
+  },
+  {
+    "label": "replica",
+    "width": 1440,
+    "frames": 175,
+    "durationSeconds": 9.541306972503662
+  },
+  {
+    "label": "reference",
+    "width": 390,
+    "frames": 191,
+    "durationSeconds": 7.805249929428101
+  },
+  {
+    "label": "replica",
+    "width": 390,
+    "frames": 203,
+    "durationSeconds": 6.715482950210571
+  }
+]

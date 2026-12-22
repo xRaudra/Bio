@@ -19,6 +19,10 @@ The build uses the authorized published HTML and component runtime directly to r
 
 The source itself retains the Framer breakpoints, component variants, responsive image attributes, and typography. In the measured desktop reference the main heading is 72 px Inter Display and section headings are 48 px Inter Display. In the 390 px mobile reference the corresponding sizes are 40 px and 32 px. The original sometimes permits horizontal content outside the viewport during motion, so the replica adds a document-level horizontal clipping rule to prevent user-visible sideways scrolling.
 
+The published breakpoint configuration uses a desktop minimum width of 1200 px, tablet widths from 810 through 1199 px, and mobile widths below 810 px. A second group uses the same boundaries with fractional upper limits of 1199.98 and 809.98 px.
+
+The original serialized entrance-animation configuration includes a 400 ms opacity and vertical translation tween (from -60 px to 0 with curve `[0.44, 0, 0.56, 1]`), opposed horizontal translations of 140 px over five seconds with curve `[0.12, 0.23, 0.5, 1]`, and a scale/opacity entrance with a 1.6 second delay and one-second duration. The complete captured configuration, including breakpoint-specific variants, is available in `docs/qa/appear-animations.json`. CDP computed-style snapshots supplement it with live layout, transforms, animation/transition properties, and paint ordering.
+
 ## Verification methodology
 
 Playwright launches Chromium at the same viewport and device pixel ratio for both origins. The final static comparison allows fonts and entrance animations to settle, traverses the page to activate scroll-reveal effects, and captures the first viewport and complete page. The comparison calculates exact RGB pixel equality, mean absolute RGB error, and windowed luminance structural similarity (SSIM) over the common image area. Delta and alpha-blended overlays are produced as PNG images. The interaction program separately captures multiple nominal entrance times and exercises cookie dismissal, navigation, pricing, and FAQ controls.

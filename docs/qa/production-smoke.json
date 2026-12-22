@@ -1,0 +1,278 @@
+[
+  {
+    "width": 1920,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 1920,
+      "viewport": 1920
+    },
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 1440,
+      "viewport": 1440
+    },
+    "cookieDismissed": true,
+    "monthly": [
+      "$39.99",
+      "$69.99",
+      "$119.99"
+    ],
+    "yearly": [
+      "$59.99",
+      "$89.99",
+      "$179.99"
+    ],
+    "faqBefore": [
+      {
+        "name": "Question",
+        "height": 40,
+        "overflow": "visible"
+      },
+      {
+        "name": "Container",
+        "height": 72,
+        "overflow": "hidden"
+      },
+      {
+        "name": "Big Closed",
+        "height": 88,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 88,
+        "overflow": "visible"
+      },
+      {
+        "name": "Faq Group",
+        "height": 546.40625,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 546.40625,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 0,
+        "overflow": "visible"
+      }
+    ],
+    "faqAfter": [
+      {
+        "name": "Question",
+        "height": 40,
+        "overflow": "visible"
+      },
+      {
+        "name": "Container",
+        "height": 244,
+        "overflow": "hidden"
+      },
+      {
+        "name": "Big Open",
+        "height": 260,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 260,
+        "overflow": "visible"
+      },
+      {
+        "name": "Faq Group",
+        "height": 718.40625,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 718.40625,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 0,
+        "overflow": "visible"
+      }
+    ],
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 1024,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 1024,
+      "viewport": 1024
+    },
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 768,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 768,
+      "viewport": 768
+    },
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 430,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 430,
+      "viewport": 430
+    },
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    "cookieDismissed": true,
+    "menuBefore": false,
+    "menuAfter": true,
+    "monthly": [
+      "$39.99",
+      "$69.99",
+      "$119.99"
+    ],
+    "yearly": [
+      "$59.99",
+      "$89.99",
+      "$179.99"
+    ],
+    "faqBefore": [
+      {
+        "name": "Question",
+        "height": 44.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": "Container",
+        "height": 76.8125,
+        "overflow": "hidden"
+      },
+      {
+        "name": "Small Closed",
+        "height": 92.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 92.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": "Faq Group",
+        "height": 582.46875,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 582.46875,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 0,
+        "overflow": "visible"
+      }
+    ],
+    "faqAfter": [
+      {
+        "name": "Question",
+        "height": 44.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": "Container",
+        "height": 306.8125,
+        "overflow": "hidden"
+      },
+      {
+        "name": "Small Open",
+        "height": 322.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 322.8125,
+        "overflow": "visible"
+      },
+      {
+        "name": "Faq Group",
+        "height": 812.46875,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 812.46875,
+        "overflow": "visible"
+      },
+      {
+        "name": null,
+        "height": 0,
+        "overflow": "visible"
+      }
+    ],
+    "broken": [],
+    "pass": true
+  },
+  {
+    "width": 375,
+    "errors": [],
+    "blocked": [],
+    "httpErrors": [],
+    "overflow": {
+      "x": 0,
+      "width": 375,
+      "viewport": 375
+    },
+    "broken": [],
+    "pass": true
+  }
+]

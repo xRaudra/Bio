@@ -2,6 +2,10 @@ node_modules/
 dist/
 evidence/
 evidence-interactions/
+evidence-motion/
+evidence-smoke/
+evidence-synchronized/
+evidence-dom/
 .DS_Store
 .env*
 !.env.example

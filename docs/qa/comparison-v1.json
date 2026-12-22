@@ -1,0 +1,2174 @@
+[
+  {
+    "width": 1440,
+    "original": {
+      "dimensions": {
+        "width": 1440,
+        "height": 13131,
+        "viewport": 1440,
+        "fonts": [
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "Plus Jakarta Sans Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Display Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "text": "Your smart AI assist in pocket",
+          "x": 44,
+          "y": 287,
+          "width": 480,
+          "height": 237.609375,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "72px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unlock the Power of Gen AI",
+          "x": 120,
+          "y": 1930,
+          "width": 460.796875,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unmatched and Adaptive AI Intelligence",
+          "x": 440,
+          "y": 3512.375,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Empowering Every User",
+          "x": 635,
+          "y": 5418.00390625,
+          "width": 170,
+          "height": 62.40625,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Integrate and Automate with Ease",
+          "x": 440,
+          "y": 7079.96875,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Users Share Their Geni AI Success",
+          "x": 440,
+          "y": 7792.78125,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Innovative Pricing for Modern Needs",
+          "x": 440,
+          "y": 9905.59375,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Answers to Your Top Questions",
+          "x": 120,
+          "y": 11141,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Start Your Geni AI Journey Today",
+          "x": 562.671875,
+          "y": 11851.40625,
+          "width": 442.328125,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "brokenImages": []
+    },
+    "replica": {
+      "dimensions": {
+        "width": 1440,
+        "height": 13131,
+        "viewport": 1440,
+        "fonts": [
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "Plus Jakarta Sans Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Display Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "text": "Your smart AI assist in pocket",
+          "x": 44,
+          "y": 287,
+          "width": 480,
+          "height": 237.609375,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "72px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unlock the Power of Gen AI",
+          "x": 120,
+          "y": 1930,
+          "width": 460.796875,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unmatched and Adaptive AI Intelligence",
+          "x": 440,
+          "y": 3512.375,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Empowering Every User",
+          "x": 635,
+          "y": 5418.00390625,
+          "width": 170,
+          "height": 62.40625,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Integrate and Automate with Ease",
+          "x": 440,
+          "y": 7079.96875,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Users Share Their Geni AI Success",
+          "x": 440,
+          "y": 7792.78125,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Innovative Pricing for Modern Needs",
+          "x": 440,
+          "y": 9905.59375,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Answers to Your Top Questions",
+          "x": 120,
+          "y": 11141,
+          "width": 560,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Start Your Geni AI Journey Today",
+          "x": 562.671875,
+          "y": 11851.40625,
+          "width": 442.328125,
+          "height": 124.8125,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "48px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "errors": [
+        "Failed to fetch dynamically imported module: http://127.0.0.1:4173/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/PX9hIOIVM.Ho0bqYCk.mjs"
+      ],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:4173/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/PX9hIOIVM.Ho0bqYCk.mjs",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "brokenImages": []
+    },
+    "hero": {
+      "width": 1440,
+      "kind": "hero",
+      "reference": [
+        1440,
+        900
+      ],
+      "replica": [
+        1440,
+        900
+      ],
+      "exactPixelFraction": 0.41709953703703706,
+      "meanAbsoluteError": 3.0179611625514404,
+      "ssim": 0.9827175639995025
+    },
+    "full": {
+      "width": 1440,
+      "kind": "full",
+      "reference": [
+        1440,
+        13131
+      ],
+      "replica": [
+        1440,
+        13131
+      ],
+      "exactPixelFraction": 0.785943833083712,
+      "meanAbsoluteError": 0.5413247242177827,
+      "ssim": 0.9944221501819649
+    }
+  },
+  {
+    "width": 390,
+    "original": {
+      "dimensions": {
+        "width": 390,
+        "height": 17584,
+        "viewport": 390,
+        "fonts": [
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "Plus Jakarta Sans Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Display Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "text": "Your smart AI assist in pocket",
+          "x": 36,
+          "y": 210,
+          "width": 318,
+          "height": 88,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "40px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unlock the Power of Gen AI",
+          "x": 20,
+          "y": 1589,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unmatched and Adaptive AI Intelligence",
+          "x": 20,
+          "y": 4535.25,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Empowering Every User",
+          "x": 130,
+          "y": 7610.9140625,
+          "width": 130,
+          "height": 41.59375,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Integrate and Automate with Ease",
+          "x": 20,
+          "y": 9225.4375,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Users Share Their Geni AI Success",
+          "x": 20,
+          "y": 10061.96875,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Innovative Pricing for Modern Needs",
+          "x": 20,
+          "y": 12468.3125,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Answers to Your Top Questions",
+          "x": 20,
+          "y": 14824.109375,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Start Your Geni AI Journey Today",
+          "x": 52,
+          "y": 16052.890625,
+          "width": 286,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "errors": [],
+      "failures": [],
+      "brokenImages": []
+    },
+    "replica": {
+      "dimensions": {
+        "width": 390,
+        "height": 17584,
+        "viewport": 390,
+        "fonts": [
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Plus Jakarta Sans",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "400"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter",
+            "status": "unloaded",
+            "weight": "500"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "loaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "700"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter Display",
+            "status": "unloaded",
+            "weight": "600"
+          },
+          {
+            "family": "Inter",
+            "status": "loaded",
+            "weight": "400"
+          },
+          {
+            "family": "Plus Jakarta Sans Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          },
+          {
+            "family": "Inter Display Placeholder",
+            "status": "loaded",
+            "weight": "normal"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "text": "Your smart AI assist in pocket",
+          "x": 36,
+          "y": 210,
+          "width": 318,
+          "height": 88,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "40px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unlock the Power of Gen AI",
+          "x": 20,
+          "y": 1589,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Unmatched and Adaptive AI Intelligence",
+          "x": 20,
+          "y": 4535.25,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Empowering Every User",
+          "x": 130,
+          "y": 7610.9140625,
+          "width": 130,
+          "height": 41.59375,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Integrate and Automate with Ease",
+          "x": 20,
+          "y": 9225.4375,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Users Share Their Geni AI Success",
+          "x": 20,
+          "y": 10061.96875,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Innovative Pricing for Modern Needs",
+          "x": 20,
+          "y": 12468.3125,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Answers to Your Top Questions",
+          "x": 20,
+          "y": 14824.109375,
+          "width": 350,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        },
+        {
+          "text": "Start Your Geni AI Journey Today",
+          "x": 52,
+          "y": 16052.890625,
+          "width": 286,
+          "height": 83.1875,
+          "font": "\"Inter Display\", \"Inter Display Placeholder\", sans-serif",
+          "size": "32px",
+          "weight": "600",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "errors": [
+        "Failed to fetch dynamically imported module: http://127.0.0.1:4173/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/PX9hIOIVM.Ho0bqYCk.mjs"
+      ],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:4173/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/PX9hIOIVM.Ho0bqYCk.mjs",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "brokenImages": []
+    },
+    "hero": {
+      "width": 390,
+      "kind": "hero",
+      "reference": [
+        390,
+        900
+      ],
+      "replica": [
+        390,
+        900
+      ],
+      "exactPixelFraction": 0.3869002849002849,
+      "meanAbsoluteError": 6.5115251661918325,
+      "ssim": 0.9245074792766448
+    },
+    "full": {
+      "width": 390,
+      "kind": "full",
+      "reference": [
+        390,
+        17584
+      ],
+      "replica": [
+        390,
+        17584
+      ],
+      "exactPixelFraction": 0.6701889538274889,
+      "meanAbsoluteError": 0.5686961437359527,
+      "ssim": 0.9943923913535445
+    }
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "file": "reference-1440-entrance-0.png",
+    "ssim": 0.8702734208346109,
+    "meanAbsoluteError": 17.890914866255144
+  },
+  {
+    "file": "reference-1440-entrance-1600.png",
+    "ssim": 0.9878898745127345,
+    "meanAbsoluteError": 2.098040637860082
+  },
+  {
+    "file": "reference-1440-entrance-2400.png",
+    "ssim": 0.9939691376039269,
+    "meanAbsoluteError": 1.8083765432098766
+  },
+  {
+    "file": "reference-1440-entrance-400.png",
+    "ssim": 0.9416859565455257,
+    "meanAbsoluteError": 5.731056327160494
+  },
+  {
+    "file": "reference-1440-entrance-4000.png",
+    "ssim": 0.9945316741025738,
+    "meanAbsoluteError": 1.6336941872427984
+  },
+  {
+    "file": "reference-1440-entrance-800.png",
+    "ssim": 0.9667876645059527,
+    "meanAbsoluteError": 3.8329681069958847
+  },
+  {
+    "file": "reference-1440-faq.png",
+    "ssim": 0.9920426236745228,
+    "meanAbsoluteError": 0.6260007716049383
+  },
+  {
+    "file": "reference-1440-nav-hover.png",
+    "ssim": 0.9960574712921966,
+    "meanAbsoluteError": 1.118119598765432
+  },
+  {
+    "file": "reference-1440-pricing.png",
+    "ssim": 0.8024961782433596,
+    "meanAbsoluteError": 14.828664351851852
+  },
+  {
+    "file": "reference-390-entrance-0.png",
+    "ssim": 0.744283430069236,
+    "meanAbsoluteError": 24.523858499525165
+  },
+  {
+    "file": "reference-390-entrance-1600.png",
+    "ssim": 0.9171886407081161,
+    "meanAbsoluteError": 6.7802659069325735
+  },
+  {
+    "file": "reference-390-entrance-2400.png",
+    "ssim": 0.9560158255441273,
+    "meanAbsoluteError": 4.07384710351377
+  },
+  {
+    "file": "reference-390-entrance-400.png",
+    "ssim": 0.7125661743255876,
+    "meanAbsoluteError": 26.464084520417853
+  },
+  {
+    "file": "reference-390-entrance-4000.png",
+    "ssim": 0.9805427400651396,
+    "meanAbsoluteError": 3.1638850902184235
+  },
+  {
+    "file": "reference-390-entrance-800.png",
+    "ssim": 0.8621210391715503,
+    "meanAbsoluteError": 10.095539411206078
+  },
+  {
+    "file": "reference-390-faq.png",
+    "ssim": 0.9779337400369446,
+    "meanAbsoluteError": 1.4053428300094968
+  },
+  {
+    "file": "reference-390-mobile-menu.png",
+    "ssim": 0.9938007622612379,
+    "meanAbsoluteError": 1.3854871794871795
+  },
+  {
+    "file": "reference-390-pricing.png",
+    "ssim": 0.9986471180522973,
+    "meanAbsoluteError": 0.15598765432098766
+  }
+]

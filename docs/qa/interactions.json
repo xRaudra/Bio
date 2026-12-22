@@ -1,0 +1,5210 @@
+[
+  {
+    "width": 1440,
+    "label": "reference",
+    "errors": [],
+    "events": [
+      {
+        "name": "entrance-0",
+        "elapsedMs": 24.693199999999706,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.999263
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-400",
+        "elapsedMs": 1774.9717,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-800",
+        "elapsedMs": 2439.550500000001,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-1600",
+        "elapsedMs": 2914.6286,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-2400",
+        "elapsedMs": 3464.0697,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-4000",
+        "elapsedMs": 4198.607,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "cookie-dismiss",
+        "visible": true
+      },
+      {
+        "name": "features-navigation",
+        "pathname": "/features",
+        "url": "https://geniai.framer.website/features"
+      },
+      {
+        "name": "pricing-before",
+        "state": {
+          "scroll": 9810,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "pricing-after",
+        "state": {
+          "scroll": 9277,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "matrix(0.99937, 0, 0, 1, -0.0309129, 0)",
+              "height": 44.8,
+              "width": 98.15
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "matrix(0.999353, 0, 0, 1, -0.0318587, 0)",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "matrix(0.999261, 0, 0, 1, -0.0396548, 0)",
+              "height": 44.8,
+              "width": 107.31
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-before",
+        "state": {
+          "scroll": 10757,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.14
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 107.34
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-after",
+        "state": {
+          "scroll": 10757,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "1",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.14
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 107.34
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "label": "replica",
+    "errors": [],
+    "events": [
+      {
+        "name": "entrance-0",
+        "elapsedMs": 1.7056000000011409,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-400",
+        "elapsedMs": 626.8025999999991,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.120386,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-800",
+        "elapsedMs": 1620.553899999999,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-1600",
+        "elapsedMs": 2575.2113000000027,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-2400",
+        "elapsedMs": 3285.5126999999993,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-4000",
+        "elapsedMs": 4009.1520999999993,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "cookie-dismiss",
+        "visible": true
+      },
+      {
+        "name": "features-navigation",
+        "pathname": "/features",
+        "url": "https://geniai.framer.website/features"
+      },
+      {
+        "name": "pricing-before",
+        "state": {
+          "scroll": 9810,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.83
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.61
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 102.59
+            }
+          ]
+        }
+      },
+      {
+        "name": "pricing-after",
+        "state": {
+          "scroll": 9715,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.14
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 107.34
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-before",
+        "state": {
+          "scroll": 10757,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.14
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 107.34
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-after",
+        "state": {
+          "scroll": 10757,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 237.61,
+            "width": 480
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 50.41,
+              "width": 500
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 40,
+              "width": 500
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "1",
+              "transform": "none",
+              "height": 144,
+              "width": 500
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 96,
+              "width": 500
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 120,
+              "width": 500
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.14
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 98.53
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.8,
+              "width": 107.34
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "label": "reference",
+    "errors": [],
+    "events": [
+      {
+        "name": "entrance-0",
+        "elapsedMs": 22.44670000000042,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.863734,
+            0.795511,
+            0.713575,
+            0.617865,
+            0.508261,
+            0.384587
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-400",
+        "elapsedMs": 579.257399999995,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-800",
+        "elapsedMs": 1031.4047999999966,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-1600",
+        "elapsedMs": 1608.979299999999,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-2400",
+        "elapsedMs": 2411.466999999997,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-4000",
+        "elapsedMs": 4009.5757000000012,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "cookie-dismiss",
+        "visible": true
+      },
+      {
+        "name": "mobile-navigation-candidates",
+        "candidates": [
+          {
+            "name": "Menu",
+            "role": null,
+            "tag": "DIV",
+            "text": ""
+          },
+          {
+            "name": "Navigation",
+            "role": null,
+            "tag": "DIV",
+            "text": "NavigationHomeAboutFeaturesContact"
+          }
+        ]
+      },
+      {
+        "name": "mobile-open-menu",
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        },
+        "links": [
+          "",
+          "About",
+          "Features",
+          "Pricing",
+          "Changelog",
+          "Contact",
+          "Get Started",
+          "Get Started",
+          "Get Started",
+          "App Store",
+          "Google Play",
+          "Home",
+          "About",
+          "Features",
+          "Contact",
+          "Changelog",
+          "Privacy Policy",
+          "T & C",
+          "Pricing",
+          "404",
+          "Whatsapp",
+          "Facebook",
+          "Instagram",
+          "Designed by Jitu Raut @",
+          "Download",
+          "Create a free website with Framer, the website builder loved by startups, designers and agencies."
+        ]
+      },
+      {
+        "name": "pricing-before",
+        "state": {
+          "scroll": 12326,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "pricing-after",
+        "state": {
+          "scroll": 11791,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-before",
+        "state": {
+          "scroll": 14660,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-after",
+        "state": {
+          "scroll": 14660,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "1",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "label": "replica",
+    "errors": [],
+    "events": [
+      {
+        "name": "entrance-0",
+        "elapsedMs": 1.5896999999968102,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-400",
+        "elapsedMs": 457.3597999999911,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-800",
+        "elapsedMs": 1030.5342999999993,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            0.297412,
+            0.150447,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-1600",
+        "elapsedMs": 1611.7276999999885,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            0.999037,
+            0.986754,
+            0.960472,
+            0.920329,
+            0.866421
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-2400",
+        "elapsedMs": 2411.7981,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "entrance-4000",
+        "elapsedMs": 4013.9916999999987,
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "cookie-dismiss",
+        "visible": true
+      },
+      {
+        "name": "mobile-navigation-candidates",
+        "candidates": [
+          {
+            "name": "Menu",
+            "role": null,
+            "tag": "DIV",
+            "text": ""
+          },
+          {
+            "name": "Navigation",
+            "role": null,
+            "tag": "DIV",
+            "text": "NavigationHomeAboutFeaturesContact"
+          }
+        ]
+      },
+      {
+        "name": "mobile-open-menu",
+        "state": {
+          "scroll": 0,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        },
+        "links": [
+          "",
+          "About",
+          "Features",
+          "Pricing",
+          "Changelog",
+          "Contact",
+          "Get Started",
+          "Get Started",
+          "Get Started",
+          "App Store",
+          "Google Play",
+          "Home",
+          "About",
+          "Features",
+          "Contact",
+          "Changelog",
+          "Privacy Policy",
+          "T & C",
+          "Pricing",
+          "404",
+          "Whatsapp",
+          "Facebook",
+          "Instagram",
+          "Designed by Jitu Raut @",
+          "Download",
+          "Create a free website with Framer, the website builder loved by startups, designers and agencies."
+        ]
+      },
+      {
+        "name": "pricing-before",
+        "state": {
+          "scroll": 12326,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$39.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.95
+            },
+            {
+              "text": "$69.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.8
+            },
+            {
+              "text": "$119.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 70.55
+            }
+          ]
+        }
+      },
+      {
+        "name": "pricing-after",
+        "state": {
+          "scroll": 11791,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-before",
+        "state": {
+          "scroll": 14660,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "0",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      },
+      {
+        "name": "faq-after",
+        "state": {
+          "scroll": 14660,
+          "heading": {
+            "text": "Your smart AI assist in pocket",
+            "opacity": "1",
+            "transform": "none",
+            "height": 88,
+            "width": 318
+          },
+          "headingText": "Your smart AI assist in pocket",
+          "headingOpacity": 1,
+          "headingLeafOpacity": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "questions": [
+            {
+              "text": "What is Geni AI, and how can it help me?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "How does Geni AI generate content or images?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Can I integrate Geni AI with third-party apps? How does it work?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 67.22,
+              "width": 286
+            },
+            {
+              "text": "Is my data safe and secure when using Geni AI?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            },
+            {
+              "text": "Do I need technical skills to use Geni AI effectively?",
+              "opacity": "1",
+              "transform": "none",
+              "height": 44.81,
+              "width": 286
+            }
+          ],
+          "answers": [
+            {
+              "text": "Geni AI is an innovative AI-powered tool designed to enhance productivity and creativity. It helps u",
+              "opacity": "1",
+              "transform": "none",
+              "height": 210,
+              "width": 286
+            },
+            {
+              "text": "Geni AI leverages the advanced capabilities of OpenAI\u2019s state-of-the-art models. By analyzing the in",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Yes, Geni AI offers seamless integration with popular tools like Google Calendar, Slack, and other t",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            },
+            {
+              "text": "Absolutely. Geni AI prioritizes user privacy and security. Your data is encrypted using industry-sta",
+              "opacity": "0",
+              "transform": "none",
+              "height": 168,
+              "width": 286
+            },
+            {
+              "text": "Not at all! Geni AI is designed to be intuitive and user-friendly, making it accessible for everyone",
+              "opacity": "0",
+              "transform": "none",
+              "height": 147,
+              "width": 286
+            }
+          ],
+          "prices": [
+            {
+              "text": "$59.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.47
+            },
+            {
+              "text": "$89.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 67.73
+            },
+            {
+              "text": "$179.99",
+              "opacity": "1",
+              "transform": "none",
+              "height": 30.8,
+              "width": 73.81
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -9,7 +9,12 @@
     "preview": "node scripts/serve.mjs dist",
     "compare": "node scripts/compare.cjs",
     "test:interactions": "node scripts/interactions.cjs",
-    "compare:sections": "node scripts/section-screenshots.cjs"
+    "compare:sections": "node scripts/section-screenshots.cjs",
+    "compare:frames": "node scripts/frame-metrics.cjs",
+    "record:motion": "node scripts/record-motion.cjs",
+    "test:smoke": "node scripts/smoke.cjs",
+    "compare:synchronized-motion": "node scripts/synchronized-motion.cjs",
+    "audit:dom": "node scripts/audit-dom.cjs"
   },
   "devDependencies": {
     "playwright": "^1.58.0",

@@ -1,0 +1,146 @@
+[
+  {
+    "width": 1440,
+    "section": "Your smart AI assist in pocket",
+    "slug": "1440-01",
+    "start": 0,
+    "height": 1810,
+    "meanAbsoluteError": 0.3763330008184981
+  },
+  {
+    "width": 1440,
+    "section": "Unlock the Power of Gen AI",
+    "slug": "1440-02",
+    "start": 1810,
+    "height": 1582,
+    "meanAbsoluteError": 0.3273749531769443
+  },
+  {
+    "width": 1440,
+    "section": "Unmatched and Adaptive AI Intelligence",
+    "slug": "1440-03",
+    "start": 3392,
+    "height": 1906,
+    "meanAbsoluteError": 0.5462276777039369
+  },
+  {
+    "width": 1440,
+    "section": "Empowering Every User",
+    "slug": "1440-04",
+    "start": 5298,
+    "height": 1661,
+    "meanAbsoluteError": 0.2623152050304368
+  },
+  {
+    "width": 1440,
+    "section": "Integrate and Automate with Ease",
+    "slug": "1440-05",
+    "start": 6959,
+    "height": 713,
+    "meanAbsoluteError": 0.5950856449015636
+  },
+  {
+    "width": 1440,
+    "section": "Users Share Their Geni AI Success",
+    "slug": "1440-06",
+    "start": 7672,
+    "height": 2113,
+    "meanAbsoluteError": 0.47107642723177506
+  },
+  {
+    "width": 1440,
+    "section": "Innovative Pricing for Modern Needs",
+    "slug": "1440-07",
+    "start": 9785,
+    "height": 1236,
+    "meanAbsoluteError": 0.14750089895720964
+  },
+  {
+    "width": 1440,
+    "section": "Answers to Your Top Questions",
+    "slug": "1440-08",
+    "start": 11021,
+    "height": 710,
+    "meanAbsoluteError": 0.18396289775691185
+  },
+  {
+    "width": 1440,
+    "section": "Start Your Geni AI Journey Today",
+    "slug": "1440-09",
+    "start": 11731,
+    "height": 1400,
+    "meanAbsoluteError": 0.15285515873015873
+  },
+  {
+    "width": 390,
+    "section": "Your smart AI assist in pocket",
+    "slug": "390-01",
+    "start": 0,
+    "height": 1469,
+    "meanAbsoluteError": 0.3964520314418204
+  },
+  {
+    "width": 390,
+    "section": "Unlock the Power of Gen AI",
+    "slug": "390-02",
+    "start": 1469,
+    "height": 2946,
+    "meanAbsoluteError": 0.6418002680731805
+  },
+  {
+    "width": 390,
+    "section": "Unmatched and Adaptive AI Intelligence",
+    "slug": "390-03",
+    "start": 4415,
+    "height": 3075,
+    "meanAbsoluteError": 0.6177182961573205
+  },
+  {
+    "width": 390,
+    "section": "Empowering Every User",
+    "slug": "390-04",
+    "start": 7490,
+    "height": 1615,
+    "meanAbsoluteError": 0.1799195575666164
+  },
+  {
+    "width": 390,
+    "section": "Integrate and Automate with Ease",
+    "slug": "390-05",
+    "start": 9105,
+    "height": 836,
+    "meanAbsoluteError": 0.25577229787756106
+  },
+  {
+    "width": 390,
+    "section": "Users Share Their Geni AI Success",
+    "slug": "390-06",
+    "start": 9941,
+    "height": 2407,
+    "meanAbsoluteError": 0.31919685816653
+  },
+  {
+    "width": 390,
+    "section": "Innovative Pricing for Modern Needs",
+    "slug": "390-07",
+    "start": 12348,
+    "height": 2356,
+    "meanAbsoluteError": 0.24372397080376706
+  },
+  {
+    "width": 390,
+    "section": "Answers to Your Top Questions",
+    "slug": "390-08",
+    "start": 14704,
+    "height": 1228,
+    "meanAbsoluteError": 0.4714419944875971
+  },
+  {
+    "width": 390,
+    "section": "Start Your Geni AI Journey Today",
+    "slug": "390-09",
+    "start": 15932,
+    "height": 1652,
+    "meanAbsoluteError": 0.3743620785993667
+  }
+]

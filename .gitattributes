@@ -1,0 +1,2 @@
+site/vendor/** -text
+site/index.html -text

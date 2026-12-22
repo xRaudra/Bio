@@ -1,0 +1,30 @@
+[
+  {
+    "label": "reference",
+    "width": 1440,
+    "nodeCount": 2645,
+    "layoutCount": 2196,
+    "computedStyles": 52
+  },
+  {
+    "label": "replica",
+    "width": 1440,
+    "nodeCount": 2638,
+    "layoutCount": 2196,
+    "computedStyles": 52
+  },
+  {
+    "label": "reference",
+    "width": 390,
+    "nodeCount": 2283,
+    "layoutCount": 1880,
+    "computedStyles": 52
+  },
+  {
+    "label": "replica",
+    "width": 390,
+    "nodeCount": 2276,
+    "layoutCount": 1880,
+    "computedStyles": 52
+  }
+]
