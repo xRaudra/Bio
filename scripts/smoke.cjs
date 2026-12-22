@@ -58,8 +58,8 @@ async function inspectQuestion(question) {
           const cookie = page.locator('text=Okay').first();
           if (await onScreen(cookie)) { await cookie.click(); await page.waitForTimeout(1600); item.cookieDismissed = !await onScreen(cookie); assert.equal(item.cookieDismissed, true); }
           if (width === 390) {
-            const menu = page.locator('[data-framer-name="Menu"]:visible').first();
-            const link = page.locator('a[href="#features"]:visible').first();
+            const menu = page.locator('.bio-menu-toggle:visible').first();
+            const link = page.locator('.bio-nav a[href="#cerebo-showcase"]:visible').first();
             item.menuBefore = await onScreen(link);
             await menu.click(); await page.waitForTimeout(800);
             item.menuAfter = await onScreen(link);

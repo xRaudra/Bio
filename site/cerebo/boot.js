@@ -1,3 +1,4 @@
+import { mountNavigation } from './navigation.js';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -136,6 +137,7 @@ function initialize(section) {
 }
 
 function mount() {
+  mountNavigation();
   const section = renderShowcase();
   const root = document.getElementById('main');
   if (!root) return;
