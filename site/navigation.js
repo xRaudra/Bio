@@ -1,18 +1,72 @@
-// The scope is the homepage. Preserve the destination of links to the original
-// site's other pages without loading an unpublished local Framer route bundle.
-const referenceOrigin = 'https://geniai.framer.website';
-const externalRoutes = new Set(['/about', '/features', '/pricing', '/contact', '/changelog', '/404', '/policies/privacy-and-policy', '/policies/terms-and-conditions']);
+const sections = {
+  '#about': 'Empowering Every User',
+  '#features': 'Unlock the Power of Gen AI',
+  '#pricing': 'Innovative Pricing for Modern Needs',
+  '#contact': 'Start Your Geni AI Journey Today',
+  '#download': 'Start Your Geni AI Journey Today',
+};
 
-function externalizeLink(event) {
-  const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
-  if (!anchor) return;
-  const url = new URL(anchor.href, location.href);
-  if (![location.origin, referenceOrigin].includes(url.origin) || !externalRoutes.has(url.pathname)) return;
-  anchor.href = new URL(url.pathname + url.search + url.hash, referenceOrigin).href;
-  if (event.type === 'click') event.stopImmediatePropagation();
+const routeTargets = {
+  '/': '#main',
+  '/about': '#about',
+  '/features': '#features',
+  '/pricing': '#pricing',
+  '/contact': '#contact',
+};
+
+function localTarget(anchor) {
+  const href = anchor.getAttribute('href');
+  if (!href) return null;
+  if (href.startsWith('#')) return href;
+  const url = new URL(href, location.href);
+  if (url.origin === location.origin) return routeTargets[url.pathname] || '#unavailable';
+  if (/apple\.com|appstore\.com|googleplay\.com/.test(url.hostname)) return '#download';
+  if (/framer\.com/.test(url.hostname) && anchor.textContent.trim() === 'Get Started') return '#download';
+  return '#unavailable';
 }
 
-// Keep the browser's normal navigation and modifier-key behavior. Framer's
-// client-side router remains available for homepage-local actions.
-document.addEventListener('click', externalizeLink, true);
-document.addEventListener('contextmenu', externalizeLink, true);
+function normalizeLink(anchor) {
+  const target = localTarget(anchor);
+  if (!target) return;
+  if (anchor.getAttribute('href') !== target) anchor.setAttribute('href', target);
+  if (anchor.hasAttribute('target')) anchor.removeAttribute('target');
+  if (target === '#unavailable') anchor.setAttribute('aria-disabled', 'true');
+}
+
+function findSection(hash) {
+  const title = sections[hash];
+  if (!title) return document.getElementById(hash.slice(1));
+  return [...document.querySelectorAll('h1,h2')].find(heading =>
+    heading.textContent.trim() === title && heading.getBoundingClientRect().height > 0
+  );
+}
+
+function activate(event) {
+  const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (!anchor) return;
+  normalizeLink(anchor);
+  const hash = anchor.getAttribute('href');
+  if (!hash?.startsWith('#')) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (hash === '#unavailable') return;
+  const section = findSection(hash);
+  if (!section) return;
+  history.pushState(null, '', hash);
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function synchronizeLinks() {
+  document.querySelectorAll('a[href]').forEach(normalizeLink);
+}
+
+document.addEventListener('click', activate, true);
+document.addEventListener('auxclick', activate, true);
+document.addEventListener('contextmenu', event => {
+  const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+  if (anchor) normalizeLink(anchor);
+}, true);
+synchronizeLinks();
+new MutationObserver(synchronizeLinks).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+window.addEventListener('hashchange', () => findSection(location.hash)?.scrollIntoView());
+window.addEventListener('load', () => { if (location.hash) findSection(location.hash)?.scrollIntoView(); });

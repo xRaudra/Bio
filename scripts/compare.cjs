@@ -8,7 +8,7 @@ const reference = 'https://geniai.framer.website/';
 const output = path.resolve(process.env.EVIDENCE_DIR || 'evidence');
 const widths = (process.env.WIDTHS || '1920,1440,1280,1024,768,430,390,375').split(',').map(Number);
 const executablePath = process.env.CHROME_PATH || undefined;
-const local = 'http://127.0.0.1:4173/';
+const local = process.env.REPLICA_URL || 'http://127.0.0.1:4173/';
 
 async function capture(browser, width, url, prefix) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
@@ -78,7 +78,7 @@ async function compare(width, kind) {
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
-  const server = spawn(process.execPath, ['scripts/serve.mjs', 'site'], { stdio: 'ignore' });
+  const server = process.env.REPLICA_URL ? null : spawn(process.execPath, ['scripts/serve.mjs', 'site'], { stdio: 'ignore' });
   let browser;
   try {
     await new Promise(resolve => setTimeout(resolve, 1200));
@@ -95,5 +95,5 @@ async function compare(width, kind) {
       } catch (error) { report.push({ width, error: String(error) }); console.error(width, error); }
       await fs.writeFile(path.join(output, 'comparison.json'), JSON.stringify(report, null, 2));
     }
-  } finally { await browser?.close(); server.kill(); }
+  } finally { await browser?.close(); server?.kill(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

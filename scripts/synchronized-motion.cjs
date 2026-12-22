@@ -4,7 +4,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const output = path.resolve(process.env.EVIDENCE_DIR || 'evidence-synchronized');
-const local = 'http://127.0.0.1:4183/';
+const local = process.env.REPLICA_URL || 'http://127.0.0.1:4183/';
 const reference = 'https://geniai.framer.website/';
 
 async function capture(browser, width, url, label) {
@@ -43,7 +43,7 @@ async function capture(browser, width, url, label) {
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
-  const server = spawn(process.execPath, ['scripts/serve.mjs', 'site'], { stdio: 'ignore', env: { ...process.env, PORT: '4183' } });
+  const server = process.env.REPLICA_URL ? null : spawn(process.execPath, ['scripts/serve.mjs', 'site'], { stdio: 'ignore', env: { ...process.env, PORT: '4183' } });
   let browser;
   try {
     await new Promise(resolve => setTimeout(resolve, 1200));
@@ -55,5 +55,5 @@ async function capture(browser, width, url, label) {
       console.log(JSON.stringify(results.at(-1)));
       await fs.writeFile(path.join(output, 'synchronized.json'), JSON.stringify(results, null, 2));
     }
-  } finally { await browser?.close(); server.kill(); }
+  } finally { await browser?.close(); server?.kill(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

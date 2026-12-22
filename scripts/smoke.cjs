@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const output = path.resolve(process.env.EVIDENCE_DIR || 'evidence-smoke');
-const local = 'http://127.0.0.1:4182/';
+const local = process.env.REPLICA_URL || 'http://127.0.0.1:4182/';
 const widths = [1920, 1440, 1280, 1024, 768, 430, 390, 375];
 
 async function onScreen(locator) {
@@ -30,7 +30,7 @@ async function inspectQuestion(question) {
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
-  const server = spawn(process.execPath, ['scripts/serve.mjs', 'dist'], { stdio: 'ignore', env: { ...process.env, PORT: '4182' } });
+  const server = process.env.REPLICA_URL ? null : spawn(process.execPath, ['scripts/serve.mjs', 'dist'], { stdio: 'ignore', env: { ...process.env, PORT: '4182' } });
   let browser;
   const report = [];
   try {
@@ -59,7 +59,7 @@ async function inspectQuestion(question) {
           if (await onScreen(cookie)) { await cookie.click(); await page.waitForTimeout(1600); item.cookieDismissed = !await onScreen(cookie); assert.equal(item.cookieDismissed, true); }
           if (width === 390) {
             const menu = page.locator('[data-framer-name="Menu"]:visible').first();
-            const link = page.locator('a[href$="/features"]:visible').first();
+            const link = page.locator('a[href="#features"]:visible').first();
             item.menuBefore = await onScreen(link);
             await menu.click(); await page.waitForTimeout(800);
             item.menuAfter = await onScreen(link);
@@ -92,5 +92,5 @@ async function inspectQuestion(question) {
       console.log(JSON.stringify(item));
       await fs.writeFile(path.join(output, 'smoke.json'), JSON.stringify(report, null, 2));
     }
-  } finally { await browser?.close(); server.kill(); }
+  } finally { await browser?.close(); server?.kill(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
