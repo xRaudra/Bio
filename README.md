@@ -1,26 +1,31 @@
-# Bio — GeniAI homepage recreation
+# Bio — GeniAI homepage
 
-A Vercel-ready, responsive **homepage-only** recreation of the visual design and major interactions of [GeniAI](https://geniai.framer.website/).
+An independently hosted reconstruction of the authorized GeniAI homepage. The published Framer markup, runtime, original imagery, fonts and animations are localized under `site/`.
 
-## Quick start
-```bash
-npm install
+## Development and production
+
+```sh
+npm ci
 npm run dev
+npm run build
+npm run preview
 ```
 
-## Deploy on Vercel
-Import this GitHub repository in Vercel. Framework preset: **Vite**; build command `npm run build`; output directory `dist`. No environment variables required.
+The development and preview servers listen on `http://127.0.0.1:4173`. Set `PORT` to use another local port.
 
-## Included
-- Responsive hero with an animated gradient halo, phone mockup, floating chat badges and QR-style download panel
-- Sticky-looking navigation presentation and mobile hamburger menu
-- Scroll-reveal animations, hover effects, and pointer-responsive hero
-- Feature cards, AI capabilities, integrations, testimonials carousel
-- Monthly/yearly price toggle, accessible FAQ accordion
-- Download CTA, footer and section navigation
-- Reduced-motion accommodation
+## Vercel
 
-## Reference and limitations
-Reference: https://geniai.framer.website/ (homepage only). Public Framer-hosted imagery is referenced at original URLs, not copied into this repository. These assets require permission for republication, may be subject to external hosting rules, and can break if the source removes them. This is an independent HTML/CSS/JavaScript implementation, not exported Framer source. Some interactions, gradients and mockups are approximate, and dynamic store/checkout links are illustrative. QR motif is decorative, not a functioning QR code. Validate permission for each asset and replace external links with approved local copies before commercial launch.
+Import `xRaudra/Bio`, select the main branch and set the framework preset to Other. Use `npm run build` as the build command and `dist` as the output directory. The included `vercel.json` defines those values. No environment variables are needed. Deployment serves the homepage and its local assets from the generated static directory.
 
-The separate `Reverse-Engineering` repo was inspected for context and **not modified**; it is the REA binary/app/web analysis toolkit rather than a homepage frontend scaffold.
+## Source and QA
+
+- [`site/index.html`](site/index.html) contains the published homepage markup and styles.
+- [`site/vendor/`](site/vendor/) contains the original localized modules, image and font assets.
+- [`docs/technology.md`](docs/technology.md) describes the source layout and editing considerations.
+- [`docs/reverse-engineering.md`](docs/reverse-engineering.md) records REA and browser inspection evidence.
+- [`docs/asset-inventory.json`](docs/asset-inventory.json) records asset URLs, paths and checksums.
+- [`docs/quality-report.md`](docs/quality-report.md) contains the iteration log and measured quality assessment.
+
+Run `npx playwright install chromium` once if Chromium is not already installed, then `npm run compare`, `npm run test:interactions`, and `npm run compare:sections -- evidence`. Set `CHROME_PATH` to the path of an installed Chrome executable if desired. `WIDTHS` controls the visual comparison viewport list and `EVIDENCE_DIR` controls the location of screenshot artifacts.
+
+This repository covers the homepage only. Links to the original site's other pages lead to their original destinations. Changes to generated component markup may also require updating its associated hydrated component module. The initial implementation remains available in Git history.

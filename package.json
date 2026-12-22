@@ -4,11 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "dev": "node scripts/serve.mjs site",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "compare": "node scripts/compare.cjs",
+    "test:interactions": "node scripts/interactions.cjs",
+    "compare:sections": "node scripts/section-screenshots.cjs"
   },
   "devDependencies": {
-    "vite": "^6.2.6"
+    "playwright": "^1.58.0",
+    "sharp": "^0.34.5"
   }
 }
