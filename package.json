@@ -14,10 +14,15 @@
     "record:motion": "node scripts/record-motion.cjs",
     "test:smoke": "node scripts/smoke.cjs",
     "compare:synchronized-motion": "node scripts/synchronized-motion.cjs",
-    "audit:dom": "node scripts/audit-dom.cjs"
+    "audit:dom": "node scripts/audit-dom.cjs",
+    "test:cerebo": "node scripts/test-cerebo.cjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "playwright": "^1.58.0",
     "sharp": "^0.34.5"
+  },
+  "dependencies": {
+    "three": "0.188.0"
   }
 }

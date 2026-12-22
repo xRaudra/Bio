@@ -2,6 +2,8 @@
 
 An independently hosted reconstruction of the authorized GeniAI homepage. The published Framer markup, runtime, original imagery, fonts and animations are localized under `site/`.
 
+The CEREBO v37 product showcase adds an interactive, lazy-loaded 3D viewer and five approved product renders below the hero. See [CEREBO showcase documentation](docs/cerebo-showcase.md) for the model pipeline, controls, performance decisions, and browser verification.
+
 ## Development and production
 
 ```sh

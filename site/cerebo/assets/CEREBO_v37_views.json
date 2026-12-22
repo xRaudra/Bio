@@ -1,0 +1,56 @@
+{
+  "source": "CEREBO_v37_reference_match.blend",
+  "sourceUnitMeters": 0.009999999776482582,
+  "exportedObjects": 69,
+  "sourceEvaluatedTriangles": 107555,
+  "boundsMeters": {
+    "min": [
+      -0.07912000268697739,
+      -0.037446096539497375,
+      -0.04302873834967613
+    ],
+    "max": [
+      0.057185787707567215,
+      0.11919999867677689,
+      0.04302873834967613
+    ]
+  },
+  "views": {
+    "01_side_three_quarter": [
+      -0.6576342582702637,
+      0.03646435588598251,
+      0.7524543404579163
+    ],
+    "02_display": [
+      0.9095363020896912,
+      0.17113324999809265,
+      0.3787572681903839
+    ],
+    "03_sensor": [
+      -0.8408027291297913,
+      0.05415081977844238,
+      0.538626492023468
+    ],
+    "04_side_profile": [
+      0.037976767867803574,
+      -0.025870149955153465,
+      0.9989437460899353
+    ],
+    "05_opposite": [
+      -0.3207976222038269,
+      0.06743250042200089,
+      -0.944744348526001
+    ]
+  },
+  "webMeshes": 23,
+  "webMaterials": 18,
+  "webTriangles": 107555,
+  "rawBytes": 2507836,
+  "optimizedBytes": 738440,
+  "sha256": "627c4bb1bf51d8eb60d07df2798bf2fcbbe9bbfaa5ab5403ca1f37408558b075",
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "optimization": "Join compatible draw calls, deduplicate equal materials, Meshopt compression with 16-bit positions, 12-bit normals and 14-bit UVs. No triangle simplification."
+}

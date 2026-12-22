@@ -1,0 +1,48 @@
+{
+  "blend": {
+    "name": "CEREBO_v37_reference_match.blend",
+    "sha256": "01bea84e4876fbc44de15871ca9282da8706c6714b2dcbf56868c60f3d681ab8"
+  },
+  "renders": [
+    {
+      "source": "CEREBO_v37_01_side_three_quarter.png",
+      "sha256": "b24ab278ae11c18ac3b834ea90d24b9354d3eb2d6b2e32ddad0d15e33b563de3",
+      "web": "CEREBO_v37_01_side_three_quarter.webp",
+      "width": 910,
+      "height": 1069,
+      "bytes": 198228
+    },
+    {
+      "source": "CEREBO_v37_02_display.png",
+      "sha256": "2cde12a8484b98fad980755a34042dbdc6a6be774b499ba64499154fd6a01e12",
+      "web": "CEREBO_v37_02_display.webp",
+      "width": 626,
+      "height": 1066,
+      "bytes": 172338
+    },
+    {
+      "source": "CEREBO_v37_03_sensor.png",
+      "sha256": "e98f276502b0558a2bbad15962c87a474ab980b3a40181327ea3fb95b7e91f5a",
+      "web": "CEREBO_v37_03_sensor.webp",
+      "width": 787,
+      "height": 1058,
+      "bytes": 177478
+    },
+    {
+      "source": "CEREBO_v37_04_side_profile.png",
+      "sha256": "dc64ba98ba87ffcfa05fbe0e954e044001d723adc2ef2e941b45e0143a829c1b",
+      "web": "CEREBO_v37_04_side_profile.webp",
+      "width": 963,
+      "height": 1117,
+      "bytes": 192496
+    },
+    {
+      "source": "CEREBO_v37_05_opposite.png",
+      "sha256": "3c0ff593584d01c0702b7b0ca0f512526aa18503e82d3f237bdaef9e7fd24119",
+      "web": "CEREBO_v37_05_opposite.webp",
+      "width": 918,
+      "height": 1068,
+      "bytes": 172296
+    }
+  ]
+}
