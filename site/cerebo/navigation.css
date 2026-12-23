@@ -24,7 +24,7 @@
   justify-content: flex-end;
   gap: 32px;
   margin: 0;
-  padding: 0 32px;
+  padding: 0 7px 0 32px;
   list-style: none;
   background: rgba(255, 255, 255, .5);
   backdrop-filter: blur(10px);
