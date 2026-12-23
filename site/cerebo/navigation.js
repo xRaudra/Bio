@@ -1,21 +1,9 @@
 import { applyRollingText } from './link-motion.js';
 import { mountMegaMenu } from './mega-menu.js';
 export function mountNavigation() {
-  const nav = document.createElement('nav');
-  nav.className = 'bio-nav';
-  nav.setAttribute('aria-label', 'Main navigation');
-  nav.innerHTML = `
-    <a href="#main" class="bio-home" aria-label="Bioscan Research home"><img src="/cerebo/assets/bioscan-logo.webp" width="500" height="210" alt="Bioscan Research"></a>
-    <button class="bio-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bio-nav-links"><span class="bio-hamburger" aria-hidden="true"><span></span><span></span><span></span></span></button>
-    <ul id="bio-nav-links" class="bio-nav-links" data-open="false">
-      <li><button type="button" class="bio-menu-trigger bio-product" data-mega-group="cerebo" aria-expanded="false" aria-controls="bio-mega-menu">CEREBO<sup>®</sup></button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="about" aria-expanded="false" aria-controls="bio-mega-menu">About Us</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="technology" aria-expanded="false" aria-controls="bio-mega-menu">Technology</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="clinical" aria-expanded="false" aria-controls="bio-mega-menu">Clinical Evidence</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="audiences" aria-expanded="false" aria-controls="bio-mega-menu">Who we serve</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="resources" aria-expanded="false" aria-controls="bio-mega-menu">Resources</button></li>
-      <li><a class="bio-demo-link" data-enquiry-purpose="demo" href="#book-demo">Book a Demo</a></li>
-    </ul>`;
+  const nav = document.querySelector('.bio-nav');
+  if (!nav || nav.dataset.initialized) return;
+  nav.dataset.initialized = 'true';
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');
   links.querySelectorAll(':scope > li > a, :scope > li > button').forEach(applyRollingText);
@@ -57,6 +45,6 @@ export function mountNavigation() {
     }
   }, { passive: true });
   nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
-  document.body.append(nav);
+
 }
 
