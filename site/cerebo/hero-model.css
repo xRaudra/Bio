@@ -461,3 +461,120 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion:reduce) {
   .bio-motion-entered {animation:none!important;}
 }
+
+/* CEREBO product storytelling: independent Bioscan scenes with reserved
+   device space. The travelling canvas always sits above the backdrops. */
+.bio-scene-active .bio-section.bio-scene {display:block;position:relative;max-width:1200px;}
+.bio-scene .bio-scene-heading {margin:0 auto clamp(24px,3vw,42px);max-width:780px;text-align:center;}
+.bio-scene .bio-scene-heading h2,.bio-scene .bio-scene-heading p {margin-inline:auto;}
+.bio-scene .bio-scene-heading>p:not(.bio-eyebrow) {max-width:680px;}
+.bio-scene .bio-journey-slot {position:relative;display:grid;place-items:center;grid-column:auto;grid-row:auto;width:100%;min-width:0;min-height:0;pointer-events:none;}
+.bio-scene-poster {display:block;position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(20,54,73,.11));transition:opacity .18s ease;}
+.bio-journey-active .bio-device-docked .bio-scene-poster {opacity:0;}
+.bio-scene .bio-journey-slot::before,.bio-scene .bio-journey-slot::after {display:none;}
+.bio-detail-orbit,.bio-workflow {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2.6vw,34px);position:relative;isolation:isolate;}
+.bio-detail-orbit {min-height:clamp(460px,52vw,630px);margin:0 auto 24px;max-width:1100px;}
+.bio-detail-orbit::before,.bio-detail-orbit::after {content:"";pointer-events:none;position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%;}
+.bio-detail-orbit::before {width:min(76%,720px);border:1px solid #d9e4eb;box-shadow:0 0 0 26px rgba(45,121,162,.035),inset 0 0 85px #d6f0f53d;}
+.bio-detail-orbit::after {width:min(56%,540px);border:1px dashed #a6cfdf;background:radial-gradient(ellipse,#d5edf6aa,transparent 70%);}
+.bio-scene-intro .bio-journey-slot {height:clamp(440px,50vw,600px);}
+.bio-scene-intro .bio-trust-list {margin-top:20px;}
+.bio-detail-side,.bio-workflow-side {display:flex;flex-direction:column;gap:clamp(22px,5vw,76px);z-index:1;}
+.bio-detail-chip {display:flex;flex-direction:column;gap:4px;min-width:0;padding:20px 22px;border:1px solid #d6e3ed;border-left:3px solid #2a7fa4;border-radius:15px;background:linear-gradient(135deg,#fff,#f4f9fb);box-shadow:0 12px 25px #24455e12;color:#174c68;text-align:left;}
+.bio-detail-chip strong {font:600 clamp(15px,1.6vw,20px)/1.3 'Inter',system-ui,sans-serif;}
+.bio-detail-chip span {font:400 13px/1.4 'Inter',system-ui,sans-serif;color:#5b6b7d;}
+.bio-detail-chip span:empty {display:none;}
+.bio-detail-left .bio-detail-chip:first-child {margin-left:12%;rotate:-3deg;}
+.bio-detail-right .bio-detail-chip:last-child {margin-right:12%;rotate:3deg;}
+.bio-detail-chip.bio-motion-entered {animation:bio-detail-arrive .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--bio-motion-delay,0ms);}
+@keyframes bio-detail-arrive {from {opacity:.1;translate:0 34px;scale:.87;}to{opacity:1;translate:0 0;scale:1;}}
+/* Scroll through full-height paired feature cards; the left introduction
+   remains in view as each separate device angle arrives. */
+.bio-scene-active .bio-section.bio-scene-feature-stack {display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start;gap:clamp(26px,4vw,64px);}
+.bio-scene-feature-stack>.bio-section-copy {position:sticky;top:130px;margin:0;align-self:start;}
+.bio-scene-feature-stack .bio-step-list {display:grid;gap:24px;}
+.bio-scene-feature-stack .bio-feature-card {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:10px;min-height:clamp(300px,32vw,400px);padding:clamp(22px,3vw,32px);border:1px solid #cedee9;border-radius:24px;box-shadow:0 14px 28px #26465c13,inset 0 0 0 3px #ffffff90;background:linear-gradient(128deg,#dcecf4 0%,#f4f8fa 64%,#fff 100%);overflow:hidden;}
+.bio-feature-card .bio-feature-text {min-width:0;position:relative;z-index:1;}
+.bio-feature-card .bio-journey-slot {height:100%;min-height:258px;align-self:stretch;position:relative;}
+.bio-feature-card .bio-scene-poster {rotate:-12deg;inset:0;width:100%;height:100%;}
+.bio-feature-points {display:flex;flex-direction:column;gap:10px;padding:0;margin:22px 0 0;list-style:none;}
+.bio-feature-points li {display:flex;gap:10px;align-items:center;color:#24435a;font:500 14px/1.4 'Inter',system-ui,sans-serif;}
+.bio-feature-points li::before {content:"✓";display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:8px;color:white;background:#23699b;font-size:15px;}
+.bio-feature-card.bio-motion-entered {animation:bio-feature-enter .8s cubic-bezier(.17,.79,.2,1) both;animation-delay:0ms;}
+@keyframes bio-feature-enter {from{opacity:.3;translate:36px 36px;scale:.97;}to{opacity:1;translate:0 0;scale:1;}}
+/* Five pillars / audiences form connected constellations around the actual
+   device. Card positions are explicit so they cannot occupy the model lane. */
+.bio-scene .bio-scene-network {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);position:relative;align-items:stretch;isolation:isolate;}
+.bio-scene-network::before {content:"";position:absolute;z-index:-1;inset:7% 8% 16%;background:linear-gradient(24deg,transparent 49.8%,#aacedd 50%,transparent 50.2%),linear-gradient(-24deg,transparent 49.8%,#aacedd 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#aacedd 50%,transparent 50.2%);pointer-events:none;}
+.bio-scene-network .bio-journey-slot {grid-column:2;grid-row:1/3;align-self:center;height:clamp(355px,40vw,500px);border-radius:50%;background:radial-gradient(ellipse,#c9e9f58e 0%,#daeaf33b 45%,transparent 70%);}
+.bio-scene-network .bio-card {position:relative;justify-content:center;min-height:clamp(170px,19vw,225px);border:1px solid #d8e4eb;border-radius:22px;background:linear-gradient(138deg,#e0edf5,#f9fbfc 65%);box-shadow:0 12px 28px #24455e0c,inset 0 0 0 2px #fff9;}
+.bio-scene-network .bio-card::before {content:"";width:36px;height:5px;margin-bottom:20px;border-radius:4px;background:linear-gradient(90deg,#1e6596,#65c8cb);}
+.bio-scene-network .bio-card[data-scene-card="1"]{grid-column:1;grid-row:1;}
+.bio-scene-network .bio-card[data-scene-card="2"]{grid-column:3;grid-row:1;}
+.bio-scene-network .bio-card[data-scene-card="3"]{grid-column:1;grid-row:2;}
+.bio-scene-network .bio-card[data-scene-card="4"]{grid-column:3;grid-row:2;}
+.bio-scene-network .bio-card[data-scene-card="5"]{grid-column:2;grid-row:3;}
+.bio-scene-network .bio-card.bio-motion-entered {animation:bio-network-enter .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--bio-motion-delay,0ms);}
+@keyframes bio-network-enter {from{opacity:.35;translate:0 26px;scale:.88;}to{opacity:1;translate:0 0;scale:1;}}
+.bio-scene-audience .bio-scene-network {background:radial-gradient(ellipse at center,#d5eaf19c,transparent 62%);border-radius:48%;}
+.bio-scene-audience .bio-scene-network::before {background:none;border:1px solid #d4e4ec;border-radius:50%;inset:4% 14% 16%;box-shadow:0 0 0 24px #dce9f033;}
+.bio-scene-audience .bio-card {background:#fff;border-radius:18px;justify-content:flex-start;}
+.bio-scene-audience .bio-card::before {width:12px;height:12px;border-radius:50%;margin-bottom:16px;background:#2a91b5;box-shadow:0 0 0 6px #ddf0f5;}
+.bio-scene-audience .bio-card a {margin-top:auto;}
+.bio-workflow {min-height:420px;background:radial-gradient(ellipse at center,#c5e3f47d,transparent 70%);border-bottom:1px solid #cadce7;}
+.bio-workflow .bio-journey-slot {height:clamp(340px,39vw,470px);}
+.bio-workflow .bio-workflow-side {gap:16px;}
+.bio-workflow .bio-detail-chip {border-left:1px solid #d6e3ed;text-align:center;align-items:center;min-height:90px;justify-content:center;}
+.bio-workflow .bio-detail-chip::before {content:"";display:block;width:24px;height:4px;border-radius:6px;background:#3dade0;margin-bottom:7px;}
+.bio-scene-workflow .bio-scene-heading {max-width:790px;}
+@media (min-width:768px) and (max-width:1050px) {
+  .bio-scene-active .bio-section.bio-scene-feature-stack {grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:24px;}
+  .bio-scene-feature-stack .bio-feature-card {padding:20px;min-height:300px;}
+  .bio-scene-network .bio-card {padding:18px;}
+  .bio-scene-network .bio-card h3 {font-size:20px;}
+  .bio-detail-chip {padding:15px;}
+}
+@media(max-width:767px) {
+  .bio-scene .bio-scene-heading {margin-bottom:24px;text-align:left;}
+  .bio-detail-orbit,.bio-workflow {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0;margin-bottom:24px;}
+  .bio-detail-orbit>.bio-journey-slot,.bio-workflow>.bio-journey-slot {grid-column:1/-1;grid-row:1;height:340px;}
+  .bio-detail-side,.bio-workflow-side {grid-row:2;gap:10px;}
+  .bio-detail-chip {padding:12px 13px;min-height:76px;border-radius:12px;}
+  .bio-detail-left .bio-detail-chip:first-child,.bio-detail-right .bio-detail-chip:last-child {margin:0;rotate:0deg;}
+  .bio-detail-orbit::before,.bio-detail-orbit::after {top:170px;width:80%;}
+  .bio-scene-active .bio-section.bio-scene-feature-stack {grid-template-columns:minmax(0,1fr);gap:20px;}
+  .bio-scene-feature-stack>.bio-section-copy {position:static;}
+  .bio-scene-feature-stack .bio-feature-card {grid-template-columns:minmax(0,1fr);gap:8px;padding:20px;min-height:0;}
+  .bio-feature-card .bio-journey-slot {height:265px;min-height:265px;}
+  .bio-feature-points {margin-top:14px;}
+  .bio-scene .bio-scene-network {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .bio-scene-network .bio-journey-slot {grid-column:1/-1;grid-row:1;height:320px;}
+  .bio-scene-network .bio-card[data-scene-card="1"]{grid-column:1;grid-row:2;}
+  .bio-scene-network .bio-card[data-scene-card="2"]{grid-column:2;grid-row:2;}
+  .bio-scene-network .bio-card[data-scene-card="3"]{grid-column:1;grid-row:3;}
+  .bio-scene-network .bio-card[data-scene-card="4"]{grid-column:2;grid-row:3;}
+  .bio-scene-network .bio-card[data-scene-card="5"]{grid-column:1/-1;grid-row:4;}
+  .bio-scene-network .bio-card {min-height:0;padding:15px;border-radius:16px;}
+  .bio-scene-network .bio-card h3 {font-size:18px;}
+  .bio-scene-network .bio-card p {font-size:14px;line-height:1.5;}
+  .bio-scene-network .bio-card::before {margin-bottom:12px;}
+  .bio-scene-network::before {display:none;}
+  .bio-workflow .bio-detail-chip {min-height:80px;}
+}
+@media(max-width:360px) {
+  .bio-scene .bio-scene-network {display:flex;flex-direction:column;}
+  .bio-scene-network .bio-journey-slot {order:-1;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .bio-scene .bio-motion-entered {animation:none!important;}
+  .bio-scene-poster {transition:none;}
+}
+
+.bio-scene-in-view .bio-detail-orbit::before {animation:bio-orbit-open 1.15s cubic-bezier(.2,.7,.2,1) both;}
+.bio-scene-in-view .bio-detail-orbit::after {animation:bio-orbit-open 1.3s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes bio-orbit-open {from{opacity:.15;scale:.76;}to{opacity:1;scale:1;}}
+.bio-scene-in-view .bio-scene-network::before {animation:bio-connection-open 1s .2s ease-out both;}
+@keyframes bio-connection-open {from{opacity:0;scale:.6;}to{opacity:1;scale:1;}}
+@media(prefers-reduced-motion:reduce) {
+  .bio-scene-in-view .bio-detail-orbit::before,.bio-scene-in-view .bio-detail-orbit::after,.bio-scene-in-view .bio-scene-network::before {animation:none!important;}
+}
