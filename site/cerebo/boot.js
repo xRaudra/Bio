@@ -1,3 +1,4 @@
+import { mountHeroModel } from './hero-model.js';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
@@ -154,6 +155,7 @@ function mount() {
   }
   place();
   mountContactPreviews(root, home);
+  mountHeroModel(root);
   initialize(section);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   // Keep the independently managed product section in its proper position if a

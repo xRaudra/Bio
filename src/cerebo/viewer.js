@@ -8,8 +8,21 @@ const HERO_DIRECTION = new THREE.Vector3(-0.6576342583, 0.0364643559, 0.75245434
 const VIEW_ROTATION = Math.PI / 7.5;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const touchDevice = matchMedia('(pointer: coarse)');
+const modelCache = new Map();
 
-export async function createViewer({ section, media, host, modelUrl }) {
+function loadModel(modelUrl) {
+  if (!modelCache.has(modelUrl)) {
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const pending = loader.loadAsync(modelUrl).then(gltf => gltf.scene).catch(error => {
+      modelCache.delete(modelUrl);
+      throw error;
+    });
+    modelCache.set(modelUrl, pending);
+  }
+  return modelCache.get(modelUrl);
+}
+
+export async function createViewer({ section, media, host, modelUrl, scrollMode = 'section', fitScale = .90 }) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -54,10 +67,9 @@ export async function createViewer({ section, media, host, modelUrl }) {
     if (document.activeElement !== canvas) event.stopImmediatePropagation();
   }, { capture: true, passive: true });
 
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  let gltf;
+  let model;
   try {
-    gltf = await loader.loadAsync(modelUrl);
+    model = (await loadModel(modelUrl)).clone(true);
   } catch (error) {
     controls.dispose();
     environment.dispose();
@@ -66,13 +78,13 @@ export async function createViewer({ section, media, host, modelUrl }) {
     throw error;
   }
 
-  const box = new THREE.Box3().setFromObject(gltf.scene);
+  const box = new THREE.Box3().setFromObject(model);
   const center = box.getCenter(new THREE.Vector3());
   const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
   if (!Number.isFinite(radius) || radius <= 0) throw new Error('The CEREBO model has invalid bounds');
   const pivot = new THREE.Group();
-  gltf.scene.position.sub(center);
-  pivot.add(gltf.scene);
+  model.position.sub(center);
+  pivot.add(model);
   scene.add(pivot);
 
   let initialDistance = 0;
@@ -95,7 +107,7 @@ export async function createViewer({ section, media, host, modelUrl }) {
     const aspect = width / height;
     const vertical = THREE.MathUtils.degToRad(camera.fov) / 2;
     const horizontal = Math.atan(Math.tan(vertical) * aspect);
-    const fittedDistance = radius / Math.sin(Math.min(vertical, horizontal)) * .90;
+    const fittedDistance = radius / Math.sin(Math.min(vertical, horizontal)) * fitScale;
     const zoomRatio = initialDistance ? camera.position.distanceTo(controls.target) / initialDistance : 1;
     initialDistance = fittedDistance;
     camera.aspect = aspect;
@@ -115,9 +127,17 @@ export async function createViewer({ section, media, host, modelUrl }) {
 
   function scrollTarget() {
     if (manuallyControlled || reducedMotion.matches) return;
-    const rect = section.getBoundingClientRect();
-    const progress = THREE.MathUtils.clamp((innerHeight - rect.top) / (innerHeight + rect.height), 0, 1);
-    targetYaw = (progress - .48) * VIEW_ROTATION;
+    const element = typeof section === 'function' ? section() : section;
+    if (!element) return;
+    const rect = element.getBoundingClientRect();
+    if (scrollMode === 'hero') {
+      const travel = Math.max(1, rect.height - innerHeight);
+      const progress = THREE.MathUtils.clamp(-rect.top / travel, 0, 1);
+      targetYaw = progress * Math.PI * .7;
+    } else {
+      const progress = THREE.MathUtils.clamp((innerHeight - rect.top) / (innerHeight + rect.height), 0, 1);
+      targetYaw = (progress - .48) * VIEW_ROTATION;
+    }
     schedule();
   }
 
