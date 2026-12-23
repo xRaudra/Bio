@@ -154,7 +154,7 @@ function mount() {
   const attachHero = () => {
     mountContactPreviews(root, home);
     mountHeroModel(root);
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
+    window.__bioResetInitialScroll?.();
   };
   if (window.__bioFramerReady || document.readyState === 'complete') attachHero();
   else window.addEventListener('bio:framer-ready', attachHero, { once: true });
