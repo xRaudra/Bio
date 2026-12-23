@@ -18,6 +18,8 @@ function localTarget(anchor) {
   const href = anchor.getAttribute('href');
   if (!href) return null;
   if (href.startsWith('#')) return href;
+  // Allow only the contact details explicitly provided for the footer.
+  if (anchor.closest('.bio-footer-contact') && ['tel:+917948994429', 'mailto:contact@bioscanresearch.com'].includes(href)) return href;
   const url = new URL(href, location.href);
   if (url.origin === location.origin) return routeTargets[url.pathname] || '#unavailable';
   if (/apple\.com|appstore\.com|googleplay\.com/.test(url.hostname)) return '#download';
