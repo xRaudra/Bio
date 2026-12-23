@@ -9,9 +9,8 @@ export function mountHeroModel(root) {
       <img class="bio-hero-poster" src="${asset}CEREBO_v37_01_side_three_quarter.webp" alt="CEREBO handheld screening device" decoding="async" fetchpriority="high">
       <div class="bio-hero-canvas" hidden></div>
     </div>
-    <div class="bio-hero-controls" role="group" aria-label="Hero 3D model controls" hidden>
-      <span class="bio-hero-control-hint">Drag to rotate</span>
-      <button type="button" data-hero-action="reset" aria-label="Reset 3D view">↻</button>
+    <div class="bio-hero-controls" hidden>
+      <span class="bio-hero-control-hint">drag to rotate</span>
     </div>
     <button class="bio-hero-enable" type="button" hidden>Explore in 3D</button>
     <p class="bio-hero-status" role="status" aria-live="polite"></p>`;
@@ -55,10 +54,10 @@ export function mountHeroModel(root) {
     enable.hidden = true;
     host.hidden = false;
     loading = import('./viewer.bundle.js?v=rotation-only-1').then(module => module.createViewer({
-      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .74,
+      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .68,
     })).then(result => {
       viewer = result;
-      host.querySelector('canvas')?.setAttribute('aria-label', 'Interactive CEREBO device. Drag to rotate or use the reset control.');
+      host.querySelector('canvas')?.setAttribute('aria-label', 'Interactive CEREBO device. Drag or use arrow keys to rotate. Press Home to reset.');
       viewer.setActive(true);
       shell.dataset.state = 'ready';
       poster.hidden = true;
@@ -66,10 +65,6 @@ export function mountHeroModel(root) {
       status.textContent = '';
     }).catch(fallback);
   }
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-hero-action]');
-    if (button) viewer?.action(button.dataset.heroAction);
-  });
   enable.addEventListener('click', initialize);
   if (navigator.connection?.saveData) enable.hidden = false;
   else {
