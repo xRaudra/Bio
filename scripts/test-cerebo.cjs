@@ -80,15 +80,12 @@ async function check(browser, width, mode = 'normal') {
       assert.ok(Math.abs(rotated - initial.azimuth) > .1, 'Rotation button must move the camera');
       const rotatedImage = await media.screenshot();
       assert.ok(await screenshotDifference(original, rotatedImage) > .5, 'Rotated render should visibly change');
+      assert.equal(await section.locator('[data-action="in"], [data-action="out"]').count(), 0, 'Zoom controls must be absent');
       const beforeZoom = Number(await host.getAttribute('data-distance'));
-      await section.locator('[data-action="in"]').click();
+      await host.locator('canvas').press('+');
       await page.waitForTimeout(500);
-      const zoomIn = Number(await host.getAttribute('data-distance'));
-      assert.ok(zoomIn < beforeZoom, 'Zoom in must reduce camera distance');
-      await section.locator('[data-action="out"]').click();
-      await page.waitForTimeout(500);
-      const zoomOut = Number(await host.getAttribute('data-distance'));
-      assert.ok(zoomOut > zoomIn, 'Zoom out must increase camera distance');
+      const afterZoomKey = Number(await host.getAttribute('data-distance'));
+      assert.ok(Math.abs(afterZoomKey - beforeZoom) < .001, 'Zoom shortcut must not change camera distance');
       await section.locator('[data-action="reset"]').click();
       await page.waitForTimeout(600);
       await media.scrollIntoViewIfNeeded();
@@ -121,7 +118,7 @@ async function check(browser, width, mode = 'normal') {
       assert.ok(Math.abs(Number(await host.getAttribute('data-azimuth')) - beforeKey) > .1, 'Keyboard orbit must work');
       await section.locator('[data-action="reset"]').click();
       await page.waitForTimeout(400);
-      result.viewer = { initial, scrolled, rotatedAzimuth: rotated, zoomIn, zoomOut, rotationImageDifference: await screenshotDifference(original, rotatedImage), initiallyFetched: initialGLB };
+      result.viewer = { initial, scrolled, rotatedAzimuth: rotated, zoomDisabled: true, rotationImageDifference: await screenshotDifference(original, rotatedImage), initiallyFetched: initialGLB };
       result.dragAzimuthChange = Math.abs(afterDrag - beforeDrag);
       result.keyboardOrbit = true;
       if (width === 1440) {
