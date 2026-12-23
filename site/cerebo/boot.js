@@ -139,40 +139,25 @@ function initialize(section) {
   }
 }
 
+// The current navigation, home content and footer are server-rendered outside
+// the legacy animation runtime, so there is no retired view to flash.
 function mount() {
   const root = document.getElementById('main');
-  const home = window.__bioHomeContent;
+  const home = document.getElementById('bio-home-content');
   if (!root || !home || home.dataset.bioMounted === 'true') return;
   home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
   const section = renderShowcase();
   home.querySelector('#bio-showcase-slot').replaceChildren(section);
-  function place() {
-    const hero = root.querySelector('main[data-framer-name="Main"] > header[data-framer-name="Hero"]');
-    if (hero && home.previousElementSibling !== hero) hero.insertAdjacentElement('afterend', home);
-    else if (!hero && !home.isConnected) root.insertAdjacentElement('afterend', home);
-  }
-  place();
-  mountContactPreviews(root, home);
-  mountHeroModel(root);
   initialize(section);
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
-  // Keep the independently managed product section in its proper position if a
-  // responsive Framer layout change replaces the underlying hero subtree.
-  const observer = new MutationObserver(() => {
-    if (!home.isConnected || home.previousElementSibling?.dataset.framerName !== 'Hero') place();
-  });
-  observer.observe(root, { childList: true, subtree: true });
+  const attachHero = () => {
+    mountContactPreviews(root, home);
+    mountHeroModel(root);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
+  };
+  if (window.__bioFramerReady || document.readyState === 'complete') attachHero();
+  else window.addEventListener('bio:framer-ready', attachHero, { once: true });
 }
-
-// The main Framer module signals when it has executed. This avoids waiting
-// for all page images and other unrelated resources, while keeping the new
-// section out of the server-rendered tree during initial hydration.
-function mountWhenRuntimeReady() {
-  const schedule = () => requestAnimationFrame(() => requestAnimationFrame(mount));
-  if (window.__bioFramerReady || document.readyState === 'complete') schedule();
-  else window.addEventListener('bio:framer-ready', schedule, { once: true });
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountWhenRuntimeReady, { once: true });
-else mountWhenRuntimeReady();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+else mount();
