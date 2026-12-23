@@ -23,3 +23,69 @@ header[data-framer-name='Hero'] [data-framer-name='Phone Sticky']:not(:has(.bio-
 @media(max-width:1199px) and (min-width:810px){.bio-hero-model,header[data-framer-name='Hero'] [data-framer-name='Phone Sticky']:not(:has(.bio-hero-model))::before{height:435px;}.bio-hero-control-hint{font-size:11px;padding:0 5px 0 8px;}.bio-hero-controls button{width:32px;height:32px;}}
 @media(max-width:809px){.bio-hero-model,header[data-framer-name='Hero'] [data-framer-name='Phone Sticky']:not(:has(.bio-hero-model))::before{height:407px;max-width:380px;}.bio-hero-controls button{width:40px;height:40px;}.bio-hero-controls{bottom:0;}.bio-hero-poster{padding:15px 18px;}}
 @media(prefers-reduced-motion:reduce){.bio-hero-canvas{transition:none;}}
+
+/* Pre-footer product reveal: the opaque footer covers the lower half. */
+.bio-section.bio-contact-section.bio-contact-with-model {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: stretch;
+  gap: clamp(18px, 3vw, 42px);
+  padding: 0 !important;
+  margin: 38px 0 0 !important;
+  background: none;
+  border-radius: 0;
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+}
+.bio-contact-with-model .bio-contact-copy {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin-bottom: 28px;
+  padding: clamp(28px, 3.6vw, 54px);
+  border: 1px solid #e0e9f0;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 78% 13%,#d9eafa,transparent 50%),linear-gradient(135deg,#f2f8fe,#fafcff);
+  text-align: left;
+  min-width: 0;
+}
+.bio-contact-with-model .bio-contact-copy :is(h2,p) { margin-inline: 0; }
+.bio-contact-with-model .bio-contact-copy h2 { font-size: clamp(30px, 3.6vw, 49px); }
+.bio-footer-model-slot {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  position: relative;
+  min-width: 0;
+  min-height: clamp(260px, 28vw, 365px);
+  overflow: visible;
+}
+.bio-footer-model-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+}
+.bio-footer-model-poster,.bio-footer-model-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bio-footer-model-poster { object-fit: contain; display: block; }
+.bio-footer-model-canvas canvas { display: block; width: 100%; height: 100%; }
+.bio-footer-model-media [hidden] { display: none !important; }
+footer.bio-compact-footer { position: relative; z-index: 1; }
+@media (max-width: 767px) {
+  .bio-section.bio-contact-section.bio-contact-with-model {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 16px !important;
+  }
+  .bio-contact-with-model .bio-contact-copy { grid-column: 1; grid-row: 1; margin-bottom: 0; padding: 28px 20px; text-align: center; }
+  .bio-contact-with-model .bio-contact-copy :is(h2,p) { margin-inline: auto; }
+  .bio-footer-model-slot { grid-column: 1; grid-row: 2; width: min(100%,390px); justify-self: center; min-height: clamp(175px, 53vw, 230px); }
+}
