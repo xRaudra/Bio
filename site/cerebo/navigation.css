@@ -47,3 +47,12 @@
   .bio-nav-links a, .bio-nav-links span[aria-disabled] { display: flex; padding: 0 10px; min-height: 47px; }
   .bio-nav-links li + li { border-top: 1px solid #edf2f5; }
 }
+.bio-nav { transition: transform 240ms ease, opacity 180ms ease, visibility 240ms; }
+.bio-nav[data-hidden='true'] { transform: translateY(calc(-100% - 70px)); opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .bio-nav { transition: none; } }
+/* The footer uses a white version of the supplied logo over the existing black background. */
+footer figure[data-framer-name='Logo'] img { object-fit: contain !important; filter: brightness(0) invert(1); }
+.bio-footer-links > a, .bio-footer-links > span { display: block; color: #e5e5e5; text-decoration: none; font: 400 15px/1.6 'Inter', system-ui, sans-serif; }
+.bio-footer-links > a:hover, .bio-footer-credit:hover { color: #fff; text-decoration: underline; }
+.bio-footer-credit { color: #a1a1a1; font: 400 15px/1.5 'Inter', system-ui, sans-serif; text-decoration: none; }
+#main img[src*="/cerebo/assets/bioscan-logo.webp"], #main img[src*="/cerebo/assets/CEREBO_v37_"] { object-fit: contain !important; }

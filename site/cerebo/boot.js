@@ -1,3 +1,4 @@
+import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
 const assets = '/cerebo/assets/';
 const views = [
@@ -138,6 +139,7 @@ function initialize(section) {
 
 function mount() {
   mountNavigation();
+  mountBranding();
   const section = renderShowcase();
   const root = document.getElementById('main');
   if (!root) return;

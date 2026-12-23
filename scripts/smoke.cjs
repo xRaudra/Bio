@@ -51,7 +51,7 @@ async function inspectQuestion(question) {
         await page.goto(local, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(4500);
-        assert.match(await page.locator('h1:visible').first().textContent(), /Your smart AI assist in pocket/);
+        assert.match(await page.locator('h1:visible').first().textContent(), /CEREBO® by Bioscan Research/);
         item.overflow = await page.evaluate(() => { scrollTo({ left: 1000, top: 0, behavior: 'instant' }); return { x: scrollX, width: document.documentElement.scrollWidth, viewport: innerWidth }; });
         assert.equal(item.overflow.x, 0, 'horizontal scrolling should be unavailable');
         if (width === 1440 || width === 390) {

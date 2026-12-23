@@ -26,5 +26,24 @@ export function mountNavigation() {
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && links.dataset.open === 'true') { setOpen(false); menu.focus(); } });
   document.addEventListener('pointerdown', event => { if (!nav.contains(event.target)) setOpen(false); });
   matchMedia('(max-width: 1090px)').addEventListener('change', () => setOpen(false));
+  let previousY = Math.max(0, window.scrollY);
+  let anchorY = previousY;
+  let direction = 0;
+  window.addEventListener('scroll', () => {
+    const currentY = Math.max(0, window.scrollY);
+    const nextDirection = Math.sign(currentY - previousY);
+    if (nextDirection && nextDirection !== direction) {
+      direction = nextDirection;
+      anchorY = previousY;
+    }
+    previousY = currentY;
+    if (currentY < 80 || direction < 0 && anchorY - currentY >= 8) {
+      nav.dataset.hidden = 'false';
+    } else if (direction > 0 && currentY - anchorY >= 8 && !nav.querySelector(':focus-visible')) {
+      setOpen(false);
+      nav.dataset.hidden = 'true';
+    }
+  }, { passive: true });
+  nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
   document.body.append(nav);
 }

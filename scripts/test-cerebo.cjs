@@ -30,7 +30,7 @@ async function check(browser, width, mode = 'normal') {
   page.on('console', message => { if (message.type() === 'error') result.consoleErrors.push(message.text()); });
   const delayedImage = { requested: false, released: false };
   if (width === 1440 && mode === 'normal' && !process.env.REPLICA_URL) {
-    await page.route('**/images/QbwCMwB20SHY9eXU2NeR2HA.png*', async route => {
+    await page.route('**/cerebo/assets/bioscan-logo.webp?scale-down-to=512*', async route => {
       delayedImage.requested = true;
       await new Promise(resolve => setTimeout(resolve, 15000));
       await route.continue();
@@ -48,7 +48,7 @@ async function check(browser, width, mode = 'normal') {
     }
     assert.equal(await section.count(), 1);
     assert.equal(await section.evaluate(element => element.previousElementSibling?.dataset.framerName), 'Hero');
-    assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /Your smart AI assist in pocket/);
+    assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /CEREBO® by Bioscan Research/);
     const initialGLB = result.assetHits;
     const media = section.locator('.ce-media');
     const stage = section.locator('.ce-stage');
