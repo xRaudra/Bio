@@ -13,6 +13,7 @@ export function mountNavigation() {
       <li><a href="#who-we-serve">Who we serve?</a></li>
       <li><a href="#resources">Resources</a></li>
       <li><a class="bio-contact" href="#contact-us">Contact us</a></li>
+      <li><a class="bio-demo-link" data-enquiry-purpose="demo" href="#book-demo">Book a Demo</a></li>
     </ul>`;
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');
@@ -27,7 +28,7 @@ export function mountNavigation() {
   links.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && links.dataset.open === 'true') { setOpen(false); menu.focus(); } });
   document.addEventListener('pointerdown', event => { if (!nav.contains(event.target)) setOpen(false); });
-  matchMedia('(max-width: 1090px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(max-width: 1240px)').addEventListener('change', () => setOpen(false));
   let previousY = Math.max(0, window.scrollY);
   let anchorY = previousY;
   let direction = 0;

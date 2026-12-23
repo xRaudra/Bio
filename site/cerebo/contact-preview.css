@@ -1,0 +1,46 @@
+/* The original hero card remains the outer glass shell. */
+header[data-framer-name='Hero'] .framer-olliyv > .framer-1trumyl { display: none !important; }
+header[data-framer-name='Hero'] .framer-1vx1qp2 > .framer-1qfdxau { display: none !important; }
+header[data-framer-name='Hero'] .framer-1vx1qp2 { background: rgba(255,255,255,.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bio-enquiry-shell { width: 100%; min-width: 0; scroll-margin-top: 110px; border: 5px solid #fff; border-radius: 24px; box-shadow: 0 3px 8px rgba(17,48,80,.08), 0 12px 22px rgba(17,48,80,.12); background: rgba(255,255,255,.64); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 14px; box-sizing: border-box; }
+.bio-enquiry-form { display: grid; gap: 7px; margin: 0; font: 400 13px/1.3 'Inter',system-ui,sans-serif; color: #26364a; }
+.bio-enquiry-form h2 { margin: 0 0 5px; font: 600 19px/1.14 'Inter Display','Inter',system-ui,sans-serif; color: #122b46; letter-spacing: -.028em; }
+.bio-enquiry-form label { font-size: 11px; font-weight: 650; color: #26364a; margin-top: 2px; }
+.bio-enquiry-form label span { font-weight: 400; color: #65778a; }
+.bio-enquiry-form input,.bio-enquiry-form select,.bio-enquiry-form textarea { width: 100%; min-width: 0; border: 1px solid rgba(35,105,155,.20); background: rgba(255,255,255,.82); color: #162f46; border-radius: 8px; padding: 10px 9px; font: 400 12px/1.25 'Inter',system-ui,sans-serif; outline-offset: 2px; box-sizing: border-box; }
+.bio-enquiry-form input,.bio-enquiry-form select { min-height: 39px; }
+.bio-enquiry-form textarea { resize: vertical; min-height: 60px; }
+.bio-enquiry-form input::placeholder,.bio-enquiry-form textarea::placeholder { color: #758496; }
+.bio-enquiry-form button:focus-visible,.bio-enquiry-form input:focus-visible,.bio-enquiry-form select:focus-visible,.bio-enquiry-form textarea:focus-visible { outline: 2px solid #23699b; }
+.bio-enquiry-submit { display: flex; justify-content: space-between; align-items: center; min-height: 40px; margin-top: 4px; padding: 9px 11px; border: none; border-radius: 24px; background: linear-gradient(135deg,#2f8fd8,#23699b); color: white; cursor: pointer; font: 600 12px/1.3 'Inter',system-ui,sans-serif; }
+.bio-enquiry-submit:hover { background: #23699b; }
+.bio-enquiry-form .bio-enquiry-preview,.bio-enquiry-form .bio-enquiry-status { margin: 2px 0 0; font: 400 10px/1.4 'Inter',system-ui,sans-serif; color: #5b6b7d; }
+.bio-enquiry-form .bio-enquiry-status { padding: 8px; background: #eaf3fb; border-radius: 7px; color: #26364a; }
+.bio-enquiry-status[hidden],.bio-mobile-enquiry[hidden],.bio-support-panel[hidden] { display:none !important; }
+.bio-mobile-enquiry { width: 100%; max-width: 390px; margin: 12px 0 26px; padding: 12px; border: 1px solid rgba(35,105,155,.13); border-radius: 32px; background: radial-gradient(ellipse at 20% 10%,#cce7fa,transparent 68%),linear-gradient(145deg,#f8fbff,#edf5fb); box-shadow: 0 7px 24px rgba(24,49,88,.08); box-sizing:border-box; }
+.bio-mobile-enquiry .bio-enquiry-shell { padding: 20px; }
+.bio-mobile-enquiry .bio-enquiry-form { gap: 9px; }
+.bio-mobile-enquiry .bio-enquiry-form h2 { font-size: 24px; }
+.bio-mobile-enquiry .bio-enquiry-form input,.bio-mobile-enquiry .bio-enquiry-form select,.bio-mobile-enquiry .bio-enquiry-form textarea { font-size: 15px; }
+.bio-nav-links .bio-demo-link { display: inline-flex; align-items:center; justify-content: center; min-height: 35px; padding: 0 15px; border-radius: 24px; background: linear-gradient(135deg,#2f8fd8,#23699b); color: #fff; font-weight: 600; }
+.bio-nav-links .bio-demo-link:hover { background: #23699b; }
+.bio-support { position: fixed; z-index: 1200; right: 22px; bottom: max(20px,env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: min(290px,calc(100vw - 32px)); font-family:'Inter',system-ui,sans-serif; }
+.bio-support-button { display: inline-flex; align-items: center; gap: 9px; min-height: 45px; padding: 10px 15px; border-radius: 28px; border: 2px solid white; box-shadow: 0 5px 18px rgba(15,38,61,.20); cursor: pointer; color: white; font: 600 12px/1.25 'Inter',system-ui,sans-serif; transition: transform .15s ease; }
+.bio-support-button:hover { transform: translateY(-2px); }
+.bio-support-button svg { width: 22px; height: 22px; flex: none; }
+.bio-whatsapp { background: #177d52; }
+.bio-chat { background: linear-gradient(135deg,#2f8fd8,#23699b); }
+.bio-support-panel { width: 280px; max-width: 100%; background: rgba(255,255,255,.97); border: 1px solid #d7e4f0; border-radius: 19px; box-shadow: 0 13px 34px rgba(20,51,80,.18); padding: 17px; box-sizing:border-box; }
+.bio-support-heading { display: flex; gap: 8px; align-items:center; justify-content:space-between; }
+.bio-support-heading h2 { margin: 0; color: #18314e; font: 650 17px/1.25 'Inter',system-ui,sans-serif; }
+.bio-support-close { display:grid; place-items:center; width:32px; height:32px; border: 0; border-radius: 50%; background:#edf4f9; color:#18314e; cursor:pointer; font: 500 20px/1 'Inter',system-ui,sans-serif; }
+.bio-support-copy { font: 400 13px/1.5 'Inter',system-ui,sans-serif; color:#526578; margin:10px 0; }
+.bio-support-enquiry { color: #23699b; font: 600 13px/1.5 'Inter',system-ui,sans-serif; text-decoration:none; }
+.bio-support-enquiry:hover { text-decoration: underline; }
+.bio-support button:focus-visible,.bio-support a:focus-visible { outline:2px solid #23699b; outline-offset:3px; }
+@media (max-width:1240px){.bio-nav-links .bio-demo-link{margin:7px 0;padding:0 15px;min-height:44px;justify-content:center;}}
+@media (min-width:810px) and (max-width:1199px){.bio-enquiry-shell{border-width:3px;border-radius:12px;padding:8px;}.bio-enquiry-form{gap:5px;}.bio-enquiry-form h2{font-size:16px;}.bio-enquiry-form input,.bio-enquiry-form select,.bio-enquiry-form textarea{padding:7px 5px;font-size:11px;}.bio-enquiry-form input,.bio-enquiry-form select{min-height:33px;}.bio-enquiry-form textarea{min-height:49px;}.bio-enquiry-submit{min-height:34px;}.bio-enquiry-form .bio-enquiry-preview{font-size:9px;}}
+@media(max-width:620px){.bio-support{right:12px;bottom:max(var(--bio-support-bottom,12px),env(safe-area-inset-bottom));gap:6px;}.bio-support-button{min-height:42px;padding:9px 12px;font-size:11px;}.bio-support-button svg{width:20px;height:20px;}}
+@media(prefers-reduced-motion:reduce){.bio-support-button{transition:none;}}
+
+#book-demo { scroll-margin-top: 125px; }

@@ -1,0 +1,131 @@
+const mobileBreakpoint = '(max-width: 809px)';
+
+function buildEnquiryForm() {
+  const shell = document.createElement('div');
+  shell.id = 'enquiry-form';
+  shell.className = 'bio-enquiry-shell';
+  shell.innerHTML = `
+    <form class="bio-enquiry-form" aria-labelledby="book-demo">
+      <h2 id="book-demo">Enquire about CEREBO®</h2>
+      <label for="enquiry-name">Full name</label>
+      <input id="enquiry-name" name="name" autocomplete="name" placeholder="Your name" required>
+      <label for="enquiry-email">Work email</label>
+      <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@organisation.com" required>
+      <label for="enquiry-type">I'm interested in</label>
+      <select id="enquiry-type" name="interest"><option value="general">Product enquiry</option><option value="demo">Book a demo</option><option value="research">Research collaboration</option><option value="partnership">Business partnership</option></select>
+      <label for="enquiry-message">Message <span>(optional)</span></label>
+      <textarea id="enquiry-message" name="message" rows="2" placeholder="How can we help?"></textarea>
+      <button class="bio-enquiry-submit" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+      <p class="bio-enquiry-status" role="status" aria-live="polite" hidden></p>
+      <p class="bio-enquiry-preview">Form preview · Delivery pending setup</p>
+    </form>`;
+  const form = shell.querySelector('form');
+  const status = form.querySelector('.bio-enquiry-status');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    status.textContent = 'Preview only. Your enquiry has not been sent.';
+    status.hidden = false;
+  });
+  form.addEventListener('input', () => { status.hidden = true; });
+  return shell;
+}
+
+function buildSupportControls() {
+  const support = document.createElement('aside');
+  support.className = 'bio-support';
+  support.setAttribute('aria-label', 'Contact previews');
+  support.innerHTML = `
+    <div class="bio-support-panel" id="bio-support-panel" hidden>
+      <div class="bio-support-heading"><h2></h2><button type="button" class="bio-support-close" aria-label="Close support panel">×</button></div>
+      <p class="bio-support-copy" role="status"></p>
+      <a href="#enquiry-form" class="bio-support-enquiry">View enquiry form <span aria-hidden="true">↗</span></a>
+    </div>
+    <button type="button" class="bio-support-button bio-whatsapp" aria-expanded="false" aria-controls="bio-support-panel" data-support="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20.4 11.3a8.4 8.4 0 0 1-12.4 7.4l-4.4 1.2 1.2-4.3a8.4 8.4 0 1 1 15.6-4.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7.9c.2-.3.5-.3.7 0l1 2c.1.3 0 .5-.4.9l-.4.4c.6 1.2 1.5 2.1 2.8 2.7l.5-.6c.2-.3.5-.4.8-.2l1.8.9c.4.2.4.5.2.9-.5.8-1.4 1.1-2.3.9-3.1-.8-6-3.5-6.2-6.1 0-.8.4-1.4.8-1.8Z" fill="currentColor"/></svg><span>Connect on WhatsApp</span></button>
+    <button type="button" class="bio-support-button bio-chat" aria-expanded="false" aria-controls="bio-support-panel" data-support="chat"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20.5 10.8a8.5 8.5 0 0 1-8.5 8.4c-1 0-2-.2-2.9-.5l-4.4 1 1.1-4.1A8.5 8.5 0 1 1 20.5 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Chat with Us</span></button>`;
+  const panel = support.querySelector('.bio-support-panel');
+  const heading = panel.querySelector('h2');
+  const copy = panel.querySelector('.bio-support-copy');
+  const buttons = [...support.querySelectorAll('[data-support]')];
+  let active = null;
+  function closePanel(returnFocus = false) {
+    panel.hidden = true;
+    buttons.forEach(button => button.setAttribute('aria-expanded', 'false'));
+    if (returnFocus) active?.focus();
+    active = null;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    if (active === button) { closePanel(); return; }
+    active = button;
+    buttons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+    const whatsapp = button.dataset.support === 'whatsapp';
+    heading.textContent = whatsapp ? 'Connect on WhatsApp' : 'Chat with Us';
+    copy.textContent = whatsapp ? 'WhatsApp preview. The contact number will be connected once approved.' : 'Chat preview. Live support will be connected once the client selects a chat service.';
+    panel.hidden = false;
+  }));
+  support.querySelector('.bio-support-close').addEventListener('click', () => closePanel(true));
+  support.querySelector('.bio-support-enquiry').addEventListener('click', () => closePanel());
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) closePanel(true); });
+  document.addEventListener('pointerdown', event => { if (active && !support.contains(event.target)) closePanel(); });
+  return support;
+}
+
+export function mountContactPreviews(root, home) {
+  const shell = buildEnquiryForm();
+  const mobile = document.createElement('section');
+  mobile.className = 'bio-mobile-enquiry';
+  mobile.setAttribute('aria-label', 'Enquiry');
+  home.prepend(mobile);
+  const media = matchMedia(mobileBreakpoint);
+  const place = () => {
+    const card = root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2');
+    const target = card && !media.matches ? card : mobile;
+    if (shell.parentElement !== target) target.append(shell);
+    mobile.hidden = target !== mobile;
+  };
+  place();
+  media.addEventListener('change', place);
+  new MutationObserver(() => {
+    if (!shell.isConnected || (!media.matches && shell.closest('.bio-mobile-enquiry') && root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2'))) place();
+  }).observe(root, { childList: true, subtree: true });
+  const support = buildSupportControls();
+  document.body.append(support);
+  let cookieBanner;
+  let cookieObserver;
+  function syncSupportPosition() {
+    const banner = document.querySelector('.--framer-cookie-banner-container');
+    if (banner !== cookieBanner) {
+      cookieObserver?.disconnect();
+      cookieBanner = banner;
+      if (banner) {
+        cookieObserver = new MutationObserver(syncSupportPosition);
+        for (let node = banner; node && node !== document.body; node = node.parentElement) {
+          cookieObserver.observe(node, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+        }
+      }
+    }
+    let bottom = 12;
+    if (innerWidth <= 620 && banner) {
+      const bounds = banner.getBoundingClientRect();
+      let visible = bounds.height > 0 && bounds.bottom > 0 && bounds.top < innerHeight;
+      for (let node = banner; node && visible && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        visible = style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > .05;
+      }
+      if (visible) bottom = Math.max(bottom, innerHeight - bounds.top + 10);
+    }
+    support.style.setProperty('--bio-support-bottom', `${bottom}px`);
+  }
+  new MutationObserver(syncSupportPosition).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', syncSupportPosition);
+  syncSupportPosition();
+  const selectDemo = () => {
+    shell.querySelector('select').value = 'demo';
+    shell.querySelector('.bio-enquiry-status').hidden = true;
+  };
+  window.addEventListener('click', event => {
+    if (event.target.closest('[data-enquiry-purpose="demo"]')) selectDemo();
+  }, { capture: true });
+  const syncDemoHash = () => { if (location.hash === '#book-demo') selectDemo(); };
+  window.addEventListener('hashchange', syncDemoHash);
+  syncDemoHash();
+}

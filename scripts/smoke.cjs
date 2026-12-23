@@ -44,7 +44,9 @@ async function onScreen(locator) {
         await page.waitForTimeout(4500);
         assert.match(await page.locator('h1:visible').first().textContent(), /Brain injury screening at the point of care\./);
         assert.equal(await page.title(), 'Bioscan Research');
-        assert.equal(await page.locator('#bio-home-content h2').count(), 12);
+        assert.equal(await page.locator('#bio-home-content h2:not(#book-demo)').count(), 12);
+        assert.equal(await page.locator('#enquiry-form:visible').count(), 1);
+        assert.equal(await page.locator('.bio-support-button:visible').count(), 2);
         assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://bio-three-beta.vercel.app/cerebo/assets/bioscan-social-preview.jpg');
         item.overflow = await page.evaluate(() => { scrollTo({ left: 1000, top: 0, behavior: 'instant' }); return { x: scrollX, width: document.documentElement.scrollWidth, viewport: innerWidth }; });
         assert.equal(item.overflow.x, 0, 'horizontal scrolling should be unavailable');
@@ -60,6 +62,18 @@ async function onScreen(locator) {
             assert.equal(item.menuAfter, true);
             await menu.click(); await page.waitForTimeout(500);
           }
+          if (width === 390) await page.locator('.bio-menu-toggle').click();
+          await page.locator('.bio-demo-link').click();
+          await page.waitForFunction(() => document.querySelector('#enquiry-type')?.value === 'demo');
+          const form = page.locator('#enquiry-form');
+          await form.getByLabel('Full name').fill('Preview test');
+          await form.getByLabel('Work email').fill('preview@example.test');
+          await form.getByRole('button', { name: 'Send enquiry' }).click();
+          assert.match(await form.getByRole('status').textContent(), /not been sent/);
+          item.enquiryPreview = true;
+          await page.getByRole('button', { name: 'Chat with Us' }).click();
+          assert.match(await page.locator('#bio-support-panel').innerText(), /Chat preview/);
+          await page.getByRole('button', { name: 'Close support panel' }).click();
           const question = page.locator('#faq details').first();
           await question.scrollIntoViewIfNeeded();
           assert.equal(await question.getAttribute('open'), null);

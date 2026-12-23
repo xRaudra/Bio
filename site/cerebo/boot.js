@@ -1,3 +1,4 @@
+import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
 const assets = '/cerebo/assets/';
@@ -152,6 +153,7 @@ function mount() {
     else if (!hero && !home.isConnected) root.insertAdjacentElement('afterend', home);
   }
   place();
+  mountContactPreviews(root, home);
   initialize(section);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   // Keep the independently managed product section in its proper position if a
