@@ -1,4 +1,4 @@
-import { mountHeroModel } from './hero-model.js?v=rotation-only-1';
+import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
