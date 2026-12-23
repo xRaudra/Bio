@@ -2,7 +2,7 @@
   --bio-blue: #176e9e;
   position: fixed;
   z-index: 1000;
-  top: 36px;
+  top: 32px;
   left: 44px;
   right: 40px;
   display: flex;
@@ -241,3 +241,6 @@ footer.bio-compact-footer .bio-footer-socials svg { display: block; width: 17px;
   footer.bio-compact-footer .bio-footer-layout { column-gap: 12px !important; }
   footer.bio-compact-footer .bio-footer-nav-grid > a { font-size: 13px; }
 }
+
+/* Consistent desktop/laptop top inset; smaller screens retain their own spacing. */
+@media (min-width: 1200px) { .bio-nav { top: 32px !important; } }
