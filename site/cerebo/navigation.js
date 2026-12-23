@@ -1,4 +1,5 @@
 import { applyRollingText } from './link-motion.js';
+import { mountMegaMenu } from './mega-menu.js';
 export function mountNavigation() {
   const nav = document.createElement('nav');
   nav.className = 'bio-nav';
@@ -7,28 +8,36 @@ export function mountNavigation() {
     <a href="#main" class="bio-home" aria-label="Bioscan Research home"><img src="/cerebo/assets/bioscan-logo.webp" width="500" height="210" alt="Bioscan Research"></a>
     <button class="bio-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bio-nav-links">⋮</button>
     <ul id="bio-nav-links" class="bio-nav-links" data-open="false">
-      <li><a class="bio-product" aria-label="CEREBO®" href="#cerebo-showcase">CEREBO<sup>®</sup></a></li>
-      <li><a href="#about-us">About Us</a></li>
-      <li><a href="#technology-research">Technology &amp; Research</a></li>
-      <li><a href="#who-we-serve">Who we serve?</a></li>
-      <li><a href="#resources">Resources</a></li>
-      <li><a class="bio-contact" href="#contact-us">Contact us</a></li>
+      <li><button type="button" class="bio-menu-trigger bio-product" data-mega-group="cerebo" aria-expanded="false" aria-controls="bio-mega-menu">CEREBO<sup>®</sup></button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="about" aria-expanded="false" aria-controls="bio-mega-menu">About Us</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="technology" aria-expanded="false" aria-controls="bio-mega-menu">Technology &amp; Research</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="audiences" aria-expanded="false" aria-controls="bio-mega-menu">Who we serve?</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="resources" aria-expanded="false" aria-controls="bio-mega-menu">Resources</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="contact" aria-expanded="false" aria-controls="bio-mega-menu">Contact us</button></li>
       <li><a class="bio-demo-link" data-enquiry-purpose="demo" href="#book-demo">Book a Demo</a></li>
     </ul>`;
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');
-  links.querySelectorAll('li > a, li > span').forEach(applyRollingText);
+  links.querySelectorAll(':scope > li > a, :scope > li > button').forEach(applyRollingText);
+  const compact = matchMedia('(max-width: 1240px)');
+  const mega = mountMegaMenu(nav, links, compact);
   function setOpen(open) {
+    if (!open) mega.close();
     links.dataset.open = String(open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     menu.textContent = open ? '✕' : '⋮';
   }
   menu.addEventListener('click', () => setOpen(links.dataset.open !== 'true'));
-  links.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && links.dataset.open === 'true') { setOpen(false); menu.focus(); } });
+  window.addEventListener('click', event => {
+    if (event.target.closest('.bio-mega-item, .bio-demo-link')) setOpen(false);
+  }, { capture: true });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mega.isOpen()) mega.close(true);
+    else if (event.key === 'Escape' && links.dataset.open === 'true') { setOpen(false); menu.focus(); }
+  });
   document.addEventListener('pointerdown', event => { if (!nav.contains(event.target)) setOpen(false); });
-  matchMedia('(max-width: 1240px)').addEventListener('change', () => setOpen(false));
+  compact.addEventListener('change', () => setOpen(false));
   let previousY = Math.max(0, window.scrollY);
   let anchorY = previousY;
   let direction = 0;

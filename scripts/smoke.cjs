@@ -55,12 +55,26 @@ async function onScreen(locator) {
           if (await onScreen(cookie)) { await cookie.click(); await page.waitForTimeout(1600); item.cookieDismissed = !await onScreen(cookie); assert.equal(item.cookieDismissed, true); }
           if (width === 390) {
             const menu = page.locator('.bio-menu-toggle:visible').first();
-            const link = page.locator('.bio-nav a[href="#cerebo-showcase"]:visible').first();
-            item.menuBefore = await onScreen(link);
+            const trigger = page.locator('.bio-nav [data-mega-group="cerebo"]');
+            item.menuBefore = await onScreen(trigger);
             await menu.click(); await page.waitForTimeout(800);
-            item.menuAfter = await onScreen(link);
+            item.menuAfter = await onScreen(trigger);
             assert.equal(item.menuAfter, true);
+            await trigger.click();
+            assert.equal(await page.locator('#bio-mega-menu').isVisible(), true);
+            assert.equal(await page.locator('#bio-mega-menu a[href="#cerebo-showcase"]').count(), 1);
             await menu.click(); await page.waitForTimeout(500);
+          }
+          if (width === 1440) {
+            await page.locator('[data-mega-group="technology"]').hover();
+            const dropdown = page.locator('#bio-mega-menu');
+            await dropdown.waitFor();
+            const initial = await dropdown.locator('img').getAttribute('src');
+            await dropdown.locator('.bio-mega-item').nth(1).hover();
+            assert.notEqual(await dropdown.locator('img').getAttribute('src'), initial);
+            await page.mouse.move(30, 700);
+            await dropdown.waitFor({ state: 'hidden' });
+            item.megaPreviewChanged = true;
           }
           if (width === 390) await page.locator('.bio-menu-toggle').click();
           await page.locator('.bio-demo-link').click();

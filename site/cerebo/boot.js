@@ -41,7 +41,7 @@ function renderShowcase() {
           </div>
         </div>
       </div>
-      <div class="ce-views">
+      <div class="ce-views" id="cerebo-views">
         <h3>Device views</h3>
         <button class="ce-3d-button" type="button" data-view="3d" aria-pressed="true"><span>Interactive 3D</span><span aria-hidden="true">360°</span></button>
         <div class="ce-gallery" role="group" aria-label="Reference product renders">

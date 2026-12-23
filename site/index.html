@@ -189,6 +189,7 @@
 <style id="bio-viewport-guard">html,body{overflow-x:clip}</style><script src="/navigation.js" defer></script><link rel="stylesheet" href="/cerebo/showcase.css"><script type="module" src="/cerebo/boot.js"></script><link rel="stylesheet" href="/cerebo/navigation.css"><link rel="stylesheet" href="/cerebo/home-content.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bio-three-beta.vercel.app/#organization", "name": "Bioscan Research", "url": "https://bio-three-beta.vercel.app/", "logo": "https://bio-three-beta.vercel.app/cerebo/assets/bioscan-logo.webp", "description": "Bioscan Research develops CEREBO®, a portable, non-invasive AI-assisted brain injury screening device based on near-infrared spectroscopy for point-of-care use."}, {"@type": "WebSite", "@id": "https://bio-three-beta.vercel.app/#website", "url": "https://bio-three-beta.vercel.app/", "name": "Bioscan Research", "description": "Bioscan Research develops CEREBO®, a portable, non-invasive AI-assisted brain injury screening device based on near-infrared spectroscopy for point-of-care use.", "publisher": {"@id": "https://bio-three-beta.vercel.app/#organization"}}]}</script>
 <link rel="stylesheet" href="/cerebo/contact-preview.css">
+<link rel="stylesheet" href="/cerebo/mega-menu.css">
 </head>
 <body>
 	
@@ -360,7 +361,7 @@
     <div class="bio-panel bio-problem-panel"><p class="bio-eyebrow">At the point of care</p><h3>Support earlier, informed assessment.</h3><p>CEREBO® is designed to assist trained healthcare professionals during initial screening and triage for suspected intracranial bleeding.</p></div>
   </section>
   <div id="bio-showcase-slot"><section class="cerebo-showcase" id="cerebo-showcase"><div class="ce-heading"><p class="ce-brand">BIOSCAN RESEARCH</p><h2>Introducing CEREBO®.</h2><p>Explore the handheld, non-invasive brain injury screening device, its touchscreen and optical sensor assembly from every angle.</p></div><img src="/cerebo/assets/CEREBO_v37_01_side_three_quarter.webp" alt="CEREBO handheld brain injury screening device" loading="lazy" style="display:block;width:100%;max-width:420px;margin:auto;height:auto"></section></div>
-  <section class="bio-section" aria-labelledby="benefits-title">
+  <section class="bio-section" id="product-benefits" aria-labelledby="benefits-title">
     <div class="bio-section-copy"><p class="bio-eyebrow">Designed for care</p><h2 id="benefits-title">From innovation to practical screening.</h2><p>Five priorities guide the development of CEREBO® and Bioscan Research's approach to neurological assessment.</p></div>
     <div class="bio-grid bio-five">
       <article class="bio-card"><h3>Non-invasive</h3><p>Uses near-infrared light for optical measurements without ionising radiation.</p></article>
@@ -374,7 +375,7 @@
     <div class="bio-section-copy"><p class="bio-eyebrow">Technology &amp; research</p><h2 id="technology-title">Light-based measurements. AI-assisted insights.</h2><p>Near-infrared spectroscopy (NIRS) measures the interaction of light with tissue. CEREBO® uses these optical signals and machine learning to support screening for traumatic intracranial bleeding.</p></div>
     <div class="bio-tech-grid">
       <div class="bio-panel bio-device-panel"><img src="/cerebo/assets/CEREBO_v37_03_sensor.webp" alt="CEREBO optical sensor assembly" loading="lazy" decoding="async"></div>
-      <div class="bio-step-list"><article class="bio-card"><h3>1. Capture optical signals</h3><p>A trained healthcare professional uses the probe to collect measurements from selected locations on the head.</p></article><article class="bio-card"><h3>2. Analyse the measurements</h3><p>The device processes patterns in light absorption using its machine-learning technology.</p></article><article class="bio-card"><h3>3. Support clinical triage</h3><p>The screening result provides additional information for clinical assessment and decisions about further evaluation.</p></article></div>
+      <div class="bio-step-list"><article class="bio-card"><h3>1. Capture optical signals</h3><p>A trained healthcare professional uses the probe to collect measurements from selected locations on the head.</p></article><article class="bio-card" id="ai-assisted-assessment"><h3>2. Analyse the measurements</h3><p>The device processes patterns in light absorption using its machine-learning technology.</p></article><article class="bio-card"><h3>3. Support clinical triage</h3><p>The screening result provides additional information for clinical assessment and decisions about further evaluation.</p></article></div>
     </div>
   </section>
   <section class="bio-section bio-research" id="clinical-evidence" aria-labelledby="evidence-title">
@@ -388,11 +389,11 @@
   <section class="bio-section" id="who-we-serve" aria-labelledby="audiences-title">
     <div class="bio-section-copy"><p class="bio-eyebrow">Who we serve?</p><h2 id="audiences-title">Built around the needs of healthcare.</h2><p>Explore how our work relates to the people making decisions in neurological care, research and healthcare delivery.</p></div>
     <div class="bio-grid bio-five">
-      <article class="bio-card"><h3>Clinicians &amp; trauma teams</h3><p>Explore the screening workflow and published clinical evidence.</p><a href="#clinical-evidence">Explore evidence →</a></article>
-      <article class="bio-card"><h3>Hospitals &amp; procurement</h3><p>Understand the product, design and potential place in point-of-care workflows.</p><a href="#cerebo-showcase">Explore CEREBO® →</a></article>
-      <article class="bio-card"><h3>Researchers &amp; institutions</h3><p>Investigate the optical technology and published studies.</p><a href="#technology-research">Explore technology →</a></article>
-      <article class="bio-card"><h3>Patients &amp; families</h3><p>Understand the device's screening purpose and relationship to clinical care.</p><a href="#faq">Read common questions →</a></article>
-      <article class="bio-card"><h3>Investors &amp; partners</h3><p>Learn about Bioscan Research's mission and vision for accessible neurological technology.</p><a href="#about-us">Explore our vision →</a></article>
+      <article class="bio-card" id="audience-clinicians"><h3>Clinicians &amp; trauma teams</h3><p>Explore the screening workflow and published clinical evidence.</p><a href="#clinical-evidence">Explore evidence →</a></article>
+      <article class="bio-card" id="audience-hospitals"><h3>Hospitals &amp; procurement</h3><p>Understand the product, design and potential place in point-of-care workflows.</p><a href="#cerebo-showcase">Explore CEREBO® →</a></article>
+      <article class="bio-card" id="audience-researchers"><h3>Researchers &amp; institutions</h3><p>Investigate the optical technology and published studies.</p><a href="#technology-research">Explore technology →</a></article>
+      <article class="bio-card" id="audience-patients"><h3>Patients &amp; families</h3><p>Understand the device's screening purpose and relationship to clinical care.</p><a href="#faq">Read common questions →</a></article>
+      <article class="bio-card" id="audience-investors"><h3>Investors &amp; partners</h3><p>Learn about Bioscan Research's mission and vision for accessible neurological technology.</p><a href="#about-us">Explore our vision →</a></article>
     </div>
   </section>
   <section class="bio-section bio-impact" aria-labelledby="impact-title">
@@ -401,7 +402,7 @@
   </section>
   <section class="bio-section" id="about-us" aria-labelledby="vision-title">
     <div class="bio-section-copy"><p class="bio-eyebrow">About Bioscan Research</p><h2 id="vision-title">Making neurological assessment more accessible.</h2><p>Bioscan Research develops medical technology that combines photonics, electronics and software. Our vision is to bring advanced neurological assessment closer to patients, with an emphasis on portability, affordability and practical use across healthcare settings.</p></div>
-    <div class="bio-grid bio-three"><article class="bio-card"><h3>Accessible care</h3><p>Work towards wider access to objective screening technologies.</p></article><article class="bio-card"><h3>Scientific rigour</h3><p>Build on engineering, clinical collaboration and published research.</p></article><article class="bio-card"><h3>Global scalability</h3><p>Develop solutions with the needs of varied healthcare systems in mind.</p></article></div>
+    <div class="bio-grid bio-three"><article class="bio-card"><h3>Accessible care</h3><p>Work towards wider access to objective screening technologies.</p></article><article class="bio-card"><h3>Scientific rigour</h3><p>Build on engineering, clinical collaboration and published research.</p></article><article class="bio-card" id="global-scalability"><h3>Global scalability</h3><p>Develop solutions with the needs of varied healthcare systems in mind.</p></article></div>
   </section>
   <section class="bio-section" id="resources" aria-labelledby="milestones-title">
     <div class="bio-section-copy"><p class="bio-eyebrow">Resources &amp; milestones</p><h2 id="milestones-title">Progress through research and collaboration.</h2><p>Explore milestones in the development of CEREBO® and Bioscan Research.</p></div>
