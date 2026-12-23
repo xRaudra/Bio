@@ -49,12 +49,13 @@ function setupSlots(home) {
   return result;
 }
 export function mountJourney(root, home, showcase) {
-  const hero = root.querySelector('header[data-framer-name="Hero"]');
+  let hero = root.querySelector('header[data-framer-name="Hero"]');
   if (!hero || !showcase) return null;
   const heroAnchor = document.createElement('div');
   heroAnchor.className = 'bio-hero-model bio-journey-hero-anchor';
   heroAnchor.innerHTML = '<div class="bio-hero-media"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">drag to rotate</span></div>';
   function placeHero() {
+    hero = root.querySelector('header[data-framer-name="Hero"]') || hero;
     const candidates = [...hero.querySelectorAll('[data-framer-name="Phone Sticky"]')];
     const target = candidates.find(node => node.getBoundingClientRect().width > 0) || candidates[0];
     if (target && heroAnchor.parentElement !== target) target.append(heroAnchor);
@@ -164,6 +165,7 @@ export function mountJourney(root, home, showcase) {
     const galleryImage = selected!=='3d' && (pose.kind==='showcase'||(y>gr.top&&y<gr.bottom));
     const interactive = visible && !galleryImage && (pose.kind==='hero'||pose.kind==='showcase');
     stage.dataset.location=pose.kind;
+    stage.dataset.zone=pose.section?.id || (pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
     stage.dataset.interactive=String(interactive);
     stage.style.visibility=visible&&!galleryImage?'visible':'hidden';
     const canvas = host.querySelector('canvas');
@@ -182,6 +184,7 @@ export function mountJourney(root, home, showcase) {
   function updateGallery() {
     const is3D=selected==='3d';
     showcase.querySelector('.ce-stage').dataset.mode=selected;
+    showcase.querySelector('.ce-stage').dataset.state=is3D?(viewer?'ready':stage.dataset.state):'image';
     showcase.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===selected)));
     showcasePoster.hidden=is3D;
     toolbar.hidden=!is3D||!viewer;
@@ -213,7 +216,7 @@ export function mountJourney(root, home, showcase) {
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
       const {createViewer}=await import('./viewer.bundle.js?v=journey-1');
-      viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.72});
+      viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       poster.hidden=true;
       galleryStatus.textContent='';
