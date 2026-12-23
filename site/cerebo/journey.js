@@ -9,7 +9,7 @@ const placements = [
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
-const ease = t => t * t * (3 - 2 * t);
+const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
 export function supportsJourney() {
   // Respect reduced motion and avoid a WebGL download on data-saving connections.
   return !matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -179,8 +179,9 @@ export function mountJourney(root, home, showcase) {
   const modeLabel = showcase.querySelector('.ce-mode-label');
   const galleryStatus = showcase.querySelector('.ce-status');
   let viewer = null, viewerActive = false, selected = '3d', pending = 0;
-  let lastKind = '', lastYaw = null, lastTransform = '';
-  let lastZone = '', dockedSlot = null;
+  let lastYaw = null, lastTransform = '', lastZone = '';
+  let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = 0;
+  let galleryBounds = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -190,134 +191,117 @@ export function mountJourney(root, home, showcase) {
     {slot:footerSlot, section:footer, yaw:.02, kind:'footer'}
   ];
   function pointFor(entry) {
-    const rect = entry.slot.getBoundingClientRect();
-    const y = scrollY + rect.top;
-    const small = innerWidth < 768;
-    let width = Math.min(rect.width, small ? 290 : ['reveal','benefits','audience','workflow'].includes(entry.scene) ? 520 : 440);
-    let height = width * 1.25;
-    let x = rect.left + rect.width / 2;
-    let start, end, anchorY;
-    if (entry.kind === 'hero') {
-      width = Math.min(rect.width, 550);
-      height = Math.min(rect.height, width * 1.27);
-      start = y + rect.height / 2;
-      end = Math.max(start, hero.getBoundingClientRect().bottom + scrollY - height / 2);
-    } else if (entry.kind === 'showcase') {
-      width = Math.min(rect.width * .84, rect.height * .8, 490);
-      height = width * 1.25;
-      const middle = y + rect.height / 2;
-      start = middle - Math.min(140, rect.height*.28);
-      end = middle + Math.min(140, rect.height*.28);
-    } else if (entry.kind === 'footer') {
-      width = Math.min(rect.width * 1.18, small ? 360 : 570);
-      height = width * 1.25;
-      start = end = footer.getBoundingClientRect().top + scrollY;
-    } else if (entry.scene === 'feature-card') {
+    const rect=entry.slot.getBoundingClientRect();
+    const small=innerWidth<768;
+    const central=['reveal','benefits','audience','workflow'].includes(entry.scene);
+    let width=Math.min(rect.width,small?290:central?520:440), height;
+    let y=scrollY+rect.top+rect.height/2;
+    let hold=Math.min(innerHeight*.19,rect.height*.22);
+    if(entry.kind==='hero') {
+      width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
+      hold=Math.min(innerHeight*.30,rect.height*.32);
+    } else if(entry.kind==='showcase') {
+      width=Math.min(rect.width*.84,rect.height*.8,490);height=width*1.25;
+    } else if(entry.kind==='footer') {
+      width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
+      y=footer.getBoundingClientRect().top+scrollY;hold=0;
+    } else if(entry.scene==='feature-card') {
       width=Math.min(rect.width*.94,rect.height*.82,small?290:430);
       height=width*1.25;
-      anchorY=y+rect.height/2;
-      const hold=Math.min(innerHeight*.18,rect.height*.20);
-      start=anchorY-hold;end=anchorY+hold;
-    } else if (['reveal','benefits','audience','workflow'].includes(entry.scene)) {
-      width=Math.min(width,rect.height*.8);
-      height=width*1.25;
-      anchorY=y+rect.height/2;
-      const hold=Math.min(innerHeight*.24,rect.height*.24);
-      start=anchorY-hold;end=anchorY+hold;
     } else {
-      width = Math.min(width, rect.height * .8);
-      height = width * 1.25;
-      start = y + height / 2;
-      end = Math.max(start, y + rect.height - height / 2);
+      width=Math.min(width,rect.height*.8);height=width*1.25;
     }
-    const roll = entry.scene === 'feature-card' ? -12 : entry.kind === 'hero' || entry.kind === 'showcase' || entry.kind === 'footer' ? 0 : entry.side === 'left' ? -5 : entry.side === 'right' ? 5 : 0;
-    return { ...entry, start, end, anchorY, x, width, height, roll, opacity:1 };
+    const roll=entry.scene==='feature-card'?-12:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
+    return {...entry,anchorY:y,hold,x:rect.left+rect.width/2,width,height,roll,opacity:1};
   }
-  function sample(points, focus) {
-    if (focus <= points[0].start) return {...points[0],y:points[0].start};
-    for (let i = 0; i < points.length; i++) {
-      const p = points[i];
-      if (focus <= p.end) {
-        const progress = clamp((focus-p.start)/Math.max(1,p.end-p.start),0,1);
-        // Slowly turn in the feature/optics scenes; other scenes hold a clear display angle.
-        const turn = p.scene==='feature-card' ? .22 : p.scene==='benefits' ? .42 : p.scene==='audience' ? .28 : .10;
-        const yaw = p.kind==='section' ? p.yaw + turn*Math.sin(Math.PI*progress) : p.yaw;
-        return {...p,y:p.anchorY??focus,yaw};
+  function sample(points,focus) {
+    if(focus<=points[0].start)return {...points[0],y:points[0].anchorY};
+    for(let i=0;i<points.length;i++){
+      const p=points[i],q=points[i+1];
+      if(focus<=p.end || !q) {
+        const progress=clamp((focus-p.start)/Math.max(1,p.end-p.start),0,1);
+        const turn=p.scene==='feature-card'?.18:p.scene==='benefits'?.34:p.scene==='audience'?.22:0;
+        return {...p,y:p.anchorY,yaw:p.yaw+turn*Math.sin(Math.PI*progress)**2};
       }
-      const q = points[i+1];
-      if (q && focus < q.start) {
-        const t = ease(clamp((focus-p.end) / Math.max(1, q.start-p.end),0,1));
-        const arc = Math.sin(Math.PI*t);
-        const crossing = Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
-        const isCardTravel = p.scene==='feature-card'||q.scene==='feature-card';
-        // A slight pull-back and turn during travel lets the device settle in each scene.
-        const travelScale = 1 - (innerWidth<768?.35:crossing?.25:.10)*arc;
-        return {kind:'transition', x:mix(p.x,q.x,t), y:mix(p.anchorY??p.end,q.anchorY??q.start,t),
-          width:mix(p.width,q.width,t)*travelScale,height:mix(p.height,q.height,t)*travelScale,
-          yaw:mix(p.yaw,q.yaw,t)+.28*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?7:-7)*arc,
-          opacity:1-(innerWidth<768?.86:isCardTravel?.72:crossing?.40:.12)*arc};
+      if(focus<q.start){
+        const t=ease(clamp((focus-p.end)/Math.max(1,q.start-p.end),0,1));
+        const arc=Math.sin(Math.PI*t)**2;
+        const crossing=Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
+        const shrink=1-(innerWidth<768?.20:crossing?.17:.06)*arc;
+        return {kind:'transition',x:mix(p.x,q.x,t),y:mix(p.anchorY,q.anchorY,t),
+          width:mix(p.width,q.width,t)*shrink,height:mix(p.height,q.height,t)*shrink,
+          yaw:mix(p.yaw,q.yaw,t)+.16*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?4:-4)*arc,opacity:1};
       }
     }
-    const last = points[points.length-1];
-    return {...last,y:last.end};
+    return {...points[points.length-1],y:points[points.length-1].anchorY};
   }
   function update() {
-    pending = 0;
+    pending=0;
     placeHero();
-    const points = ordered().map(pointFor).filter(p=>p.width>30&&p.height>30);
-    if (!points.length) return;
-    const focus = scrollY + innerHeight * .52;
-    const pose = sample(points,focus);
-    const activeSlot=pose.slot?.querySelector('.bio-scene-poster') ? pose.slot : null;
-    if(dockedSlot!==activeSlot){dockedSlot?.classList.remove('bio-device-docked');activeSlot?.classList.add('bio-device-docked');dockedSlot=activeSlot;}
+    // Read stable anchor geometry first; cap the hold windows so no adjacent
+    // sections overlap, even on compact screens or after an FAQ opens.
+    const points=ordered().map(pointFor).filter(p=>p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
+    if(!points.length)return;
+    points.forEach((p,i)=>{
+      const prev=points[i-1],next=points[i+1];
+      p.start=p.anchorY-Math.min(p.hold,prev?(p.anchorY-prev.anchorY)*.30:p.hold);
+      p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
+    });
+    const pose=sample(points,scrollY+innerHeight*.52);
+    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
+    const gr=galleryMedia.getBoundingClientRect();
+    galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
+    target={...pose,zone,scale:Math.min(pose.width/440,pose.height/550)};
+    if(!displayed||lastViewport!==innerWidth||Math.abs(displayed.y-target.y)>innerHeight*1.3)displayed={...target};
+    lastViewport=innerWidth;
+    // Scene decoration can animate independently; it never moves the anchor.
     const sceneVisibility=new Map();
-    for(const p of points) {
-      if(!p.slot?.querySelector('.bio-scene-poster')) continue;
-      const r=p.slot.getBoundingClientRect();
-      const progress=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
-      p.slot.style.setProperty('--bio-scene-progress',progress.toFixed(3));
+    for(const p of points){
       const section=p.slot.closest('.bio-scene');
-      if(section)sceneVisibility.set(section,sceneVisibility.get(section)||(r.top<innerHeight*.85&&r.bottom>innerHeight*.12));
+      if(!section)continue;
+      const r=p.slot.getBoundingClientRect();
+      sceneVisibility.set(section,sceneVisibility.get(section)||(r.top<innerHeight*.85&&r.bottom>innerHeight*.12));
     }
     for(const [section,visible] of sceneVisibility)section.classList.toggle('bio-scene-in-view',visible);
-    // Keep the landing model aligned to the original stage when the sticky track is visible.
-    if (pose.kind === 'showcase') {
-      const r = galleryMedia.getBoundingClientRect();
-      pose.y = scrollY + r.top + r.height/2;
+    if(!motionFrame)motionFrame=requestAnimationFrame(renderMotion);
+  }
+  function renderMotion(now) {
+    motionFrame=0;
+    if(!target||!displayed)return;
+    const dt=lastFrame?Math.min(50,now-lastFrame):16.7;
+    lastFrame=now;
+    // Time-based damping, independent of scroll-event frequency and refresh rate.
+    const alpha=1-Math.exp(-dt/72);
+    let unsettled=false;
+    for(const key of ['x','y','scale','roll','yaw','width','height']){
+      const epsilon=key==='scale'||key==='yaw'?.0005:.12;
+      if(Math.abs(target[key]-displayed[key])>epsilon){
+        displayed[key]=mix(displayed[key],target[key],alpha);unsettled=true;
+      }else displayed[key]=target[key];
     }
-    if (pose.kind === 'hero') {
-      const r = heroMedia.getBoundingClientRect();
-      pose.y = scrollY + r.top + r.height/2;
-    }
-    // CSS scales a single fixed-size canvas instead of reallocating WebGL buffers on scroll.
-    const scale = Math.min(pose.width/440,pose.height/550);
-    const x = clamp(pose.x, pose.width/2, innerWidth-pose.width/2);
-    const y = pose.y-scrollY;
-    const transform = 'translate3d('+(x-220)+'px,'+(y-275)+'px,0) scale('+scale+') rotate('+(pose.roll||0)+'deg)';
-    stage.style.opacity=String(pose.opacity ?? 1);
-    if (transform !== lastTransform) { stage.style.transform=transform; lastTransform=transform; }
-    const visible = y+pose.height/2>0 && y-pose.height/2<innerHeight;
-    const gr=galleryMedia.getBoundingClientRect();
-    const galleryImage = selected!=='3d' && (pose.kind==='showcase'||(y>gr.top&&y<gr.bottom));
-    const interactive = visible && !galleryImage && (pose.kind==='hero'||pose.kind==='showcase');
-    stage.dataset.location=pose.kind;
-    stage.dataset.zone=pose.zone || pose.section?.id || (pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
+    const p=displayed, x=clamp(p.x,p.width/2,innerWidth-p.width/2), y=p.y-scrollY;
+    const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
+    if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
+    stage.style.opacity='1';
+    const visible=y+p.height/2>0&&y-p.height/2<innerHeight;
+    const galleryImage=selected!=='3d'&&(target.kind==='showcase'||(galleryBounds&&p.y+p.height/2>galleryBounds.top&&p.y-p.height/2<galleryBounds.bottom));
+    const interactive=visible&&!galleryImage&&(target.kind==='hero'||target.kind==='showcase')&&!unsettled;
+    stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
     stage.style.visibility=visible&&!galleryImage?'visible':'hidden';
-    const canvas = host.querySelector('canvas');
-    if(canvas) canvas.tabIndex=interactive?0:-1;
-    if(viewer && viewerActive !== (visible&&!galleryImage)) {
-      viewerActive=visible&&!galleryImage;
-      viewer.setActive(viewerActive);
+    const canvas=host.querySelector('canvas');
+    if(canvas)canvas.tabIndex=interactive?0:-1;
+    if(viewer&&viewerActive!==(visible&&!galleryImage)){
+      viewerActive=visible&&!galleryImage;viewer.setActive(viewerActive);
     }
-    const zone = stage.dataset.zone;
-    if (viewer && (pose.yaw!==lastYaw || zone!==lastZone)) {
-      viewer.setJourneyYaw?.(pose.yaw,zone!==lastZone);
-      lastYaw=pose.yaw;
+    if(viewer&&(Math.abs(p.yaw-(lastYaw??Infinity))>.0005||target.zone!==lastZone)){
+      viewer.setJourneyYaw?.(p.yaw,target.zone!==lastZone);lastYaw=p.yaw;
     }
-    lastKind=pose.kind; lastZone=zone;
+    lastZone=target.zone;
+    if(unsettled)motionFrame=requestAnimationFrame(renderMotion);
+    else lastFrame=0;
   }
-  function requestUpdate() { if(!pending) pending=requestAnimationFrame(update); }
+  function requestUpdate(){if(!pending)pending=requestAnimationFrame(update);}
   function updateGallery() {
     const is3D=selected==='3d';
     showcase.querySelector('.ce-stage').dataset.mode=selected;
@@ -367,12 +351,12 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-3');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-4');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       poster.hidden=true;
       galleryStatus.textContent='';
-      lastKind='';lastYaw=null;lastZone='';
+      lastYaw=null;lastZone='';
       updateGallery(); requestUpdate();
     } catch(error) {
       host.hidden=true;
