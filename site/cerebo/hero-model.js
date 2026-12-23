@@ -54,7 +54,7 @@ export function mountHeroModel(root) {
     status.textContent = 'Loading interactive 3D…';
     enable.hidden = true;
     host.hidden = false;
-    loading = import('./viewer.bundle.js').then(module => module.createViewer({
+    loading = import('./viewer.bundle.js?v=rotation-only-1').then(module => module.createViewer({
       section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .74,
     })).then(result => {
       viewer = result;
