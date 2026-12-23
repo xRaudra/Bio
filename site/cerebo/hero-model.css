@@ -202,3 +202,116 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
   .bio-contact-with-model .bio-contact-copy { margin-bottom: 0; padding: 24px 20px; }
   .bio-contact-with-model .bio-contact-direct { width: 100%; }
 }
+
+/* Tablet breakpoint is deliberately distinct from the phone hero.
+   The original responsive variants are kept; only their layout is changed. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 {
+    display: grid !important;
+    grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+    align-items: center !important;
+    align-content: center !important;
+    justify-items: stretch;
+    gap: clamp(16px, 2.5vw, 32px) !important;
+    padding: 108px clamp(24px, 4vw, 48px) 36px !important;
+    box-sizing: border-box;
+    min-height: 0 !important;
+    isolation: isolate;
+  }
+  header[data-framer-name="Hero"] .framer-2um82i {
+    grid-column: 1; grid-row: 1;
+    width: 100% !important;
+    min-width: 0; max-width: none;
+    padding: 0 !important;
+    align-self: center;
+    z-index: 3;
+  }
+  header[data-framer-name="Hero"] .framer-quh6p5 {
+    padding: 0 !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  header[data-framer-name="Hero"] .framer-dhxpx3 {
+    max-width: none !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd {
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 14px !important;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd :is(h1,p) {
+    --framer-text-alignment: left !important;
+    text-align: left !important;
+    margin-inline: 0;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd h1 {
+    --framer-font-size: clamp(32px, 4.3vw, 52px) !important;
+    font-size: clamp(32px, 4.3vw, 52px) !important;
+    line-height: 1.08 !important;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd p {
+    --framer-font-size: 15px !important;
+    font-size: 15px !important;
+  }
+  header[data-framer-name="Hero"] .framer-dhxpx3 .bio-hero-awards { text-align: left !important; }
+  header[data-framer-name="Hero"] .bio-certification-groups { margin-inline: 0; }
+  header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications {
+    align-items: flex-start; margin-inline: 0;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    grid-column: 2; grid-row: 1;
+    align-self: center; justify-self: stretch;
+    width: 100% !important; max-width: none !important;
+    min-width: 0;
+    padding: 0 !important; margin: 0 !important;
+    z-index: 2;
+  }
+  header[data-framer-name="Hero"] .bio-hero-model,
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+    height: clamp(310px, 39vw, 440px) !important;
+    max-width: 100% !important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
+    grid-column: 1 / -1; grid-row: 1;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important; height: 100% !important;
+    z-index: -1; overflow: hidden;
+  }
+  header[data-framer-name="Hero"] .framer-1rd4xez {
+    position: absolute !important;
+    left: 75% !important; top: 54% !important; bottom: auto !important;
+    transform: translate(-50%,-50%) !important;
+    width: clamp(240px, 36vw, 420px) !important;
+    height: clamp(240px, 36vw, 420px) !important;
+    max-width: none !important;
+    opacity: 1 !important;
+  }
+  header[data-framer-name="Hero"] .framer-2x7zpo {
+    flex: none !important;
+    width: 100% !important; height: 100% !important;
+  }
+  .bio-home-content .bio-mobile-enquiry {
+    max-width: 880px;
+    margin: 12px 0 26px;
+  }
+  .bio-mobile-enquiry .bio-enquiry-form {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 8px 20px;
+  }
+  .bio-mobile-enquiry .bio-enquiry-form h2,
+  .bio-mobile-enquiry .bio-enquiry-status,
+  .bio-mobile-enquiry .bio-enquiry-preview { grid-column: 1 / -1; }
+  .bio-mobile-enquiry .bio-enquiry-form label[for="enquiry-name"] { grid-column: 1; grid-row: 2; }
+  .bio-mobile-enquiry #enquiry-name { grid-column: 1; grid-row: 3; }
+  .bio-mobile-enquiry .bio-enquiry-form label[for="enquiry-email"] { grid-column: 2; grid-row: 2; }
+  .bio-mobile-enquiry #enquiry-email { grid-column: 2; grid-row: 3; }
+  .bio-mobile-enquiry .bio-enquiry-form label[for="enquiry-type"] { grid-column: 1; grid-row: 4; }
+  .bio-mobile-enquiry #enquiry-type { grid-column: 1; grid-row: 5; }
+  .bio-mobile-enquiry .bio-enquiry-form label[for="enquiry-message"] { grid-column: 2; grid-row: 4; }
+  .bio-mobile-enquiry #enquiry-message { grid-column: 2; grid-row: 5 / 7; min-height: 92px; }
+  .bio-mobile-enquiry .bio-enquiry-submit { grid-column: 1; grid-row: 6; min-height: 44px; }
+}
