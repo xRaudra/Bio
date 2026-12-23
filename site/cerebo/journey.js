@@ -2,9 +2,9 @@ const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
   ['.bio-trust', 'center', .35], ['#screening-challenge', 'left', .7],
-  ['#product-benefits', 'left', -.45], ['#technology-research', 'right', 1.65],
-  ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'right', -.65],
-  ['.bio-impact', 'left', .35], ['#about-us', 'right', -.3],
+  ['#product-benefits', 'center', -.45], ['#technology-research', 'right', 1.65],
+  ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
+  ['.bio-impact', 'center', .35], ['#about-us', 'right', -.3],
   ['#resources', 'left', .6], ['#faq', 'left', -.15]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -22,11 +22,106 @@ function makeSlot() {
   slot.setAttribute('aria-hidden', 'true');
   return slot;
 }
+
+function element(tag, className, text) {
+  const node=document.createElement(tag);
+  if(className) node.className=className;
+  if(text) node.textContent=text;
+  return node;
+}
+function deviceSlot(scene, image = '01_side_three_quarter') {
+  const slot=makeSlot();
+  slot.dataset.scene=scene;
+  const poster=element('img','bio-scene-poster');
+  poster.src=assets+'CEREBO_v37_'+image+'.webp';
+  poster.alt=''; poster.loading='lazy'; poster.decoding='async';
+  slot.append(poster);
+  return slot;
+}
+function detailChip(title, description) {
+  const chip=element('div','bio-detail-chip');
+  chip.append(element('strong','',title),element('span','',description));
+  return chip;
+}
+function prepareScenes(home) {
+  const result=new Map();
+  const trust=home.querySelector('.bio-trust');
+  if(trust) {
+    const copy=element('div','bio-scene-heading');
+    copy.append(...trust.childNodes);
+    const orbit=element('div','bio-detail-orbit');
+    const left=element('div','bio-detail-side bio-detail-left');
+    const right=element('div','bio-detail-side bio-detail-right');
+    const slot=deviceSlot('reveal');
+    left.append(detailChip('Non-invasive','Optical screening'),detailChip('Portable','Handheld design'));
+    right.append(detailChip('NIRS','Near-infrared light'),detailChip('AI-assisted','Machine-learning analysis'));
+    orbit.append(left,slot,right); trust.append(orbit,copy);
+    trust.classList.add('bio-scene','bio-scene-intro');
+    result.set(trust,[{slot,section:trust,yaw:.35,side:'center',kind:'section',scene:'reveal'}]);
+  }
+  const tech=home.querySelector('#technology-research');
+  const benefits=home.querySelector('#product-benefits');
+  if(tech && benefits) benefits.before(tech);
+  if(tech) {
+    const intro=tech.querySelector('.bio-section-copy');
+    const stack=tech.querySelector('.bio-step-list');
+    if(intro && stack) {
+      const entries=[];
+      const views=['03_sensor','02_display','01_side_three_quarter'];
+      const angles=[1.65,-1.1,.3];
+      const tags=[['Near-infrared light','Optical measurements'],['Machine-learning analysis','Signal patterns'],['Screening information','Clinical judgement']];
+      [...stack.children].forEach((card,i)=>{
+        const copy=element('div','bio-feature-text');copy.append(...card.childNodes);
+        const list=element('ul','bio-feature-points');
+        tags[i]?.forEach(label=>list.append(element('li','',label)));
+        copy.append(list);
+        const slot=deviceSlot('feature-card',views[i]);
+        card.classList.add('bio-feature-card');
+        card.append(copy,slot);
+        entries.push({slot,section:tech,yaw:angles[i]??0,side:'right',kind:'section',scene:'feature-card',zone:'feature-'+i});
+      });
+      tech.replaceChildren(intro,stack);tech.classList.add('bio-scene','bio-scene-feature-stack');
+      result.set(tech,entries);
+    }
+  }
+  for(const [selector,scene,yaw] of [['#product-benefits','benefits',-.45],['#who-we-serve','audience',-.65]]) {
+    const section=home.querySelector(selector);
+    const heading=section?.querySelector('.bio-section-copy');
+    const grid=section?.querySelector('.bio-grid');
+    if(!section||!heading||!grid)continue;
+    const slot=deviceSlot(scene);
+    grid.classList.add('bio-scene-network'); grid.append(slot);
+    [...grid.querySelectorAll('.bio-card')].forEach((c,i)=>{c.dataset.sceneCard=String(i+1);});
+    heading.classList.add('bio-scene-heading');
+    section.classList.add('bio-scene','bio-scene-'+scene);
+    result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
+  }
+  const impact=home.querySelector('.bio-impact');
+  if(impact) {
+    const intro=impact.querySelector('.bio-impact-panel');
+    if(intro) {
+      intro.classList.remove('bio-panel','bio-impact-panel');intro.classList.add('bio-scene-heading');
+      const strip=element('div','bio-workflow');
+      const left=element('div','bio-workflow-side');
+      const right=element('div','bio-workflow-side');
+      const slot=deviceSlot('workflow');
+      for(const title of ['Point-of-care screening','Optical measurements']) left.append(detailChip(title,''));
+      for(const title of ['Clinical judgement','Further evaluation']) right.append(detailChip(title,''));
+      strip.append(left,slot,right);impact.replaceChildren(intro,strip);
+      impact.classList.add('bio-scene','bio-scene-workflow');
+      result.set(impact,[{slot,section:impact,yaw:.35,side:'center',kind:'section',scene:'workflow'}]);
+    }
+  }
+  document.body.classList.add('bio-scene-active');
+  return result;
+}
+export function mountStaticScenes(home) { prepareScenes(home); }
+
 function setupSlots(home) {
-  const result = new Map();
+  const result = prepareScenes(home);
   for (const [selector, side, yaw] of placements) {
     const section = home.querySelector(selector);
-    if (!section) continue;
+    if (!section || result.has(section)) continue;
     const slot = makeSlot();
     slot.dataset.scene = selector === '.bio-trust' ? 'reveal' : selector === '#technology-research' ? 'optics' : selector === '#product-benefits' ? 'features' : 'standard';
     section.classList.add('bio-journey-section', 'bio-journey-' + side);
@@ -45,7 +140,7 @@ function setupSlots(home) {
       copy.append(...section.childNodes);
       section.append(copy, slot);
     }
-    result.set(section, { slot, yaw, side, kind: 'section', scene:slot.dataset.scene });
+    result.set(section, [{ slot, section, yaw, side, kind: 'section', scene:slot.dataset.scene }]);
   }
   return result;
 }
@@ -85,23 +180,23 @@ export function mountJourney(root, home, showcase) {
   const galleryStatus = showcase.querySelector('.ce-status');
   let viewer = null, viewerActive = false, selected = '3d', pending = 0;
   let lastKind = '', lastYaw = null, lastTransform = '';
-  let lastZone = '';
+  let lastZone = '', dockedSlot = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
-    ...[...home.querySelectorAll('.bio-section, #cerebo-showcase')].map(section =>
-      section === showcase ? {slot:galleryMedia,section,yaw:-.16,kind:'showcase'} :
-      sectionSlots.has(section) ? {...sectionSlots.get(section),section} : null).filter(Boolean),
+    ...[...home.querySelectorAll('.bio-section, #cerebo-showcase')].flatMap(section =>
+      section === showcase ? [{slot:galleryMedia,section,yaw:-.16,kind:'showcase'}] :
+      sectionSlots.get(section) || []),
     {slot:footerSlot, section:footer, yaw:.02, kind:'footer'}
   ];
   function pointFor(entry) {
     const rect = entry.slot.getBoundingClientRect();
     const y = scrollY + rect.top;
     const small = innerWidth < 768;
-    let width = Math.min(rect.width, small ? 290 : entry.scene === 'reveal' ? 500 : 440);
+    let width = Math.min(rect.width, small ? 290 : ['reveal','benefits','audience','workflow'].includes(entry.scene) ? 520 : 440);
     let height = width * 1.25;
     let x = rect.left + rect.width / 2;
-    let start, end;
+    let start, end, anchorY;
     if (entry.kind === 'hero') {
       width = Math.min(rect.width, 550);
       height = Math.min(rect.height, width * 1.27);
@@ -117,14 +212,26 @@ export function mountJourney(root, home, showcase) {
       width = Math.min(rect.width * 1.18, small ? 360 : 570);
       height = width * 1.25;
       start = end = footer.getBoundingClientRect().top + scrollY;
+    } else if (entry.scene === 'feature-card') {
+      width=Math.min(rect.width*.94,rect.height*.82,small?290:430);
+      height=width*1.25;
+      anchorY=y+rect.height/2;
+      const hold=Math.min(innerHeight*.18,rect.height*.20);
+      start=anchorY-hold;end=anchorY+hold;
+    } else if (['reveal','benefits','audience','workflow'].includes(entry.scene)) {
+      width=Math.min(width,rect.height*.8);
+      height=width*1.25;
+      anchorY=y+rect.height/2;
+      const hold=Math.min(innerHeight*.24,rect.height*.24);
+      start=anchorY-hold;end=anchorY+hold;
     } else {
       width = Math.min(width, rect.height * .8);
       height = width * 1.25;
       start = y + height / 2;
       end = Math.max(start, y + rect.height - height / 2);
     }
-    const roll = entry.kind === 'hero' || entry.kind === 'showcase' || entry.kind === 'footer' ? 0 : entry.side === 'left' ? -5 : entry.side === 'right' ? 5 : 0;
-    return { ...entry, start, end, x, width, height, roll, opacity:1 };
+    const roll = entry.scene === 'feature-card' ? -12 : entry.kind === 'hero' || entry.kind === 'showcase' || entry.kind === 'footer' ? 0 : entry.side === 'left' ? -5 : entry.side === 'right' ? 5 : 0;
+    return { ...entry, start, end, anchorY, x, width, height, roll, opacity:1 };
   }
   function sample(points, focus) {
     if (focus <= points[0].start) return {...points[0],y:points[0].start};
@@ -133,21 +240,22 @@ export function mountJourney(root, home, showcase) {
       if (focus <= p.end) {
         const progress = clamp((focus-p.start)/Math.max(1,p.end-p.start),0,1);
         // Slowly turn in the feature/optics scenes; other scenes hold a clear display angle.
-        const turn = p.scene==='optics' ? .48 : p.scene==='features' ? .3 : .10;
+        const turn = p.scene==='feature-card' ? .22 : p.scene==='benefits' ? .42 : p.scene==='audience' ? .28 : .10;
         const yaw = p.kind==='section' ? p.yaw + turn*Math.sin(Math.PI*progress) : p.yaw;
-        return {...p,y:focus,yaw};
+        return {...p,y:p.anchorY??focus,yaw};
       }
       const q = points[i+1];
       if (q && focus < q.start) {
         const t = ease(clamp((focus-p.end) / Math.max(1, q.start-p.end),0,1));
         const arc = Math.sin(Math.PI*t);
         const crossing = Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
+        const isCardTravel = p.scene==='feature-card'||q.scene==='feature-card';
         // A slight pull-back and turn during travel lets the device settle in each scene.
         const travelScale = 1 - (innerWidth<768?.35:crossing?.25:.10)*arc;
-        return {kind:'transition', x:mix(p.x,q.x,t), y:focus,
+        return {kind:'transition', x:mix(p.x,q.x,t), y:mix(p.anchorY??p.end,q.anchorY??q.start,t),
           width:mix(p.width,q.width,t)*travelScale,height:mix(p.height,q.height,t)*travelScale,
           yaw:mix(p.yaw,q.yaw,t)+.28*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?7:-7)*arc,
-          opacity:1-(innerWidth<768?.86:crossing?.40:.12)*arc};
+          opacity:1-(innerWidth<768?.86:isCardTravel?.72:crossing?.40:.12)*arc};
       }
     }
     const last = points[points.length-1];
@@ -160,6 +268,18 @@ export function mountJourney(root, home, showcase) {
     if (!points.length) return;
     const focus = scrollY + innerHeight * .52;
     const pose = sample(points,focus);
+    const activeSlot=pose.slot?.querySelector('.bio-scene-poster') ? pose.slot : null;
+    if(dockedSlot!==activeSlot){dockedSlot?.classList.remove('bio-device-docked');activeSlot?.classList.add('bio-device-docked');dockedSlot=activeSlot;}
+    const sceneVisibility=new Map();
+    for(const p of points) {
+      if(!p.slot?.querySelector('.bio-scene-poster')) continue;
+      const r=p.slot.getBoundingClientRect();
+      const progress=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);
+      p.slot.style.setProperty('--bio-scene-progress',progress.toFixed(3));
+      const section=p.slot.closest('.bio-scene');
+      if(section)sceneVisibility.set(section,sceneVisibility.get(section)||(r.top<innerHeight*.85&&r.bottom>innerHeight*.12));
+    }
+    for(const [section,visible] of sceneVisibility)section.classList.toggle('bio-scene-in-view',visible);
     // Keep the landing model aligned to the original stage when the sticky track is visible.
     if (pose.kind === 'showcase') {
       const r = galleryMedia.getBoundingClientRect();
@@ -181,7 +301,7 @@ export function mountJourney(root, home, showcase) {
     const galleryImage = selected!=='3d' && (pose.kind==='showcase'||(y>gr.top&&y<gr.bottom));
     const interactive = visible && !galleryImage && (pose.kind==='hero'||pose.kind==='showcase');
     stage.dataset.location=pose.kind;
-    stage.dataset.zone=pose.section?.id || (pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
+    stage.dataset.zone=pose.zone || pose.section?.id || (pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
     stage.dataset.interactive=String(interactive);
     stage.style.visibility=visible&&!galleryImage?'visible':'hidden';
     const canvas = host.querySelector('canvas');
@@ -224,7 +344,7 @@ export function mountJourney(root, home, showcase) {
     }
   }, {threshold:.12,rootMargin:'0px 0px -35px 0px'});
   for (const section of home.querySelectorAll('.bio-section')) {
-    const cards = section.querySelectorAll('.bio-card,.bio-problem-panel,.bio-faq-list details');
+    const cards = section.querySelectorAll('.bio-card,.bio-problem-panel,.bio-faq-list details,.bio-detail-chip');
     cards.forEach((card,index)=>{
       card.style.setProperty('--bio-motion-delay',Math.min(index,4)*65+'ms');
       reveal.observe(card);
@@ -235,7 +355,7 @@ export function mountJourney(root, home, showcase) {
   window.addEventListener('resize',requestUpdate,{passive:true});
   const ro=new ResizeObserver(requestUpdate);
   ro.observe(home); ro.observe(hero); ro.observe(galleryMedia); ro.observe(footer);
-  for(const info of sectionSlots.values()) ro.observe(info.slot);
+  for(const infos of sectionSlots.values()) for(const info of infos) ro.observe(info.slot);
   new MutationObserver(()=>{if(!heroAnchor.isConnected||!heroAnchor.parentElement?.getBoundingClientRect().width)placeHero();requestUpdate();}).observe(root,{childList:true,subtree:true});
   document.fonts?.ready.then(requestUpdate);
   document.addEventListener('toggle',requestUpdate,true);
@@ -247,7 +367,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-2');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-3');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       poster.hidden=true;
