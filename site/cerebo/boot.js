@@ -20,8 +20,8 @@ function renderShowcase() {
   section.innerHTML = `
     <div class="ce-heading">
       <p class="ce-brand">BIOSCAN RESEARCH</p>
-      <h2 id="cerebo-title">Introducing CEREBO®.</h2>
-      <p>Explore the handheld, non-invasive brain injury screening device, its touchscreen and optical sensor assembly from every angle.</p>
+      <h2 id="cerebo-title">Meet CEREBO®.</h2>
+      <p>Meet the handheld, non-invasive screening device designed to help trained healthcare professionals assess suspected traumatic intracranial bleeding. Explore its design in 3D.</p>
     </div>
     <div class="ce-layout">
       <div class="ce-stage" data-mode="3d" data-state="poster">
