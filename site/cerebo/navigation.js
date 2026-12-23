@@ -10,10 +10,10 @@ export function mountNavigation() {
     <ul id="bio-nav-links" class="bio-nav-links" data-open="false">
       <li><button type="button" class="bio-menu-trigger bio-product" data-mega-group="cerebo" aria-expanded="false" aria-controls="bio-mega-menu">CEREBO<sup>®</sup></button></li>
       <li><button type="button" class="bio-menu-trigger" data-mega-group="about" aria-expanded="false" aria-controls="bio-mega-menu">About Us</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="technology" aria-expanded="false" aria-controls="bio-mega-menu">Technology &amp; Research</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="audiences" aria-expanded="false" aria-controls="bio-mega-menu">Who we serve?</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="technology" aria-expanded="false" aria-controls="bio-mega-menu">Technology</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="clinical" aria-expanded="false" aria-controls="bio-mega-menu">Clinical Evidence</button></li>
+      <li><button type="button" class="bio-menu-trigger" data-mega-group="audiences" aria-expanded="false" aria-controls="bio-mega-menu">Who we serve</button></li>
       <li><button type="button" class="bio-menu-trigger" data-mega-group="resources" aria-expanded="false" aria-controls="bio-mega-menu">Resources</button></li>
-      <li><button type="button" class="bio-menu-trigger" data-mega-group="contact" aria-expanded="false" aria-controls="bio-mega-menu">Contact us</button></li>
       <li><a class="bio-demo-link" data-enquiry-purpose="demo" href="#book-demo">Book a Demo</a></li>
     </ul>`;
   const menu = nav.querySelector('.bio-menu-toggle');
