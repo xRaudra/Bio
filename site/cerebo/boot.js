@@ -139,6 +139,53 @@ function initialize(section) {
   }
 }
 
+
+/* The secondary CEREBO visual is decorative, so the existing interactive
+   hero/showcase remains the accessible place to rotate and zoom the model. */
+function mountFooterModel(home) {
+  const section = home.querySelector('.bio-contact-section');
+  if (!section || section.classList.contains('bio-contact-with-model')) return;
+  const copy = document.createElement('div');
+  copy.className = 'bio-contact-copy';
+  copy.append(...section.childNodes);
+  const slot = document.createElement('div');
+  slot.className = 'bio-footer-model-slot';
+  slot.setAttribute('aria-hidden', 'true');
+  slot.innerHTML = `
+    <div class="bio-footer-model-media">
+      <img class="bio-footer-model-poster" src="${imageUrl(views[0].id)}" alt="" loading="lazy" decoding="async">
+      <div class="bio-footer-model-canvas" hidden></div>
+    </div>`;
+  section.classList.add('bio-contact-with-model');
+  section.append(slot, copy);
+  const media = slot.querySelector('.bio-footer-model-media');
+  const host = slot.querySelector('.bio-footer-model-canvas');
+  const poster = slot.querySelector('.bio-footer-model-poster');
+  if (navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+  let started = false;
+  const observer = new IntersectionObserver(async entries => {
+    if (started || !entries.some(entry => entry.isIntersecting)) return;
+    started = true;
+    observer.disconnect();
+    try {
+      const probe = document.createElement('canvas').getContext('webgl2');
+      if (!probe) return;
+      probe.getExtension('WEBGL_lose_context')?.loseContext();
+      host.hidden = false;
+      const { createViewer } = await import('./viewer.bundle.js');
+      const viewer = await createViewer({ section, media, host, modelUrl: `${assets}CEREBO_v37.glb`, fitScale: .96 });
+      host.querySelector('canvas')?.setAttribute('tabindex','-1');
+      viewer.setActive(true);
+      poster.hidden = true;
+    } catch (error) {
+      host.hidden = true;
+      poster.hidden = false;
+      console.warn('Pre-footer CEREBO preview unavailable', error);
+    }
+  }, { rootMargin: '180px 0px' });
+  observer.observe(slot);
+}
+
 // The current navigation, home content and footer are server-rendered outside
 // the legacy animation runtime, so there is no retired view to flash.
 function mount() {
@@ -148,6 +195,7 @@ function mount() {
   home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
+  mountFooterModel(home);
   const section = renderShowcase();
   home.querySelector('#bio-showcase-slot').replaceChildren(section);
   initialize(section);
