@@ -18,15 +18,6 @@ async function onScreen(locator) {
   });
 }
 
-async function inspectQuestion(question) {
-  return question.evaluate(element => {
-    const ancestors = [];
-    for (let current = element, depth = 0; current && depth < 7; current = current.parentElement, depth++) {
-      ancestors.push({ name: current.getAttribute('data-framer-name'), height: current.getBoundingClientRect().height, overflow: getComputedStyle(current).overflow });
-    }
-    return ancestors;
-  });
-}
 
 (async () => {
   await fs.mkdir(output, { recursive: true });
@@ -51,7 +42,10 @@ async function inspectQuestion(question) {
         await page.goto(local, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
         await page.waitForTimeout(4500);
-        assert.match(await page.locator('h1:visible').first().textContent(), /CEREBO® by Bioscan Research/);
+        assert.match(await page.locator('h1:visible').first().textContent(), /Brain injury screening at the point of care\./);
+        assert.equal(await page.title(), 'Bioscan Research');
+        assert.equal(await page.locator('#bio-home-content h2').count(), 12);
+        assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://bio-three-beta.vercel.app/cerebo/assets/bioscan-social-preview.jpg');
         item.overflow = await page.evaluate(() => { scrollTo({ left: 1000, top: 0, behavior: 'instant' }); return { x: scrollX, width: document.documentElement.scrollWidth, viewport: innerWidth }; });
         assert.equal(item.overflow.x, 0, 'horizontal scrolling should be unavailable');
         if (width === 1440 || width === 390) {
@@ -66,18 +60,14 @@ async function inspectQuestion(question) {
             assert.equal(item.menuAfter, true);
             await menu.click(); await page.waitForTimeout(500);
           }
-          const price = () => page.locator('[data-framer-name="Price"]:visible').allTextContents();
-          item.monthly = await price();
-          const yearly = page.locator('p:visible').filter({ hasText: /^Yearly$/ }).first();
-          await yearly.click(); await page.waitForTimeout(700);
-          item.yearly = await price();
-          assert.notDeepEqual(item.monthly, item.yearly);
-          const question = page.locator('[data-framer-name="Question"]:visible').first();
-          await question.scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
-          item.faqBefore = await inspectQuestion(question);
-          await question.click(); await page.waitForTimeout(800);
-          item.faqAfter = await inspectQuestion(question);
-          assert.ok(item.faqBefore.some((ancestor, index) => Math.abs(ancestor.height - item.faqAfter[index]?.height) > 20), 'FAQ container should change height');
+          const question = page.locator('#faq details').first();
+          await question.scrollIntoViewIfNeeded();
+          assert.equal(await question.getAttribute('open'), null);
+          await question.locator('summary').click();
+          item.faqExpanded = await question.getAttribute('open') !== null;
+          assert.equal(item.faqExpanded, true);
+          await question.locator('summary').click();
+          assert.equal(await question.getAttribute('open'), null);
         }
         const broken = await page.evaluate(() => [...document.images].filter(image => image.complete && !image.naturalWidth && image.getBoundingClientRect().width > 0).map(image => image.currentSrc));
         item.broken = broken;

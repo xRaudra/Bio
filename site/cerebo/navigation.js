@@ -8,11 +8,11 @@ export function mountNavigation() {
     <button class="bio-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bio-nav-links">⋮</button>
     <ul id="bio-nav-links" class="bio-nav-links" data-open="false">
       <li><a class="bio-product" aria-label="CEREBO®" href="#cerebo-showcase">CEREBO<sup>®</sup></a></li>
-      <li><span aria-disabled="true" title="Planned page">About Us</span></li>
-      <li><span aria-disabled="true" title="Planned page">Technology &amp; Research</span></li>
-      <li><span aria-disabled="true" title="Planned page">Who we serve?</span></li>
-      <li><span aria-disabled="true" title="Planned page">Resources</span></li>
-      <li><span class="bio-contact" aria-disabled="true" title="Planned page">Contact us</span></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="#technology-research">Technology &amp; Research</a></li>
+      <li><a href="#who-we-serve">Who we serve?</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a class="bio-contact" href="#contact-us">Contact us</a></li>
     </ul>`;
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');

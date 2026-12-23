@@ -18,8 +18,8 @@ function renderShowcase() {
   section.innerHTML = `
     <div class="ce-heading">
       <p class="ce-brand">BIOSCAN RESEARCH</p>
-      <h2 id="cerebo-title">Explore CEREBO.</h2>
-      <p>Discover the device from every angle, from its touchscreen to the optical sensor assembly and molded handle.</p>
+      <h2 id="cerebo-title">Introducing CEREBO®.</h2>
+      <p>Explore the handheld, non-invasive brain injury screening device, its touchscreen and optical sensor assembly from every angle.</p>
     </div>
     <div class="ce-layout">
       <div class="ce-stage" data-mode="3d" data-state="poster">
@@ -138,23 +138,26 @@ function initialize(section) {
 }
 
 function mount() {
+  const root = document.getElementById('main');
+  const home = window.__bioHomeContent;
+  if (!root || !home || home.dataset.bioMounted === 'true') return;
+  home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
   const section = renderShowcase();
-  const root = document.getElementById('main');
-  if (!root) return;
+  home.querySelector('#bio-showcase-slot').replaceChildren(section);
   function place() {
     const hero = root.querySelector('main[data-framer-name="Main"] > header[data-framer-name="Hero"]');
-    if (hero && section.previousElementSibling !== hero) hero.insertAdjacentElement('afterend', section);
-    else if (!hero && !section.isConnected) root.insertAdjacentElement('afterend', section);
+    if (hero && home.previousElementSibling !== hero) hero.insertAdjacentElement('afterend', home);
+    else if (!hero && !home.isConnected) root.insertAdjacentElement('afterend', home);
   }
   place();
   initialize(section);
-  if (location.hash === '#cerebo-showcase') section.scrollIntoView({ block: 'start' });
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
   // Keep the independently managed product section in its proper position if a
   // responsive Framer layout change replaces the underlying hero subtree.
   const observer = new MutationObserver(() => {
-    if (!section.isConnected || section.previousElementSibling?.dataset.framerName !== 'Hero') place();
+    if (!home.isConnected || home.previousElementSibling?.dataset.framerName !== 'Hero') place();
   });
   observer.observe(root, { childList: true, subtree: true });
 }

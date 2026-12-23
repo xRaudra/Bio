@@ -1,9 +1,9 @@
 import { applyRollingText } from './link-motion.js';
 const footerGroups = [
-  { target: 'Navigation', title: 'Navigation', items: [['Home', '#main'], ['About Us']] },
-  { target: 'Documentation', title: 'Product', items: [['CEREBO®', '#cerebo-showcase'], ['Technology & Research']] },
-  { target: 'Other Pages', title: 'Explore', items: [['Who we serve?'], ['Resources']] },
-  { target: 'Social Connects', title: 'Contact', items: [['Contact us']] },
+  { target: 'Navigation', title: 'Navigation', items: [['Home', '#main'], ['About Us', '#about-us']] },
+  { target: 'Documentation', title: 'Product', items: [['CEREBO®', '#cerebo-showcase'], ['Technology & Research', '#technology-research']] },
+  { target: 'Other Pages', title: 'Explore', items: [['Who we serve?', '#who-we-serve'], ['Resources', '#resources']] },
+  { target: 'Social Connects', title: 'Contact', items: [['Contact us', '#contact-us']] },
 ];
 
 function updateFooter(footer) {

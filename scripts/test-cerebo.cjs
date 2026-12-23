@@ -47,8 +47,8 @@ async function check(browser, width, mode = 'normal') {
       assert.equal(result.mountedBeforeUnrelatedImage, true, 'Showcase must mount without waiting for unrelated page imagery');
     }
     assert.equal(await section.count(), 1);
-    assert.equal(await section.evaluate(element => element.previousElementSibling?.dataset.framerName), 'Hero');
-    assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /CEREBO® by Bioscan Research/);
+    assert.equal(await section.evaluate(element => element.closest('#bio-home-content')?.previousElementSibling?.dataset.framerName), 'Hero');
+    assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /Brain injury screening at the point of care\./);
     const initialGLB = result.assetHits;
     const media = section.locator('.ce-media');
     const stage = section.locator('.ce-stage');
@@ -155,7 +155,7 @@ async function check(browser, width, mode = 'normal') {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.waitForTimeout(1000);
         assert.equal(await section.count(), 1);
-        assert.equal(await section.evaluate(element => element.previousElementSibling?.dataset.framerName), 'Hero');
+        assert.equal(await section.evaluate(element => element.closest('#bio-home-content')?.previousElementSibling?.dataset.framerName), 'Hero');
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(1000);
