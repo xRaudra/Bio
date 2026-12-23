@@ -9,7 +9,44 @@
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
-	<meta name="viewport" content="width=device-width">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Initial page visits and reloads always open on the hero. In-page navigation
+   remains available after the visitor begins interacting. */
+(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  let active = true;
+  document.documentElement.setAttribute('data-bio-initial-scroll', '');
+  const cancel = () => {
+    active = false;
+    document.documentElement.removeAttribute('data-bio-initial-scroll');
+  };
+  const reset = () => {
+    if (active) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+  window.__bioResetInitialScroll = reset;
+  for (const type of ['wheel','touchstart','pointerdown','keydown','hashchange']) {
+    window.addEventListener(type, cancel, { capture: true, passive: true, once: true });
+  }
+  const settle = () => {
+    reset();
+    requestAnimationFrame(() => requestAnimationFrame(reset));
+  };
+  reset();
+  document.addEventListener('DOMContentLoaded', settle, { once: true });
+  window.addEventListener('bio:framer-ready', settle, { once: true });
+  window.addEventListener('load', () => {
+    settle();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      reset();
+      // Release scroll anchoring once loading and initial layout are complete.
+      cancel();
+    }));
+  }, { once: true });
+  window.addEventListener('pageshow', event => { if (!event.persisted) reset(); });
+})();
+</script>
 	<title>Bioscan Research</title>
     <meta name="description" content="Bioscan Research develops CEREBO®, a portable, non-invasive AI-assisted brain injury screening device based on near-infrared spectroscopy for point-of-care use.">
     <meta name="framer-search-index" content="/vendor/framerusercontent.com/sites/3PtjdEvtq2tLsI8pPGcT76/searchIndex-SFDBosXx27lC.json">
