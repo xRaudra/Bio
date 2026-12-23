@@ -42,12 +42,56 @@ async function check(browser, width, mode = 'normal') {
     await page.evaluate(() => document.fonts.ready);
     const section = page.locator('#cerebo-showcase');
     await section.waitFor({ state: 'visible' });
+    if (mode !== 'reduced') {
+      const journey = page.locator('.bio-journey-stage');
+      await journey.waitFor({state:'attached', timeout:60000});
+      await page.waitForFunction(() => ['ready','fallback'].includes(document.querySelector('.bio-journey-stage')?.dataset.state),null,{timeout:60000});
+      if (mode === 'fallback') {
+        assert.equal(await journey.getAttribute('data-state'),'fallback');
+        assert.equal(await journey.locator('.bio-journey-poster').isVisible(),true);
+      } else {
+        assert.equal(await journey.getAttribute('data-state'),'ready');
+        assert.equal(await page.locator('.bio-journey-stage canvas').count(),1);
+        assert.equal(await page.locator('.bio-hero-canvas canvas,.ce-canvas canvas,.bio-footer-model-canvas canvas').count(),0);
+        await journey.locator('canvas').evaluate(canvas => { canvas.dataset.testIdentity='persistent'; });
+        const checkpoints = ['.bio-trust .bio-journey-slot','#screening-challenge .bio-journey-slot','.ce-media','#product-benefits .bio-journey-slot','#technology-research .bio-journey-slot','#clinical-evidence .bio-journey-slot','#who-we-serve .bio-journey-slot','.bio-impact .bio-journey-slot','#about-us .bio-journey-slot','#resources .bio-journey-slot','#faq .bio-journey-slot'];
+        for (const selector of checkpoints) {
+          await page.locator(selector).evaluate(element => { const r=element.getBoundingClientRect(); window.scrollTo(0,scrollY+r.top+r.height/2-innerHeight*.52); });
+          await page.waitForTimeout(350);
+          assert.equal(await journey.locator('canvas').getAttribute('data-test-identity'),'persistent');
+          assert.equal(await journey.locator('canvas').count(),1);
+          const placement=await journey.evaluate(el=>({location:el.dataset.location,zone:el.dataset.zone}));
+          assert.ok(placement.location==='section'||placement.location==='showcase', 'Model should reach '+selector+'; got '+JSON.stringify(placement));
+        }
+        await page.locator('.ce-media').evaluate(element=>{const r=element.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height/2-innerHeight*.52);});
+        await page.waitForTimeout(500);
+        await section.locator('[data-view="02_display"]').click();
+        assert.equal(await section.locator('.ce-poster').isVisible(),true);
+        await section.locator('[data-view="3d"]').click();
+        assert.equal(await section.locator('.ce-poster').isVisible(),false);
+        assert.equal(await section.locator('[data-action="in"],[data-action="out"]').count(),0);
+        await page.locator('footer.bio-compact-footer').evaluate(element=>scrollTo(0,scrollY+element.getBoundingClientRect().top-innerHeight*.52+2));
+        await page.waitForTimeout(500);
+        assert.equal(await journey.getAttribute('data-location'),'footer');
+        assert.equal(await journey.locator('canvas').getAttribute('data-test-identity'),'persistent');
+        assert.equal(result.assetHits,1,'Only one CEREBO model should load');
+        await page.evaluate(()=>scrollTo(0,0));
+        await page.waitForTimeout(500);
+        assert.equal(await journey.getAttribute('data-location'),'hero');
+      }
+      result.overflow=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
+      assert.equal(result.overflow.viewport,result.overflow.scrollWidth);
+      assert.deepEqual(result.errors,[]);
+      result.pass=true;
+      return result;
+    }
+
     if (width === 1440 && mode === 'normal' && !process.env.REPLICA_URL) {
       result.mountedBeforeUnrelatedImage = delayedImage.requested && !delayedImage.released;
       assert.equal(result.mountedBeforeUnrelatedImage, true, 'Showcase must mount without waiting for unrelated page imagery');
     }
     assert.equal(await section.count(), 1);
-    assert.equal(await section.evaluate(element => element.closest('#bio-home-content')?.previousElementSibling?.dataset.framerName), 'Hero');
+    assert.equal(await page.locator('header[data-framer-name="Hero"]').count(),1);
     assert.match(await page.locator('header[data-framer-name="Hero"] h1:visible').first().textContent(), /Brain injury screening at the point of care\./);
     const initialGLB = result.assetHits;
     const media = section.locator('.ce-media');
@@ -152,7 +196,7 @@ async function check(browser, width, mode = 'normal') {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.waitForTimeout(1000);
         assert.equal(await section.count(), 1);
-        assert.equal(await section.evaluate(element => element.closest('#bio-home-content')?.previousElementSibling?.dataset.framerName), 'Hero');
+        assert.equal(await page.locator('header[data-framer-name="Hero"]').count(),1);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
         await page.setViewportSize({ width, height: 900 });
         await page.waitForTimeout(1000);
