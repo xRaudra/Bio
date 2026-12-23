@@ -321,7 +321,7 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
 /* One persistent CEREBO canvas, positioned by the homepage scroll path. */
 .bio-journey-stage {
   position: fixed; left: 0; top: 0; width: 440px; height: 550px;
-  z-index: 5; pointer-events: none; transform-origin: center center;
+  z-index: 900; pointer-events: none; transform-origin: center center;
   will-change: transform; visibility: hidden; contain: layout style;
 }
 .bio-journey-stage .bio-journey-poster,.bio-journey-stage .bio-journey-canvas {
@@ -337,7 +337,7 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
 .bio-journey-active .bio-journey-hero-anchor .bio-hero-media { min-height:0; }
 .bio-journey-active .bio-footer-model-media { visibility:hidden; }
 .bio-journey-active .bio-section.bio-contact-with-model { z-index:auto; }
-.bio-journey-active footer.bio-compact-footer { position:relative; z-index:12; }
+.bio-journey-active footer.bio-compact-footer { position:relative; z-index:901; }
 .bio-journey-active .bio-contact-copy,
 .bio-journey-active .bio-mobile-enquiry,
 .bio-journey-active .ce-views,
