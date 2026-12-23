@@ -2,6 +2,7 @@ import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
+import { mountJourney, supportsJourney } from './journey.js?v=journey-1';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -140,7 +141,7 @@ function initialize(section) {
 
 /* The secondary CEREBO visual is decorative, so the existing interactive
    hero/showcase remains the accessible place to rotate and zoom the model. */
-function mountFooterModel(home) {
+function mountFooterModel(home, journey = false) {
   const section = home.querySelector('.bio-contact-section');
   if (!section || section.classList.contains('bio-contact-with-model')) return;
   const copy = document.createElement('div');
@@ -186,7 +187,7 @@ function mountFooterModel(home) {
   const media = slot.querySelector('.bio-footer-model-media');
   const host = slot.querySelector('.bio-footer-model-canvas');
   const poster = slot.querySelector('.bio-footer-model-poster');
-  if (navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+  if (journey || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
   let started = false;
   const observer = new IntersectionObserver(async entries => {
     if (started || !entries.some(entry => entry.isIntersecting)) return;
@@ -220,13 +221,17 @@ function mount() {
   home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
-  mountFooterModel(home);
+  const journey = supportsJourney();
+  mountFooterModel(home, journey);
   const section = renderShowcase();
   home.querySelector('#bio-showcase-slot').replaceChildren(section);
-  initialize(section);
+  if (!journey) initialize(section);
   const attachHero = () => {
     mountContactPreviews(root, home);
-    mountHeroModel(root);
+    if (journey) {
+      const mounted = mountJourney(root, home, section);
+      if (!mounted) { initialize(section); mountHeroModel(root); }
+    } else mountHeroModel(root);
     window.__bioResetInitialScroll?.();
   };
   if (window.__bioFramerReady || document.readyState === 'complete') attachHero();
