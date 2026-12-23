@@ -131,8 +131,11 @@ export function mountJourney(root, home, showcase) {
       const q = points[i+1];
       if (q && focus < q.start) {
         const t = ease(clamp((focus-p.end) / Math.max(1, q.start-p.end),0,1));
+        // Keep the model fully visible while reducing obstruction during a lane change.
+        const crossing = Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
+        const travelScale = 1 - (innerWidth<768?.27:crossing?.16:0)*Math.sin(Math.PI*t);
         return {kind:'transition', x:mix(p.x,q.x,t), y:focus,
-          width:mix(p.width,q.width,t),height:mix(p.height,q.height,t),yaw:mix(p.yaw,q.yaw,t)};
+          width:mix(p.width,q.width,t)*travelScale,height:mix(p.height,q.height,t)*travelScale,yaw:mix(p.yaw,q.yaw,t)};
       }
     }
     const last = points[points.length-1];
