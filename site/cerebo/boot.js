@@ -1,4 +1,4 @@
-import { mountHeroModel } from './hero-model.js';
+import { mountHeroModel } from './hero-model.js?v=rotation-only-1';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
@@ -95,7 +95,7 @@ function initialize(section) {
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     status.textContent = 'Loading CEREBO 3D model…';
     stage.dataset.state = 'loading';
-    loading = import('./viewer.bundle.js').then(module => module.createViewer({ section, media, host, modelUrl: `${assets}CEREBO_v37.glb` }))
+    loading = import('./viewer.bundle.js?v=rotation-only-1').then(module => module.createViewer({ section, media, host, modelUrl: `${assets}CEREBO_v37.glb` }))
       .then(result => {
         viewer = result;
         status.textContent = '';
@@ -197,7 +197,7 @@ function mountFooterModel(home) {
       if (!probe) return;
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden = false;
-      const { createViewer } = await import('./viewer.bundle.js');
+      const { createViewer } = await import('./viewer.bundle.js?v=rotation-only-1');
       const viewer = await createViewer({ section, media, host, modelUrl: `${assets}CEREBO_v37.glb`, fitScale: .96 });
       host.querySelector('canvas')?.setAttribute('tabindex','-1');
       viewer.setActive(true);
