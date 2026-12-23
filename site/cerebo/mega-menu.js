@@ -86,6 +86,12 @@ export function mountMegaMenu(nav, links, compact) {
   const list = panel.querySelector('.bio-mega-list');
   const triggers = [...links.querySelectorAll('[data-mega-group]')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPanelWidth() {
+    if (compact.matches) return;
+    const width = links.getBoundingClientRect().width;
+    if (width > 0) panel.style.setProperty('--bio-mega-width', `${width}px`);
+  }
+  new ResizeObserver(syncPanelWidth).observe(links);
   let activeTrigger = null;
   let activeItem = null;
   let closeTimer;
@@ -139,7 +145,7 @@ export function mountMegaMenu(nav, links, compact) {
       return row;
     }));
     if (compact.matches) trigger.after(panel);
-    else nav.append(panel);
+    else { nav.append(panel); syncPanelWidth(); }
     selectItem(group.items[0], list.querySelector('a'));
     panel.hidden = false;
     if (!reduceMotion.matches) panel.animate([{ opacity: 0, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });

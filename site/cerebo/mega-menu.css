@@ -11,7 +11,7 @@
 .bio-menu-trigger:focus-visible,.bio-mega-item:focus-visible { outline: 2px solid var(--bio-blue); outline-offset: 4px; }
 .bio-mega-menu {
   pointer-events: auto; position: absolute; right: 0; top: calc(100% + 10px); z-index: 5;
-  width: min(810px, calc(100vw - 84px)); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  width: var(--bio-mega-width, min(810px, calc(100vw - 84px))); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
   border: 2px solid #fff; border-radius: 24px; padding: 9px; gap: 11px; box-sizing: border-box;
   box-shadow: 0 12px 36px rgba(24,49,88,.14), 0 2px 8px rgba(24,49,88,.07);
@@ -24,8 +24,8 @@
   padding: 18px 22px 23px; box-sizing: border-box;
 }
 .bio-mega-art { display: grid; place-items: center; width: 100%; min-height: 190px; }
-.bio-mega-art img { display: block; width: 100%; max-width: 280px; height: 224px; object-fit: contain; }
-.bio-mega-preview[data-visual='brand'] .bio-mega-art img { max-width: 235px; height: 170px; }
+.bio-mega-art img { display: block; width: 100%; max-width: 350px; height: 242px; object-fit: contain; }
+.bio-mega-preview[data-visual='brand'] .bio-mega-art img { max-width: 260px; height: 185px; }
 .bio-mega-preview-copy h2 { margin: 9px 0; color: #142c46; font: 600 25px/1.14 'Inter Display','Inter',system-ui,sans-serif; letter-spacing: -.035em; }
 .bio-mega-preview-copy p { margin: 0; color: #526577; font: 400 14px/1.5 'Inter',system-ui,sans-serif; }
 .bio-mega-options { padding: 15px 8px 12px 8px; min-width: 0; }
