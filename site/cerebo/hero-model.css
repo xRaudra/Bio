@@ -603,3 +603,23 @@ body.bio-journey-active .bio-feature-card.bio-motion-entered .bio-feature-text {
 @media(prefers-reduced-motion:reduce) {
   body.bio-journey-active .bio-feature-card.bio-motion-entered .bio-feature-text {animation:none!important;}
 }
+
+/* Benefit connectors terminate at card edges instead of extending beyond them. */
+.bio-scene-benefits .bio-scene-network::before {display:none!important;}
+.bio-benefit-connectors {
+  position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+.bio-benefit-connector {
+  display:block;position:absolute;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#c7dbe5,#72b4c7);
+  transform-origin:left center;transform:rotate(var(--bio-connector-angle,0rad));
+}
+.bio-scene-in-view .bio-benefit-connector {
+  animation:bio-benefit-connect .8s cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes bio-benefit-connect {
+  from{opacity:0;transform:rotate(var(--bio-connector-angle,0rad)) scaleX(0);}
+  to{opacity:1;transform:rotate(var(--bio-connector-angle,0rad)) scaleX(1);}
+}
+@media(max-width:767px){.bio-benefit-connectors{display:none;}}
+@media(prefers-reduced-motion:reduce){.bio-benefit-connector{animation:none!important;}}
