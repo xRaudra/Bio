@@ -126,7 +126,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   }
 
   function scrollTarget() {
-    if (manuallyControlled || reducedMotion.matches) return;
+    if (scrollMode === 'journey' || manuallyControlled || reducedMotion.matches) return;
     const element = typeof section === 'function' ? section() : section;
     if (!element) return;
     const rect = element.getBoundingClientRect();
@@ -231,6 +231,12 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
 
   return {
     action,
+    setJourneyYaw(value, resume = false) {
+      if (resume && manuallyControlled) reset();
+      if (manuallyControlled || !Number.isFinite(value)) return;
+      targetYaw = value;
+      schedule();
+    },
     setActive(value) {
       active = value;
       controls.enabled = value;
