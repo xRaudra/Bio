@@ -108,7 +108,7 @@ export function mountMegaMenu(nav, links, compact) {
   }
 
   function selectItem(item, link) {
-    if (activeItem === item) return;
+    if (compact.matches || activeItem === item) return;
     activeItem = item;
     list.querySelectorAll('a').forEach(option => option.dataset.previewSelected = String(option === link));
     const [file, alt] = visuals[item.image];
@@ -144,9 +144,16 @@ export function mountMegaMenu(nav, links, compact) {
       row.append(link);
       return row;
     }));
-    if (compact.matches) trigger.after(panel);
-    else { nav.append(panel); syncPanelWidth(); }
-    selectItem(group.items[0], list.querySelector('a'));
+    if (compact.matches) {
+      preview.hidden = true;
+      image.removeAttribute('src');
+      trigger.after(panel);
+    } else {
+      preview.hidden = false;
+      nav.append(panel);
+      syncPanelWidth();
+      selectItem(group.items[0], list.querySelector('a'));
+    }
     panel.hidden = false;
     if (!reduceMotion.matches) panel.animate([{ opacity: 0, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
   }
@@ -180,6 +187,12 @@ export function mountMegaMenu(nav, links, compact) {
   });
   nav.querySelector('.bio-demo-link').addEventListener('pointerenter', () => { if (!compact.matches) close(); });
   nav.addEventListener('focusout', event => { if (event.relatedTarget && !nav.contains(event.relatedTarget)) close(); });
-  compact.addEventListener('change', () => { close(); nav.append(panel); });
+  compact.addEventListener('change', () => {
+    close();
+    preview.hidden = compact.matches;
+    if (compact.matches) image.removeAttribute('src');
+    nav.append(panel);
+  });
   return { close, isOpen: () => activeTrigger !== null };
 }
+
