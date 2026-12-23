@@ -578,3 +578,28 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
 @media(prefers-reduced-motion:reduce) {
   .bio-scene-in-view .bio-detail-orbit::before,.bio-scene-in-view .bio-detail-orbit::after,.bio-scene-in-view .bio-scene-network::before {animation:none!important;}
 }
+
+/* There must be exactly one visible product visual during the scroll journey.
+   Static renders remain available in the non-animated/reduced-motion layout. */
+body.bio-journey-active .bio-scene-poster,
+body.bio-journey-active .bio-footer-model-media,
+body.bio-journey-active .bio-journey-section .bio-device-panel,
+body.bio-journey-active header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+  visibility:hidden!important;
+  opacity:0!important;
+}
+body.bio-journey-active .bio-scene-poster {transition:none!important;}
+body.bio-journey-active .bio-journey-stage {transition:none!important;will-change:transform;}
+/* Animate the copy instead of the device anchor itself; measuring a moving
+   feature card caused the live model to chase its own changing position. */
+body.bio-journey-active .bio-feature-card.bio-motion-entered {animation:none!important;}
+body.bio-journey-active .bio-feature-card.bio-motion-entered .bio-feature-text {
+  animation:bio-feature-copy-enter .72s cubic-bezier(.2,.72,.2,1) both;
+}
+@keyframes bio-feature-copy-enter {
+  from{opacity:.25;translate:18px 18px;}
+  to{opacity:1;translate:0 0;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.bio-journey-active .bio-feature-card.bio-motion-entered .bio-feature-text {animation:none!important;}
+}
