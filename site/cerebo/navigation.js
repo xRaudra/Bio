@@ -6,7 +6,7 @@ export function mountNavigation() {
   nav.setAttribute('aria-label', 'Main navigation');
   nav.innerHTML = `
     <a href="#main" class="bio-home" aria-label="Bioscan Research home"><img src="/cerebo/assets/bioscan-logo.webp" width="500" height="210" alt="Bioscan Research"></a>
-    <button class="bio-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bio-nav-links">⋮</button>
+    <button class="bio-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bio-nav-links"><span class="bio-hamburger" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <ul id="bio-nav-links" class="bio-nav-links" data-open="false">
       <li><button type="button" class="bio-menu-trigger bio-product" data-mega-group="cerebo" aria-expanded="false" aria-controls="bio-mega-menu">CEREBO<sup>®</sup></button></li>
       <li><button type="button" class="bio-menu-trigger" data-mega-group="about" aria-expanded="false" aria-controls="bio-mega-menu">About Us</button></li>
@@ -26,7 +26,6 @@ export function mountNavigation() {
     links.dataset.open = String(open);
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menu.textContent = open ? '✕' : '⋮';
   }
   menu.addEventListener('click', () => setOpen(links.dataset.open !== 'true'));
   window.addEventListener('click', event => {
@@ -49,6 +48,7 @@ export function mountNavigation() {
       anchorY = previousY;
     }
     previousY = currentY;
+    if (compact.matches && links.dataset.open === 'true') return;
     if (currentY < 80 || direction < 0 && anchorY - currentY >= 8) {
       nav.dataset.hidden = 'false';
     } else if (direction > 0 && currentY - anchorY >= 8 && !nav.querySelector(':focus-visible')) {
@@ -59,3 +59,4 @@ export function mountNavigation() {
   nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
   document.body.append(nav);
 }
+
