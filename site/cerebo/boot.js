@@ -2,7 +2,7 @@ import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
-import { mountJourney, supportsJourney } from './journey.js?v=journey-2';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-3';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -225,12 +225,12 @@ function mount() {
   mountFooterModel(home, journey);
   const section = renderShowcase();
   home.querySelector('#bio-showcase-slot').replaceChildren(section);
-  if (!journey) initialize(section);
+  if (!journey) { mountStaticScenes(home); initialize(section); }
   const attachHero = () => {
     mountContactPreviews(root, home);
     if (journey) {
       const mounted = mountJourney(root, home, section);
-      if (!mounted) { initialize(section); mountHeroModel(root); }
+      if (!mounted) { if(!document.body.classList.contains('bio-scene-active')) mountStaticScenes(home); initialize(section); mountHeroModel(root); }
     } else mountHeroModel(root);
     window.__bioResetInitialScroll?.();
   };
