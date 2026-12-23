@@ -200,3 +200,29 @@ footer .bio-footer-details {
   .bio-footer-legal { flex: 1 1 100%; gap: 8px 12px; font-size: 13px; }
   .bio-footer-legal > :first-child { flex-basis: 100%; }
 }
+
+/* Bioscan blue footer color trial — preserve the compact layout. */
+footer.bio-compact-footer {
+  --bio-footer-blue: #22658e;
+  background-color: var(--bio-footer-blue) !important;
+}
+footer.bio-compact-footer .framer-3bp94a,
+footer.bio-compact-footer .framer-xt7jj,
+footer.bio-compact-footer .framer-cwl5v9 {
+  background-color: var(--bio-footer-blue) !important;
+}
+footer.bio-compact-footer [data-border="true"] {
+  --border-color: rgba(255, 255, 255, .28) !important;
+}
+footer.bio-compact-footer .bio-footer-contact,
+footer.bio-compact-footer .bio-footer-links a,
+footer.bio-compact-footer .bio-footer-socials {
+  color: #fff;
+}
+footer.bio-compact-footer .bio-footer-contact .bio-footer-label,
+footer.bio-compact-footer .bio-footer-details {
+  color: #e1edf5;
+}
+footer.bio-compact-footer [data-framer-name="App Name"] [data-text-fill="true"] {
+  background-image: linear-gradient(0deg, #fff 0%, rgba(255,255,255,.42) 65.5%, rgba(255,255,255,.08) 100%) !important;
+}
