@@ -1,3 +1,4 @@
+import { applyRollingText } from './link-motion.js';
 export function mountNavigation() {
   const nav = document.createElement('nav');
   nav.className = 'bio-nav';
@@ -15,6 +16,7 @@ export function mountNavigation() {
     </ul>`;
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');
+  links.querySelectorAll('li > a, li > span').forEach(applyRollingText);
   function setOpen(open) {
     links.dataset.open = String(open);
     menu.setAttribute('aria-expanded', String(open));

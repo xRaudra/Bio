@@ -22,19 +22,22 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(20px, 2.25vw, 32px);
+  gap: 32px;
   margin: 0;
-  padding: 0 30px;
+  padding: 0 32px;
   list-style: none;
-  background: rgba(255, 255, 255, .94);
-  border-radius: 28px;
-  box-shadow: 0 7px 12px rgba(0, 0, 0, .055);
+  background: rgba(255, 255, 255, .5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  border-radius: 167px;
+  box-shadow: 0 .602187px .602187px -1.25px rgba(0,0,0,.18), 0 2.28853px 2.28853px -2.5px rgba(0,0,0,.16), 0 10px 10px -3.75px rgba(0,0,0,.06);
   pointer-events: auto;
 }
 .bio-nav-links a, .bio-nav-links span[aria-disabled] { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; }
-.bio-nav-links a:hover { color: var(--bio-blue); }
+
 .bio-nav-links .bio-product { font-weight: 700; color: var(--bio-blue); }
-.bio-product sup { font-size: .67em; align-self: flex-start; margin: 12px 0 0 2px; }
+.bio-product sup { font-size: .67em; line-height: 0; vertical-align: super; margin-left: 2px; }
 .bio-nav button { font: inherit; }
 .bio-menu-toggle { display: none; border: 4px solid #eeeeee; border-radius: 13px; background: white; color: #141414; width: 48px; height: 48px; cursor: pointer; pointer-events: auto; box-shadow: 0 7px 12px rgba(0,0,0,.09); }
 .bio-nav a:focus-visible, .bio-menu-toggle:focus-visible { outline: 2px solid var(--bio-blue); outline-offset: 4px; }
@@ -53,6 +56,29 @@
 /* The footer uses a white version of the supplied logo over the existing black background. */
 footer figure[data-framer-name='Logo'] img { object-fit: contain !important; filter: brightness(0) invert(1); }
 .bio-footer-links > a, .bio-footer-links > span { display: block; color: #e5e5e5; text-decoration: none; font: 400 15px/1.6 'Inter', system-ui, sans-serif; }
-.bio-footer-links > a:hover, .bio-footer-credit:hover { color: #fff; text-decoration: underline; }
+
 .bio-footer-credit { color: #a1a1a1; font: 400 15px/1.5 'Inter', system-ui, sans-serif; text-decoration: none; }
 #main img[src*="/cerebo/assets/bioscan-logo.webp"], #main img[src*="/cerebo/assets/CEREBO_v37_"] { object-fit: contain !important; }
+.bio-nav-links::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #fff; pointer-events: none; }
+.bio-link-roll { display: inline-flex; vertical-align: middle; overflow: hidden; line-height: 1.5; white-space: pre; }
+.bio-roll-char {
+  display: block;
+  flex-shrink: 0;
+  line-height: inherit;
+  white-space: pre;
+  color: inherit;
+  text-shadow: 0 1lh 0 currentColor;
+  transition: transform .24s cubic-bezier(.18,.72,.23,1) var(--roll-delay);
+  transform: translateY(0);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bio-nav-links li > :hover .bio-roll-char,
+  .bio-footer-links > :hover .bio-roll-char,
+  .bio-footer-credit:hover .bio-roll-char { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bio-nav-links li > :focus-visible .bio-roll-char,
+  .bio-footer-links > :focus-visible .bio-roll-char,
+  .bio-footer-credit:focus-visible .bio-roll-char { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) { .bio-roll-char { transition: none; } }

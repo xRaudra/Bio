@@ -1,3 +1,4 @@
+import { applyRollingText } from './link-motion.js';
 const footerGroups = [
   { target: 'Navigation', title: 'Navigation', items: [['Home', '#main'], ['About Us']] },
   { target: 'Documentation', title: 'Product', items: [['CEREBO®', '#cerebo-showcase'], ['Technology & Research']] },
@@ -26,6 +27,7 @@ function updateFooter(footer) {
       item.textContent = label;
       if (href) item.href = href;
       else { item.setAttribute('aria-disabled', 'true'); item.title = 'Planned page'; }
+      applyRollingText(item);
       return item;
     }));
   }
@@ -35,6 +37,7 @@ function updateFooter(footer) {
     item.href = '#cerebo-showcase';
     item.textContent = 'Explore CEREBO®';
     item.className = 'bio-footer-credit';
+    applyRollingText(item);
     credit.replaceChildren(item);
   }
   footer.dataset.bioscanFooter = 'true';
