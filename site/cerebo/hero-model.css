@@ -623,3 +623,11 @@ body.bio-journey-active .bio-feature-card.bio-motion-entered .bio-feature-text {
 }
 @media(max-width:767px){.bio-benefit-connectors{display:none;}}
 @media(prefers-reduced-motion:reduce){.bio-benefit-connector{animation:none!important;}}
+
+/* Clean product-focused hero: retain the soft animated backdrop,
+   but completely remove the decorative sphere and clouds at every breakpoint. */
+header[data-framer-name="Hero"] [data-framer-name="Background Contents"] :is([data-framer-name="Right Clouds"],[data-framer-name="Left Clouds"],[data-framer-name="Cloud"],[data-framer-name="Globe"]) {
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+}
