@@ -10,54 +10,55 @@ const visuals = {
 
 const groups = {
   cerebo: {
-    title: 'CEREBO®',
+    title: "CEREBO®",
     items: [
-      { label: 'Product overview', description: 'Meet the handheld screening device.', href: '#cerebo-showcase', image: 'product', title: 'Brain injury screening at the point of care.', text: 'Explore CEREBO® and its non-invasive, AI-assisted screening approach.' },
-      { label: 'Interactive device views', description: 'Explore every angle and component.', href: '#cerebo-views', image: 'display', title: 'Get closer to CEREBO®.', text: 'Discover its display, optical sensor assembly and physical design in interactive 3D.' },
-      { label: 'Features & benefits', description: 'Learn what guides its design.', href: '#product-benefits', image: 'profile', title: 'Designed around clinical workflows.', text: 'Explore the priorities behind its portability, optical measurements and accessibility.' },
-      { label: 'How it works', description: 'Understand the screening technology.', href: '#technology-research', image: 'sensor', title: 'Light-based screening.', text: 'See how near-infrared spectroscopy and machine learning support clinical assessment.' },
+      {"label":"Product Overview","description":"Meet the CEREBO® device.","href":"#cerebo-showcase","image":"product","title":"Explore CEREBO®.","text":"Discover the portable screening device and its interactive showcase."},
+      {"label":"How it works","description":"Explore the screening process.","href":"#technology-research","image":"sensor","title":"How CEREBO® works.","text":"Explore the optical measurements and AI-assisted analysis described on the homepage."},
+      {"label":"Features & Benefits","description":"Discover the device design priorities.","href":"#product-benefits","image":"profile","title":"Designed for point-of-care workflows.","text":"Explore the product’s key design priorities and benefits."},
+      {"label":"Technical Specifications","description":"Explore device views; full specifications are pending.","href":"#cerebo-views","image":"display","title":"Get closer to CEREBO®.","text":"View the display, sensor and device design. Detailed specifications will be added after client confirmation."},
+      {"label":"Request a Demo","description":"Explore the demo enquiry form.","href":"#book-demo","image":"opposite","title":"Experience CEREBO®.","text":"Preview the demo request form for the device."},
     ],
   },
   about: {
-    title: 'About Us',
+    title: "About Us",
     items: [
-      { label: 'Mission & vision', description: 'The purpose behind Bioscan Research.', href: '#about-us', image: 'brand', title: 'Making neurological assessment more accessible.', text: 'Our work combines photonics, electronics and software with a focus on patient care.' },
-      { label: 'Global scalability', description: 'Designed for diverse healthcare settings.', href: '#global-scalability', image: 'profile', title: 'Technology that can reach further.', text: 'Discover our vision for accessible and portable neurological screening.' },
-      { label: 'Company milestones', description: 'Follow our research and progress.', href: '#resources', image: 'opposite', title: 'Progress through collaboration.', text: 'Explore the development of CEREBO® and Bioscan Research.' },
+      {"label":"Our story","description":"Meet Bioscan Research.","href":"#about-us","image":"brand","title":"Our story.","text":"Discover the purpose behind Bioscan Research and CEREBO®."},
+      {"label":"Mission & Vision","description":"Explore our purpose and direction.","href":"#about-us","image":"brand","title":"Making neurological assessment more accessible.","text":"Explore the company’s mission and vision."},
+      {"label":"Leadership & Team","description":"Company overview; team details are pending.","href":"#about-us","image":"brand","title":"Leadership & Team.","text":"Learn about Bioscan Research. Leadership profiles will be added after client confirmation."},
+      {"label":"Milestones","description":"Follow our research and progress.","href":"#resources","image":"opposite","title":"Progress through collaboration.","text":"Explore the company and research milestones."},
     ],
   },
   technology: {
-    title: 'Technology & Research',
+    title: "Technology",
     items: [
-      { label: 'Near-infrared spectroscopy', description: 'Explore the optical technology.', href: '#technology-research', image: 'sensor', title: 'Light-based measurements.', text: 'Near-infrared spectroscopy measures the interaction of light with tissue.' },
-      { label: 'AI-assisted assessment', description: 'Understand the role of machine learning.', href: '#ai-assisted-assessment', image: 'display', title: 'AI-assisted insights.', text: 'The device analyses optical signals to provide additional screening information.' },
-      { label: 'Clinical evidence', description: 'Review published research.', href: '#clinical-evidence', image: 'product', title: 'Science behind the screening process.', text: 'Explore published studies of portable NIRS-based screening and the CEREBO® system.' },
+      {"label":"Near-infrared Spectroscopy","description":"Explore the optical technology.","href":"#technology-research","image":"sensor","title":"Light-based measurements.","text":"Explore the near-infrared spectroscopy approach described on the homepage."},
+      {"label":"Artificial Intelligence","description":"Explore AI-assisted assessment.","href":"#ai-assisted-assessment","image":"display","title":"AI-assisted insights.","text":"Discover the role of machine-learning analysis in the screening approach."},
+    ],
+  },
+  clinical: {
+    title: "Clinical Evidence",
+    items: [
+      {"label":"Clinical Studies","description":"Explore published clinical research.","href":"#clinical-evidence","image":"product","title":"Science behind the screening process.","text":"Review the clinical evidence and study information."},
+      {"label":"Publications","description":"Find research publications.","href":"#clinical-evidence","image":"display","title":"Research and publications.","text":"Explore published studies and their original research records."},
+      {"label":"Certifications & Approvals","description":"Certification details are pending client confirmation.","href":"#clinical-evidence","image":"brand","title":"Certifications & Approvals.","text":"Certification and approval information will be added once confirmed by the client."},
     ],
   },
   audiences: {
-    title: 'Who we serve?',
+    title: "Who we serve",
     items: [
-      { label: 'Clinicians & trauma teams', description: 'Screening and clinical evidence.', href: '#audience-clinicians', image: 'sensor', title: 'Supporting informed clinical assessment.', text: 'Explore the device workflow and published clinical research.' },
-      { label: 'Hospitals & procurement', description: 'Product and workflow information.', href: '#audience-hospitals', image: 'product', title: 'Point-of-care technology.', text: 'Understand the product design and its potential role in healthcare settings.' },
-      { label: 'Researchers & institutions', description: 'Optical technology and publications.', href: '#audience-researchers', image: 'display', title: 'Built on research and collaboration.', text: 'Explore CEREBO® technology and independent publication records.' },
-      { label: 'Patients & families', description: 'Understand the screening process.', href: '#audience-patients', image: 'profile', title: 'Clarity for people seeking answers.', text: 'Learn about the device and its complementary role in clinical care.' },
-      { label: 'Investors & partners', description: 'Vision and company development.', href: '#audience-investors', image: 'opposite', title: 'Accessible neurological technology.', text: 'Discover Bioscan Research’s mission and vision for wider access.' },
+      {"label":"Healthcare professionals","description":"Explore clinical workflows and evidence.","href":"#audience-clinicians","image":"sensor","title":"Supporting clinical assessment.","text":"Explore the device workflow and published clinical research."},
+      {"label":"Hospitals & Institutions","description":"Explore product and workflow information.","href":"#audience-hospitals","image":"product","title":"Point-of-care technology.","text":"Understand the product design and its potential role in healthcare settings."},
+      {"label":"Research Partners","description":"Explore technology and research.","href":"#audience-researchers","image":"display","title":"Built on research and collaboration.","text":"Explore research and publication records."},
+      {"label":"Patients & Families","description":"Understand the screening process.","href":"#audience-patients","image":"profile","title":"Information for patients and families.","text":"Learn about the device and its role in clinical care."},
     ],
   },
   resources: {
-    title: 'Resources',
+    title: "Resources",
     items: [
-      { label: 'Publications', description: 'Explore published clinical studies.', href: '#clinical-evidence', image: 'display', title: 'Research and evidence.', text: 'Find studies relating to CEREBO®, optical screening and clinical triage.' },
-      { label: 'News & milestones', description: 'Discover company progress.', href: '#resources', image: 'brand', title: 'Progress through collaboration.', text: 'See milestones in the development of Bioscan Research and CEREBO®.' },
-      { label: 'Frequently asked questions', description: 'Find answers about the device.', href: '#faq', image: 'product', title: 'Your CEREBO® questions, answered.', text: 'Learn about its screening purpose, technology and relationship to clinical assessment.' },
-    ],
-  },
-  contact: {
-    title: 'Contact us',
-    items: [
-      { label: 'Product enquiry', description: 'Explore the enquiry form.', href: '#enquiry-form', image: 'product', title: 'Connect with Bioscan Research.', text: 'Use the enquiry preview for product information and business questions.' },
-      { label: 'Book a Demo', description: 'Explore the demo enquiry experience.', href: '#book-demo', image: 'display', title: 'Discover CEREBO®.', text: 'Preselect the demo enquiry option in the preview form.' },
-      { label: 'Contact details', description: 'Find our company contact information.', href: '#contact-us', image: 'brand', title: 'Let’s advance neurological care together.', text: 'Find contact information for product, research and business enquiries.' },
+      {"label":"News & Media","description":"Explore recent company milestones.","href":"#resources","image":"brand","title":"News & Media.","text":"Explore current company and research milestones."},
+      {"label":"Blogs & Insights","description":"Explore research insights; dedicated articles are pending.","href":"#clinical-evidence","image":"sensor","title":"Blogs & Insights.","text":"Explore published research while dedicated articles are being prepared."},
+      {"label":"Downloads","description":"Resource files are pending client confirmation.","href":"#resources","image":"display","title":"Downloads.","text":"Resource files will be added once approved by the client."},
+      {"label":"FAQ's","description":"Find answers about the device.","href":"#faq","image":"product","title":"CEREBO® questions, answered.","text":"Explore common questions about the device and its technology."},
     ],
   },
 };
