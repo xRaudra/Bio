@@ -11,8 +11,6 @@ export function mountHeroModel(root) {
     </div>
     <div class="bio-hero-controls" role="group" aria-label="Hero 3D model controls" hidden>
       <span class="bio-hero-control-hint">Drag to rotate</span>
-      <button type="button" data-hero-action="out" aria-label="Zoom out">−</button>
-      <button type="button" data-hero-action="in" aria-label="Zoom in">+</button>
       <button type="button" data-hero-action="reset" aria-label="Reset 3D view">↻</button>
     </div>
     <button class="bio-hero-enable" type="button" hidden>Explore in 3D</button>
@@ -57,9 +55,10 @@ export function mountHeroModel(root) {
     enable.hidden = true;
     host.hidden = false;
     loading = import('./viewer.bundle.js').then(module => module.createViewer({
-      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .86,
+      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .74,
     })).then(result => {
       viewer = result;
+      host.querySelector('canvas')?.setAttribute('aria-label', 'Interactive CEREBO device. Drag to rotate or use the reset control.');
       viewer.setActive(true);
       shell.dataset.state = 'ready';
       poster.hidden = true;
