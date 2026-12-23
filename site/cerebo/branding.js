@@ -1,5 +1,8 @@
 import { applyRollingText } from './link-motion.js';
-const footerLinks = [["Home","#main"],["CEREBO®","#cerebo-showcase"],["About Us","#about-us"],["Technology","#technology-research"],["Clinical Evidence","#clinical-evidence"],["Who we serve","#who-we-serve"],["Resources","#resources"],["Book a Demo","#book-demo"]];
+const footerGroups = [
+  { title: 'Company', links: [['Home','#main'],['About Us','#about-us'],['Who we serve','#who-we-serve'],['Resources','#resources']] },
+  { title: 'Product', links: [['CEREBO®','#cerebo-showcase'],['Technology','#technology-research'],['Clinical Evidence','#clinical-evidence'],['Book a Demo','#book-demo']] }
+];
 
 function mountContactDetails(footer) {
   const column = footer.querySelector('.framer-12dz93n');
@@ -7,9 +10,9 @@ function mountContactDetails(footer) {
   const details = document.createElement('div');
   details.className = 'bio-footer-contact';
   details.innerHTML = `
-    <div><span class="bio-footer-label">Address</span><address>B/301, Shivalik Plaza, Dr. Vikram Sarabhai Marg, Near IIM, Ambawadi, Ahmedabad-380015, Gujarat, India</address></div>
-    <div><span class="bio-footer-label">Phone No</span><a href="tel:+917948994429">+91 7948994429</a></div>
-    <div><span class="bio-footer-label">Email</span><a href="mailto:contact@bioscanresearch.com">contact@bioscanresearch.com</a></div>`;
+    <address>B/301, Shivalik Plaza, Dr. Vikram Sarabhai Marg, Near IIM, Ambawadi, Ahmedabad-380015, Gujarat, India</address>
+    <a href="tel:+917948994429" aria-label="Phone: +91 7948994429">+91 7948994429</a>
+    <a href="mailto:contact@bioscanresearch.com" aria-label="Email: contact@bioscanresearch.com">contact@bioscanresearch.com</a>`;
   column.classList.add('bio-footer-brand');
   column.append(details);
 }
@@ -41,7 +44,16 @@ function mountFooterDetails(footer) {
         <span role="img" aria-label="Twitter (preview)" title="Twitter — profile pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 5.7a8.3 8.3 0 0 1-2.4.7 4.3 4.3 0 0 0 1.9-2.4 8.5 8.5 0 0 1-2.7 1 4.2 4.2 0 0 0-7.2 3.8 12 12 0 0 1-8.7-4.4 4.2 4.2 0 0 0 1.3 5.6 4.2 4.2 0 0 1-1.9-.5 4.2 4.2 0 0 0 3.4 4.1 4.5 4.5 0 0 1-1.9.1 4.2 4.2 0 0 0 3.9 2.9A8.5 8.5 0 0 1 2 18.4a12 12 0 0 0 18.5-10.1v-.5A8.4 8.4 0 0 0 22 5.7z"/></svg></span>
         <span role="img" aria-label="YouTube (preview)" title="YouTube — channel pending"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 4.5h14a3.5 3.5 0 0 1 3.5 3.5v8a3.5 3.5 0 0 1-3.5 3.5H5A3.5 3.5 0 0 1 1.5 16V8A3.5 3.5 0 0 1 5 4.5zm5 3.5v8l6-4z"/></svg></span>
       </div>`;
-  oldBox.replaceWith(legal);
+  const social = document.createElement('section');
+  social.className = 'bio-footer-details bio-footer-social-column';
+  social.setAttribute('aria-label', 'Follow us');
+  const socialHeading = document.createElement('h2');
+  socialHeading.className = 'bio-footer-nav-title';
+  socialHeading.textContent = 'Follow us';
+  const icons = legal.querySelector('.bio-footer-socials');
+  social.append(socialHeading, icons);
+  legal.setAttribute('aria-label', 'Legal');
+  oldBox.replaceWith(legal, social);
 }
 
 function updateFooter(footer) {
@@ -54,26 +66,29 @@ function updateFooter(footer) {
   }
   const content = footer.querySelector('.framer-3bp94a');
   const card = footer.querySelector('.framer-1x6rgta');
-  const panel = card?.querySelector('.framer-18rtr5c');
-  if (content && card && panel) {
+  if (content && card) {
     content.classList.add('bio-footer-layout');
-    card.classList.add('bio-footer-nav-card');
-    panel.classList.add('bio-footer-nav-panel');
-    const heading = document.createElement('h2');
-    heading.className = 'bio-footer-nav-title';
-    heading.textContent = 'Navigation';
-    const list = document.createElement('nav');
-    list.className = 'bio-footer-links bio-footer-nav-grid';
-    list.setAttribute('aria-label', 'Footer navigation');
-    for (const [label, href] of footerLinks) {
-      const item = document.createElement('a');
-      item.textContent = label;
-      item.href = href;
-      if (href === '#book-demo') item.dataset.enquiryPurpose = 'demo';
-      applyRollingText(item);
-      list.append(item);
-    }
-    panel.replaceChildren(heading, list);
+    const columns = footerGroups.map(group => {
+      const column = document.createElement('section');
+      column.className = 'bio-footer-details bio-footer-nav-column';
+      const heading = document.createElement('h2');
+      heading.className = 'bio-footer-nav-title';
+      heading.textContent = group.title;
+      const list = document.createElement('nav');
+      list.className = 'bio-footer-links bio-footer-nav-grid';
+      list.setAttribute('aria-label', group.title + ' footer navigation');
+      for (const [label, href] of group.links) {
+        const item = document.createElement('a');
+        item.textContent = label;
+        item.href = href;
+        if (href === '#book-demo') item.dataset.enquiryPurpose = 'demo';
+        applyRollingText(item);
+        list.append(item);
+      }
+      column.append(heading, list);
+      return column;
+    });
+    card.replaceWith(...columns);
   }
   footer.classList.add('bio-compact-footer');
   mountContactDetails(footer);
