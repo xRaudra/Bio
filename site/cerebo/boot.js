@@ -32,12 +32,10 @@ function renderShowcase() {
           <p class="ce-status" role="status" aria-live="polite"></p>
         </div>
         <div class="ce-toolbar" hidden>
-          <p class="ce-hint">Drag to rotate · Use the zoom controls</p>
+          <p class="ce-hint">Drag to rotate · Use the rotation controls</p>
           <div class="ce-controls" role="group" aria-label="3D model controls">
             <button class="ce-control" type="button" data-action="left" aria-label="Rotate left">↶</button>
             <button class="ce-control" type="button" data-action="right" aria-label="Rotate right">↷</button>
-            <button class="ce-control" type="button" data-action="in" aria-label="Zoom in">+</button>
-            <button class="ce-control" type="button" data-action="out" aria-label="Zoom out">−</button>
             <button class="ce-control" type="button" data-action="reset">Reset</button>
           </div>
         </div>
