@@ -31,7 +31,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   const canvas = renderer.domElement;
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Interactive CEREBO device. Use the rotation and zoom controls to inspect the model.');
+  canvas.setAttribute('aria-label', 'Interactive CEREBO device. Drag or use the rotation controls to inspect the model.');
   host.append(canvas);
 
   const scene = new THREE.Scene();
@@ -56,11 +56,11 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   controls.dampingFactor = .085;
   controls.enablePan = false;
   controls.rotateSpeed = .75;
-  controls.zoomSpeed = .8;
+  controls.enableZoom = false;
   controls.minPolarAngle = Math.PI * .09;
   controls.maxPolarAngle = Math.PI * .91;
   // Horizontal touch drags can rotate the product while vertical gestures
-  // continue scrolling the page; the toolbar provides reliable mobile zoom.
+  // continue scrolling the page; camera zoom is disabled.
   canvas.style.touchAction = touchDevice.matches ? 'pan-y' : 'none';
   canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
   canvas.addEventListener('wheel', event => {
@@ -210,19 +210,16 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
 
   function action(name) {
     if (name === 'reset') return reset();
+    if (name !== 'left' && name !== 'right') return;
     manuallyControlled = true;
     targetYaw = pivot.rotation.y;
     const spherical = cameraGoal?.clone() || new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-    if (name === 'left' || name === 'right') {
-      spherical.theta += name === 'left' ? -.22 : .22;
-    } else if (name === 'in' || name === 'out') {
-      spherical.radius = THREE.MathUtils.clamp(spherical.radius * (name === 'in' ? .82 : 1.22), controls.minDistance, controls.maxDistance);
-    }
+    spherical.theta += name === 'left' ? -.22 : .22;
     aimAt(spherical);
   }
 
   canvas.addEventListener('keydown', event => {
-    const actions = { ArrowLeft: 'left', ArrowRight: 'right', '+': 'in', '=': 'in', '-': 'out', Home: 'reset' };
+    const actions = { ArrowLeft: 'left', ArrowRight: 'right', Home: 'reset' };
     if (actions[event.key]) { event.preventDefault(); action(actions[event.key]); }
   });
 
