@@ -46,3 +46,20 @@
 @media(max-width: 620px){.bio-home-content{padding:0 18px;}.bio-three,.bio-five,.bio-problem,.bio-impact,.bio-tech-grid{grid-template-columns:minmax(0,1fr);}.bio-section{padding:42px 0;}.bio-section-copy{margin-bottom:20px;}.bio-card{min-height:0;padding:20px;}.bio-panel{padding:22px;}.bio-device-panel{min-height:230px;}.bio-device-panel img{max-height:260px;}.bio-contact-section{padding:38px 20px;margin:25px 0 48px;}.bio-trust-list span{padding:12px 15px;font-size:14px;}.bio-faq-list details{padding:18px;}}
 
 header[data-framer-name="Hero"] [data-framer-name="App Logos"] {display:none !important;}
+/* Extend the hero artwork to the viewport while retaining the content insets. */
+header[data-framer-name='Hero'] { --bio-hero-inset: 16px; }
+header[data-framer-name='Hero'] [data-framer-name='Background Contents'] {
+  top: calc(-1 * var(--bio-hero-inset));
+  left: calc(-1 * var(--bio-hero-inset));
+  width: calc(100% + 2 * var(--bio-hero-inset));
+  border-radius: 0;
+  box-shadow: none;
+  --border-top-width: 0px;
+  --border-right-width: 0px;
+  --border-bottom-width: 0px;
+  --border-left-width: 0px;
+}
+@media (max-width: 809px) {
+  header[data-framer-name='Hero'] { --bio-hero-inset: 8px; }
+  header[data-framer-name='Hero'] [data-framer-name='Background Contents'] { transform: none; }
+}
