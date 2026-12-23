@@ -6,17 +6,24 @@ const footerGroups = [
   { target: 'Social Connects', title: 'Contact', items: [['Contact us', '#contact-us']] },
 ];
 
+function mountContactDetails(footer) {
+  const column = footer.querySelector('[data-framer-name="Social Connects"]');
+  if (!column || column.querySelector('.bio-footer-contact')) return;
+  const details = document.createElement('div');
+  details.className = 'bio-footer-contact';
+  details.innerHTML = `
+    <div><span class="bio-footer-label">Address</span><address>B/301, Shivalik Plaza, Dr. Vikram Sarabhai Marg, Near IIM, Ambawadi, Ahmedabad-380015, Gujarat, India</address></div>
+    <div><span class="bio-footer-label">Phone No</span><a href="tel:+917948994429">+91 7948994429</a></div>
+    <div><span class="bio-footer-label">Email</span><a href="mailto:contact@bioscanresearch.com">contact@bioscanresearch.com</a></div>`;
+  column.append(details);
+}
+
 function mountFooterDetails(footer) {
   const copyright = footer.querySelector('.framer-34wh23');
   const row = copyright?.parentElement;
   if (!row || row.classList.contains('bio-footer-details')) return;
   row.classList.add('bio-footer-details');
   row.innerHTML = `
-    <div class="bio-footer-contact-grid">
-      <div class="bio-footer-detail"><strong>Address -</strong> <address>B/301, Shivalik Plaza, Dr. Vikram Sarabhai Marg, Near IIM, Ambawadi, Ahmedabad-380015, Gujarat, India</address></div>
-      <div class="bio-footer-detail"><strong>Phone No -</strong> <a href="tel:+917948994429">+91 7948994429</a></div>
-      <div class="bio-footer-detail"><strong>Email -</strong> <a href="mailto:contact@bioscanresearch.com">contact@bioscanresearch.com</a></div>
-    </div>
     <div class="bio-footer-bottom-row">
       <div class="bio-footer-legal">
         <span>© 2026. All Rights Reserved By Bioscan Research</span>
@@ -58,6 +65,7 @@ function updateFooter(footer) {
       return item;
     }));
   }
+  mountContactDetails(footer);
   mountFooterDetails(footer);
   footer.dataset.bioscanFooter = 'true';
 }
