@@ -1,13 +1,8 @@
 import { applyRollingText } from './link-motion.js';
-const footerGroups = [
-  { target: 'Navigation', title: 'Navigation', items: [['Home', '#main'], ['About Us', '#about-us']] },
-  { target: 'Documentation', title: 'Product', items: [['CEREBO®', '#cerebo-showcase'], ['Technology & Research', '#technology-research']] },
-  { target: 'Other Pages', title: 'Explore', items: [['Who we serve?', '#who-we-serve'], ['Resources', '#resources']] },
-  { target: 'Social Connects', title: 'Contact', items: [['Contact us', '#contact-us']] },
-];
+const footerLinks = [["Home","#main"],["CEREBO®","#cerebo-showcase"],["About Us","#about-us"],["Technology","#technology-research"],["Clinical Evidence","#clinical-evidence"],["Who we serve","#who-we-serve"],["Resources","#resources"],["Book a Demo","#book-demo"]];
 
 function mountContactDetails(footer) {
-  const column = footer.querySelector('[data-framer-name="Social Connects"]');
+  const column = footer.querySelector('.framer-12dz93n');
   if (!column || column.querySelector('.bio-footer-contact')) return;
   const details = document.createElement('div');
   details.className = 'bio-footer-contact';
@@ -15,6 +10,7 @@ function mountContactDetails(footer) {
     <div><span class="bio-footer-label">Address</span><address>B/301, Shivalik Plaza, Dr. Vikram Sarabhai Marg, Near IIM, Ambawadi, Ahmedabad-380015, Gujarat, India</address></div>
     <div><span class="bio-footer-label">Phone No</span><a href="tel:+917948994429">+91 7948994429</a></div>
     <div><span class="bio-footer-label">Email</span><a href="mailto:contact@bioscanresearch.com">contact@bioscanresearch.com</a></div>`;
+  column.classList.add('bio-footer-brand');
   column.append(details);
 }
 
@@ -48,23 +44,30 @@ function updateFooter(footer) {
     logo.removeAttribute('srcset');
     logo.alt = 'Bioscan Research';
   }
-  for (const group of footerGroups) {
-    const column = footer.querySelector(`[data-framer-name="${group.target}"]`);
-    if (!column) continue;
-    const title = column.querySelector('p');
-    if (title) title.textContent = group.title;
-    const list = column.querySelector('nav');
-    if (!list) continue;
-    list.classList.add('bio-footer-links');
-    list.replaceChildren(...group.items.map(([label, href]) => {
-      const item = document.createElement(href ? 'a' : 'span');
+  const content = footer.querySelector('.framer-3bp94a');
+  const card = footer.querySelector('.framer-1x6rgta');
+  const panel = card?.querySelector('.framer-18rtr5c');
+  if (content && card && panel) {
+    content.classList.add('bio-footer-layout');
+    card.classList.add('bio-footer-nav-card');
+    panel.classList.add('bio-footer-nav-panel');
+    const heading = document.createElement('h2');
+    heading.className = 'bio-footer-nav-title';
+    heading.textContent = 'Navigation';
+    const list = document.createElement('nav');
+    list.className = 'bio-footer-links bio-footer-nav-grid';
+    list.setAttribute('aria-label', 'Footer navigation');
+    for (const [label, href] of footerLinks) {
+      const item = document.createElement('a');
       item.textContent = label;
-      if (href) item.href = href;
-      else { item.setAttribute('aria-disabled', 'true'); item.title = 'Planned page'; }
+      item.href = href;
+      if (href === '#book-demo') item.dataset.enquiryPurpose = 'demo';
       applyRollingText(item);
-      return item;
-    }));
+      list.append(item);
+    }
+    panel.replaceChildren(heading, list);
   }
+  footer.classList.add('bio-compact-footer');
   mountContactDetails(footer);
   mountFooterDetails(footer);
   footer.dataset.bioscanFooter = 'true';
