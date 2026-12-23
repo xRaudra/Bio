@@ -1,7 +1,7 @@
 const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
-  ['.bio-trust', 'right', .25], ['#screening-challenge', 'left', .7],
+  ['.bio-trust', 'center', .35], ['#screening-challenge', 'left', .7],
   ['#product-benefits', 'left', -.45], ['#technology-research', 'right', 1.65],
   ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'right', -.65],
   ['.bio-impact', 'left', .35], ['#about-us', 'right', -.3],
@@ -28,6 +28,7 @@ function setupSlots(home) {
     const section = home.querySelector(selector);
     if (!section) continue;
     const slot = makeSlot();
+    slot.dataset.scene = selector === '.bio-trust' ? 'reveal' : selector === '#technology-research' ? 'optics' : selector === '#product-benefits' ? 'features' : 'standard';
     section.classList.add('bio-journey-section', 'bio-journey-' + side);
     if (selector === '#faq') {
       const intro = section.querySelector('.bio-section-copy');
@@ -44,7 +45,7 @@ function setupSlots(home) {
       copy.append(...section.childNodes);
       section.append(copy, slot);
     }
-    result.set(section, { slot, yaw, side, kind: 'section' });
+    result.set(section, { slot, yaw, side, kind: 'section', scene:slot.dataset.scene });
   }
   return result;
 }
@@ -84,6 +85,7 @@ export function mountJourney(root, home, showcase) {
   const galleryStatus = showcase.querySelector('.ce-status');
   let viewer = null, viewerActive = false, selected = '3d', pending = 0;
   let lastKind = '', lastYaw = null, lastTransform = '';
+  let lastZone = '';
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -96,7 +98,7 @@ export function mountJourney(root, home, showcase) {
     const rect = entry.slot.getBoundingClientRect();
     const y = scrollY + rect.top;
     const small = innerWidth < 768;
-    let width = Math.min(rect.width, small ? 290 : 440);
+    let width = Math.min(rect.width, small ? 290 : entry.scene === 'reveal' ? 500 : 440);
     let height = width * 1.25;
     let x = rect.left + rect.width / 2;
     let start, end;
@@ -112,7 +114,7 @@ export function mountJourney(root, home, showcase) {
       start = middle - Math.min(140, rect.height*.28);
       end = middle + Math.min(140, rect.height*.28);
     } else if (entry.kind === 'footer') {
-      width = Math.min(rect.width * 1.04, small ? 340 : 510);
+      width = Math.min(rect.width * 1.18, small ? 360 : 570);
       height = width * 1.25;
       start = end = footer.getBoundingClientRect().top + scrollY;
     } else {
@@ -121,21 +123,31 @@ export function mountJourney(root, home, showcase) {
       start = y + height / 2;
       end = Math.max(start, y + rect.height - height / 2);
     }
-    return { ...entry, start, end, x, width, height };
+    const roll = entry.kind === 'hero' || entry.kind === 'showcase' || entry.kind === 'footer' ? 0 : entry.side === 'left' ? -5 : entry.side === 'right' ? 5 : 0;
+    return { ...entry, start, end, x, width, height, roll, opacity:1 };
   }
   function sample(points, focus) {
     if (focus <= points[0].start) return {...points[0],y:points[0].start};
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
-      if (focus <= p.end) return {...p,y:focus};
+      if (focus <= p.end) {
+        const progress = clamp((focus-p.start)/Math.max(1,p.end-p.start),0,1);
+        // Slowly turn in the feature/optics scenes; other scenes hold a clear display angle.
+        const turn = p.scene==='optics' ? .48 : p.scene==='features' ? .3 : .10;
+        const yaw = p.kind==='section' ? p.yaw + turn*Math.sin(Math.PI*progress) : p.yaw;
+        return {...p,y:focus,yaw};
+      }
       const q = points[i+1];
       if (q && focus < q.start) {
         const t = ease(clamp((focus-p.end) / Math.max(1, q.start-p.end),0,1));
-        // Keep the model fully visible while reducing obstruction during a lane change.
+        const arc = Math.sin(Math.PI*t);
         const crossing = Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
-        const travelScale = 1 - (innerWidth<768?.27:crossing?.16:0)*Math.sin(Math.PI*t);
+        // A slight pull-back and turn during travel lets the device settle in each scene.
+        const travelScale = 1 - (innerWidth<768?.35:crossing?.25:.10)*arc;
         return {kind:'transition', x:mix(p.x,q.x,t), y:focus,
-          width:mix(p.width,q.width,t)*travelScale,height:mix(p.height,q.height,t)*travelScale,yaw:mix(p.yaw,q.yaw,t)};
+          width:mix(p.width,q.width,t)*travelScale,height:mix(p.height,q.height,t)*travelScale,
+          yaw:mix(p.yaw,q.yaw,t)+.28*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?7:-7)*arc,
+          opacity:1-(innerWidth<768?.86:crossing?.40:.12)*arc};
       }
     }
     const last = points[points.length-1];
@@ -161,7 +173,8 @@ export function mountJourney(root, home, showcase) {
     const scale = Math.min(pose.width/440,pose.height/550);
     const x = clamp(pose.x, pose.width/2, innerWidth-pose.width/2);
     const y = pose.y-scrollY;
-    const transform = 'translate3d('+(x-220)+'px,'+(y-275)+'px,0) scale('+scale+')';
+    const transform = 'translate3d('+(x-220)+'px,'+(y-275)+'px,0) scale('+scale+') rotate('+(pose.roll||0)+'deg)';
+    stage.style.opacity=String(pose.opacity ?? 1);
     if (transform !== lastTransform) { stage.style.transform=transform; lastTransform=transform; }
     const visible = y+pose.height/2>0 && y-pose.height/2<innerHeight;
     const gr=galleryMedia.getBoundingClientRect();
@@ -177,11 +190,12 @@ export function mountJourney(root, home, showcase) {
       viewerActive=visible&&!galleryImage;
       viewer.setActive(viewerActive);
     }
-    if (viewer && (pose.yaw!==lastYaw || pose.kind!==lastKind)) {
-      viewer.setJourneyYaw?.(pose.yaw,pose.kind!==lastKind);
+    const zone = stage.dataset.zone;
+    if (viewer && (pose.yaw!==lastYaw || zone!==lastZone)) {
+      viewer.setJourneyYaw?.(pose.yaw,zone!==lastZone);
       lastYaw=pose.yaw;
     }
-    lastKind=pose.kind;
+    lastKind=pose.kind; lastZone=zone;
   }
   function requestUpdate() { if(!pending) pending=requestAnimationFrame(update); }
   function updateGallery() {
@@ -201,6 +215,21 @@ export function mountJourney(root, home, showcase) {
     if(view && !view.disabled) { selected=view.dataset.view; updateGallery(); }
     if(control) { viewer?.action(control.dataset.action); }
   });
+  // Reveal the actual Bioscan cards in sequence without hiding information while loading.
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('bio-motion-entered');
+      reveal.unobserve(entry.target);
+    }
+  }, {threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  for (const section of home.querySelectorAll('.bio-section')) {
+    const cards = section.querySelectorAll('.bio-card,.bio-problem-panel,.bio-faq-list details');
+    cards.forEach((card,index)=>{
+      card.style.setProperty('--bio-motion-delay',Math.min(index,4)*65+'ms');
+      reveal.observe(card);
+    });
+  }
   updateGallery();
   window.addEventListener('scroll',requestUpdate,{passive:true});
   window.addEventListener('resize',requestUpdate,{passive:true});
@@ -218,12 +247,12 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-1');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-2');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       poster.hidden=true;
       galleryStatus.textContent='';
-      lastKind='';lastYaw=null;
+      lastKind='';lastYaw=null;lastZone='';
       updateGallery(); requestUpdate();
     } catch(error) {
       host.hidden=true;
