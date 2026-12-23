@@ -43,6 +43,50 @@ function detailChip(title, description) {
   chip.append(element('strong','',title),element('span','',description));
   return chip;
 }
+
+/* Connect the real card midpoints to the device slot, rather than drawing
+   diagonals across the whole grid. Local layout coordinates ignore entrance
+   transforms and stay accurate when text wraps or the viewport changes. */
+function connectBenefitCards(grid, slot) {
+  const cards=[...grid.querySelectorAll('.bio-card')];
+  const layer=element('div','bio-benefit-connectors');
+  layer.setAttribute('aria-hidden','true');
+  const lines=cards.map(()=>element('span','bio-benefit-connector'));
+  layer.append(...lines);
+  grid.prepend(layer);
+  let pending=0;
+  function draw(){
+    pending=0;
+    const cx=slot.offsetLeft+slot.offsetWidth/2;
+    const cy=slot.offsetTop+slot.offsetHeight/2;
+    if(!grid.offsetWidth||!slot.offsetWidth)return;
+    cards.forEach((card,i)=>{
+      const x=card.offsetLeft,y=card.offsetTop,w=card.offsetWidth,h=card.offsetHeight;
+      const mx=x+w/2,my=y+h/2;
+      // Intersect a ray from the card center towards the model with its
+      // rectangle. Use the midpoint of the facing edge for a neat fan.
+      let ex,ey;
+      if(x+w<=cx){ex=x+w-1;ey=my;}
+      else if(x>=cx){ex=x+1;ey=my;}
+      else if(y>=cy){ex=mx;ey=y+1;}
+      else {ex=mx;ey=y+h-1;}
+      const dx=ex-cx,dy=ey-cy;
+      const line=lines[i];
+      line.style.left=cx+'px';line.style.top=(cy-1)+'px';
+      line.style.width=Math.hypot(dx,dy)+'px';
+      line.style.setProperty('--bio-connector-angle',Math.atan2(dy,dx)+'rad');
+    });
+  }
+  function schedule(){if(!pending)pending=requestAnimationFrame(draw);}
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(schedule);
+    observer.observe(grid);observer.observe(slot);cards.forEach(card=>observer.observe(card));
+  }
+  window.addEventListener('resize',schedule,{passive:true});
+  document.fonts?.ready.then(schedule);
+  schedule();
+}
+
 function prepareScenes(home) {
   const result=new Map();
   const trust=home.querySelector('.bio-trust');
@@ -94,6 +138,7 @@ function prepareScenes(home) {
     [...grid.querySelectorAll('.bio-card')].forEach((c,i)=>{c.dataset.sceneCard=String(i+1);});
     heading.classList.add('bio-scene-heading');
     section.classList.add('bio-scene','bio-scene-'+scene);
+    if(scene==='benefits')connectBenefitCards(grid,slot);
     result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
   }
   const impact=home.querySelector('.bio-impact');
