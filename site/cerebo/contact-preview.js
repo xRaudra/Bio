@@ -1,4 +1,4 @@
-const mobileBreakpoint = '(max-width: 809px)';
+const mobileBreakpoint = '(max-width: 1199px)';
 
 function buildEnquiryForm() {
   const shell = document.createElement('div');
