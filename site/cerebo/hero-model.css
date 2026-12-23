@@ -275,7 +275,7 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
     max-width: 100% !important;
   }
   header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
-    grid-column: 1 / -1; grid-row: 1;
+    grid-column: auto; grid-row: auto;
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important; height: 100% !important;
