@@ -147,7 +147,34 @@ function mountFooterModel(home) {
   if (!section || section.classList.contains('bio-contact-with-model')) return;
   const copy = document.createElement('div');
   copy.className = 'bio-contact-copy';
-  copy.append(...section.childNodes);
+  const intro = document.createElement('div');
+  intro.className = 'bio-contact-intro';
+  const direct = document.createElement('div');
+  direct.className = 'bio-contact-direct';
+  intro.append(...section.childNodes);
+  const email = intro.querySelector('.bio-contact-email');
+  const footer = document.querySelector('footer.bio-compact-footer');
+  const footerEmail = footer?.querySelector('a[href^="mailto:"]');
+  const phone = footer?.querySelector('a[href^="tel:"]');
+  function addContact(label, link) {
+    const caption = document.createElement('p');
+    caption.className = 'bio-contact-label';
+    caption.textContent = label;
+    direct.append(caption, link);
+  }
+  if (footerEmail) {
+    addContact('Email', footerEmail.cloneNode(true));
+    email?.remove();
+  } else if (email?.textContent.trim()) {
+    const link = document.createElement('a');
+    link.href = 'mailto:' + email.textContent.trim();
+    link.textContent = email.textContent.trim();
+    addContact('Email', link);
+    email.remove();
+  }
+  if (phone) addContact('Phone', phone.cloneNode(true));
+  copy.append(intro);
+  if (direct.childElementCount) copy.append(direct);
   const slot = document.createElement('div');
   slot.className = 'bio-footer-model-slot';
   slot.setAttribute('aria-hidden', 'true');
