@@ -83,7 +83,6 @@ export function mountJourney(root, home, showcase) {
   const galleryStatus = showcase.querySelector('.ce-status');
   let viewer = null, viewerActive = false, selected = '3d', pending = 0;
   let lastKind = '', lastYaw = null, lastTransform = '';
-  let explicitRotation = false;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -108,8 +107,9 @@ export function mountJourney(root, home, showcase) {
     } else if (entry.kind === 'showcase') {
       width = Math.min(rect.width * .84, rect.height * .8, 490);
       height = width * 1.25;
-      start = y + Math.max(height / 2, rect.height / 2);
-      end = start;
+      const middle = y + rect.height / 2;
+      start = middle - Math.min(140, rect.height*.28);
+      end = middle + Math.min(140, rect.height*.28);
     } else if (entry.kind === 'footer') {
       width = Math.min(rect.width * 1.04, small ? 340 : 510);
       height = width * 1.25;
@@ -145,6 +145,10 @@ export function mountJourney(root, home, showcase) {
     const focus = scrollY + innerHeight * .52;
     const pose = sample(points,focus);
     // Keep the landing model aligned to the original stage when the sticky track is visible.
+    if (pose.kind === 'showcase') {
+      const r = galleryMedia.getBoundingClientRect();
+      pose.y = scrollY + r.top + r.height/2;
+    }
     if (pose.kind === 'hero') {
       const r = heroMedia.getBoundingClientRect();
       pose.y = scrollY + r.top + r.height/2;
@@ -156,7 +160,8 @@ export function mountJourney(root, home, showcase) {
     const transform = 'translate3d('+(x-220)+'px,'+(y-275)+'px,0) scale('+scale+')';
     if (transform !== lastTransform) { stage.style.transform=transform; lastTransform=transform; }
     const visible = y+pose.height/2>0 && y-pose.height/2<innerHeight;
-    const galleryImage = pose.kind==='showcase' && selected!=='3d';
+    const gr=galleryMedia.getBoundingClientRect();
+    const galleryImage = selected!=='3d' && (pose.kind==='showcase'||(y>gr.top&&y<gr.bottom));
     const interactive = visible && !galleryImage && (pose.kind==='hero'||pose.kind==='showcase');
     stage.dataset.location=pose.kind;
     stage.dataset.interactive=String(interactive);
