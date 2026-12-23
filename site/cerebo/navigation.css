@@ -98,7 +98,10 @@ footer figure[data-framer-name='Logo'] img { object-fit: contain !important; fil
 footer.bio-compact-footer {
   --bio-footer-blue: #22658e;
   --bio-footer-heading: #fff;
-  --bio-footer-text: #edf5fa;
+  --bio-footer-text: #dcecf6;
+  --bio-footer-secondary: #d4e7f1;
+  --bio-footer-muted: #ccdfeb;
+  --bio-footer-action: #f5fbff;
   --bio-footer-gap: 12px;
   background-color: var(--bio-footer-blue) !important;
   padding-top: clamp(36px, 4vw, 56px) !important;
@@ -139,7 +142,7 @@ footer.bio-compact-footer .bio-footer-contact {
   width: 100%;
   min-width: 0;
   max-width: 340px;
-  color: var(--bio-footer-text);
+  color: var(--bio-footer-secondary);
   font: 400 14px/1.65 'Inter', system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
@@ -148,7 +151,7 @@ footer.bio-compact-footer .bio-footer-contact address {
   margin: 0 0 5px;
 }
 footer.bio-compact-footer .bio-footer-contact a {
-  color: inherit;
+  color: var(--bio-footer-action);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -159,7 +162,7 @@ footer.bio-compact-footer .bio-footer-contact a:hover {
 }
 footer.bio-compact-footer .bio-footer-rights {
   margin: 0;
-  color: #d7e8f3;
+  color: var(--bio-footer-muted);
   font: 400 12px/1.6 'Inter', system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
@@ -205,7 +208,9 @@ footer.bio-compact-footer .bio-footer-contact a:focus-visible {
   outline-offset: 3px;
   border-radius: 2px;
 }
-footer.bio-compact-footer .bio-footer-policy { white-space: normal; overflow-wrap: anywhere; }
+footer.bio-compact-footer .bio-footer-policy { color: var(--bio-footer-secondary); white-space: normal; overflow-wrap: anywhere; }
+footer.bio-compact-footer .bio-footer-nav-grid > a[data-enquiry-purpose='demo'] { color: var(--bio-footer-action); }
+footer.bio-compact-footer .bio-footer-nav-grid > a[data-enquiry-purpose='demo']:hover { color: #fff; }
 footer.bio-compact-footer .bio-footer-socials {
   display: flex;
   flex-wrap: wrap;
@@ -219,7 +224,7 @@ footer.bio-compact-footer .bio-footer-socials > span {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(255,255,255,.13);
+  background: rgba(255,255,255,.10);
 }
 footer.bio-compact-footer .bio-footer-socials svg { display: block; width: 17px; height: 17px; }
 @media (max-width: 1100px) {
