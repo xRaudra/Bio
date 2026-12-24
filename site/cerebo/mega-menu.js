@@ -14,7 +14,7 @@ const groups = {
     items: [
       {"label":"Product Overview","description":"Meet the CEREBO® device.","href":"#cerebo-showcase","image":"product","title":"Explore CEREBO®.","text":"Discover the portable screening device and its interactive showcase."},
       {"label":"How it works","description":"Explore the screening process.","href":"#technology-research","image":"sensor","title":"How CEREBO® works.","text":"Explore the optical measurements and AI-assisted analysis described on the homepage."},
-      {"label":"Features & Benefits","description":"Explore the device design and intended use.","href":"#cerebo-showcase","image":"profile","title":"Designed for point-of-care workflows.","text":"Explore the device’s handheld design and intended use."},
+      {"label":"Features & Benefits","description":"Explore the device design and intended use.","href":"#cerebo-features","image":"profile","title":"Designed for point-of-care workflows.","text":"Explore the device’s handheld design and intended use."},
       {"label":"Technical Specifications","description":"Explore device views; full specifications are pending.","href":"#cerebo-views","image":"display","title":"Get closer to CEREBO®.","text":"View the display, sensor and device design. Detailed specifications will be added after client confirmation."},
       {"label":"Request a Demo","description":"Explore the demo enquiry form.","href":"#book-demo","image":"opposite","title":"Experience CEREBO®.","text":"Preview the demo request form for the device."},
     ],
@@ -28,15 +28,17 @@ const groups = {
       {"label":"Milestones","description":"Follow our research and progress.","href":"#resources","image":"opposite","title":"Progress through collaboration.","text":"Explore the company and research milestones."},
     ],
   },
-  technology: {
-    title: "Technology",
+  products: {
+    title: "Products",
     items: [
-      {"label":"Near-infrared Spectroscopy","description":"Explore the optical technology.","href":"#technology-research","image":"sensor","title":"Light-based measurements.","text":"Explore the near-infrared spectroscopy approach described on the homepage."},
-      {"label":"Artificial Intelligence","description":"Explore AI-assisted assessment.","href":"#ai-assisted-assessment","image":"display","title":"AI-assisted insights.","text":"Discover the role of machine-learning analysis in the screening approach."},
+      {label:"CEREBO Value",description:"Enquire about CEREBO Value.",href:"#enquiry-form",image:"brand",title:"CEREBO Value",text:"Request product information and availability from Bioscan Research.",purpose:"general",topic:"CEREBO Value"},
+      {label:"CEREBO Plus",description:"Enquire about CEREBO Plus.",href:"#enquiry-form",image:"brand",title:"CEREBO Plus",text:"Request product information and availability from Bioscan Research.",purpose:"general",topic:"CEREBO Plus"},
+      {label:"CEREBO Cloud",description:"Enquire about CEREBO Cloud.",href:"#enquiry-form",image:"brand",title:"CEREBO Cloud",text:"Connect with Bioscan Research for product information.",purpose:"general",topic:"CEREBO Cloud"},
+      {label:"Technology",description:"Near-infrared spectroscopy and AI.",href:"#technology-research",image:"sensor",title:"Technology behind CEREBO®.",text:"Explore the optical sensing and machine-learning approach behind neurological screening."},
     ],
   },
   clinical: {
-    title: "Clinical Evidence",
+    title: "Research",
     items: [
       {"label":"Clinical Studies","description":"Explore published clinical research.","href":"#clinical-evidence","image":"product","title":"Science behind the screening process.","text":"Review the clinical evidence and study information."},
       {"label":"Publications","description":"Find research publications.","href":"#clinical-evidence","image":"display","title":"Research and publications.","text":"Explore published studies and their original research records."},
@@ -44,12 +46,21 @@ const groups = {
     ],
   },
   audiences: {
-    title: "Who we serve",
+    title: "Industry",
     items: [
       {"label":"Healthcare professionals","description":"Explore clinical workflows and evidence.","href":"#audience-clinicians","image":"sensor","title":"Supporting clinical assessment.","text":"Explore the device workflow and published clinical research."},
       {"label":"Hospitals & Institutions","description":"Explore product and workflow information.","href":"#audience-hospitals","image":"product","title":"Point-of-care technology.","text":"Understand the product design and its potential role in healthcare settings."},
       {"label":"Research Partners","description":"Explore technology and research.","href":"#audience-researchers","image":"display","title":"Built on research and collaboration.","text":"Explore research and publication records."},
       {"label":"Patients & Families","description":"Understand the screening process.","href":"#audience-patients","image":"profile","title":"Information for patients and families.","text":"Learn about the device and its role in clinical care."},
+    ],
+  },
+  career: {
+    title: "Career",
+    items: [
+      {label:"Life at Bioscan",description:"Learn about the company and its mission.",href:"#bioscan-introduction",image:"brand",title:"Meet Bioscan Research.",text:"Discover the purpose behind our work in medical technology."},
+      {label:"Open positions",description:"Ask about current career opportunities.",href:"#enquiry-form",image:"brand",title:"Career opportunities",text:"Connect with the team to enquire about current openings.",purpose:"career",topic:"Current career opportunities"},
+      {label:"Internships & Research",description:"Explore internship and research enquiries.",href:"#enquiry-form",image:"brand",title:"Internships and research",text:"Enquire about opportunities to learn and contribute.",purpose:"career",topic:"Internship and research opportunities"},
+      {label:"Career enquiries",description:"Connect with Bioscan Research.",href:"#enquiry-form",image:"brand",title:"Career enquiries",text:"Share your interest and ask about working with the team.",purpose:"career",topic:"Career enquiry"},
     ],
   },
   resources: {
@@ -136,6 +147,8 @@ export function mountMegaMenu(nav, links, compact) {
       const link = document.createElement('a');
       link.href = item.href;
       if (item.href === '#book-demo') link.dataset.enquiryPurpose = 'demo';
+      if (item.purpose) link.dataset.enquiryPurpose = item.purpose;
+      if (item.topic) link.dataset.enquiryTopic = item.topic;
       link.className = 'bio-mega-item';
       link.innerHTML = '<span class="bio-mega-item-copy"><strong></strong><small></small></span><span class="bio-mega-arrow" aria-hidden="true">→</span>';
       link.querySelector('strong').textContent = item.label;

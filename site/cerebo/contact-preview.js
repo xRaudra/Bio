@@ -12,7 +12,7 @@ function buildEnquiryForm() {
       <label for="enquiry-email">Work email</label>
       <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@organisation.com" required>
       <label for="enquiry-type">I'm interested in</label>
-      <select id="enquiry-type" name="interest"><option value="general">Product enquiry</option><option value="demo">Book a demo</option><option value="research">Research collaboration</option><option value="partnership">Business partnership</option></select>
+      <select id="enquiry-type" name="interest"><option value="general">Product enquiry</option><option value="demo">Book a demo</option><option value="research">Research collaboration</option><option value="partnership">Business partnership</option><option value="career">Career enquiry</option></select>
       <label for="enquiry-message">Message <span>(optional)</span></label>
       <textarea id="enquiry-message" name="message" rows="2" placeholder="How can we help?"></textarea>
       <button class="bio-enquiry-submit" type="submit">Send enquiry</button>
@@ -152,8 +152,22 @@ export function mountContactPreviews(root, home) {
     shell.querySelector('select').value = 'demo';
     shell.querySelector('.bio-enquiry-status').hidden = true;
   };
+  let lastAutoTopic = '';
   window.addEventListener('click', event => {
-    if (event.target.closest('[data-enquiry-purpose="demo"]')) selectDemo();
+    const trigger = event.target.closest('[data-enquiry-purpose]');
+    if (!trigger) return;
+    const purpose = trigger.dataset.enquiryPurpose;
+    if (purpose === 'demo') { selectDemo(); return; }
+    if (purpose !== 'general' && purpose !== 'career') return;
+    shell.querySelector('select').value = purpose;
+    shell.querySelector('.bio-enquiry-status').hidden = true;
+    const message = shell.querySelector('textarea');
+    const topic = trigger.dataset.enquiryTopic;
+    if (!topic) return;
+    const next = 'Interested in: ' + topic + '.';
+    if (!message.value.trim() || message.value === lastAutoTopic) message.value = next;
+    else if (!message.value.includes(next)) message.value = next + '\n' + message.value;
+    lastAutoTopic = next;
   }, { capture: true });
   const syncDemoHash = () => { if (location.hash === '#book-demo') selectDemo(); };
   window.addEventListener('hashchange', syncDemoHash);
