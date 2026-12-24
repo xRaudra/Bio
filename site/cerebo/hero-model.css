@@ -1730,3 +1730,79 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
 .bio-enquiry-dialog .bio-enquiry-form {grid-template-columns:minmax(0,1fr);gap:6px;}
 .bio-enquiry-dialog .bio-enquiry-form :is(input,select,textarea) {font-size:16px;}
 @media(max-width:360px){.bio-enquiry-dialog .bio-enquiry-shell {padding:18px 12px;}}
+
+/* Phone hero: one grid in the exact reading order requested, without
+   re-parenting Framer's hydrated nodes or the existing interactive model. */
+@media(max-width:809px) {
+  header[data-framer-name="Hero"] {
+    min-height:0!important;height:auto!important;padding:0!important;
+  }
+  header[data-framer-name="Hero"] > .framer-oijnfc {
+    width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+    padding:0!important;flex:0 0 auto!important;
+  }
+  header[data-framer-name="Hero"] .framer-17ceh16 {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto auto;align-content:start!important;
+    align-items:center!important;justify-items:center!important;
+    gap:clamp(12px,3.5vw,22px)!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    padding:clamp(94px,14vw,120px) clamp(18px,5vw,30px) 26px!important;
+    box-sizing:border-box;isolation:isolate;
+  }
+  /* Unbox only structural wrappers. The visible SSR variants and their
+     hydrated direct children both occupy the same explicitly defined rows. */
+  header[data-framer-name="Hero"] :is(.framer-2um82i,.framer-quh6p5,.framer-dhxpx3,.framer-1quxjbd) {
+    display:contents!important;transform:none!important;translate:none!important;
+    padding:0!important;margin:0!important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Other/Tag"],
+  header[data-framer-name="Hero"] [data-framer-name="Phone Placeholder"],
+  header[data-framer-name="Hero"] [data-framer-name="QR"] {display:none!important;}
+  header[data-framer-name="Hero"] :is([data-framer-name="Heading"],.ssr-variant:has(>[data-framer-name="Heading"])) {
+    grid-column:1;grid-row:1;justify-self:center;align-self:center;
+    width:100%!important;max-width:540px!important;min-width:0!important;text-align:center;
+  }
+  header[data-framer-name="Hero"] :is([data-framer-name="Phone Sticky"],.ssr-variant:has(>[data-framer-name="Phone Sticky"])) {
+    grid-column:1;grid-row:2;justify-self:center;align-self:center;
+    width:100%!important;max-width:410px!important;min-width:0!important;
+    height:auto!important;min-height:0!important;
+    position:relative!important;inset:auto!important;margin:0!important;padding:0!important;
+    translate:none!important;transform:none!important;overflow:visible!important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  header[data-framer-name="Hero"] .bio-hero-model {
+    width:100%!important;max-width:400px!important;height:clamp(270px,87vw,400px)!important;
+    margin:0!important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+    width:100%!important;max-width:400px!important;height:clamp(270px,87vw,400px)!important;
+  }
+  header[data-framer-name="Hero"] :is([data-framer-name="Subtext"],.ssr-variant:has(>[data-framer-name="Subtext"])) {
+    grid-column:1;grid-row:3;justify-self:center;align-self:center;
+    width:100%!important;max-width:540px!important;min-width:0!important;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd h1 {
+    --framer-font-size:clamp(32px,8.5vw,49px)!important;
+    --framer-text-alignment:center!important;
+    font-size:clamp(32px,8.5vw,49px)!important;line-height:1.08!important;
+    text-align:center!important;letter-spacing:-.045em!important;margin:0!important;
+  }
+  header[data-framer-name="Hero"] .framer-1quxjbd p {
+    --framer-font-size:clamp(14px,3.9vw,17px)!important;
+    --framer-text-alignment:center!important;
+    font-size:clamp(14px,3.9vw,17px)!important;line-height:1.5!important;
+    text-align:center!important;margin:0!important;
+  }
+  header[data-framer-name="Hero"] .bio-certification-groups {
+    grid-column:1;grid-row:4;justify-self:center;align-self:center;
+    width:100%!important;max-width:350px!important;margin:4px auto 0!important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
+    grid-column:auto;grid-row:auto;position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;min-height:0!important;z-index:-1;
+  }
+  .bio-home-content > .bio-section.bio-awards-section {padding-top:16px!important;}
+}
