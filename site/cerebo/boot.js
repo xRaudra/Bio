@@ -1,5 +1,5 @@
 import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
-import { mountContactPreviews } from './contact-preview.js';
+import { mountContactPreviews } from './contact-preview.js?v=awards-order-2';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
 import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-8';
@@ -223,20 +223,11 @@ function mount() {
   mountBranding();
   const awards=home.querySelector('.bio-awards-section');
   const track=awards?.querySelector('.bio-awards-track');
-  const pause=awards?.querySelector('.bio-awards-pause');
-  if(track && pause){
+  if(track?.firstElementChild){
     const duplicate=track.firstElementChild.cloneNode(true);
     duplicate.setAttribute('aria-hidden','true');
     track.append(duplicate);
     awards.dataset.loop='true';
-    pause.hidden=false;
-    pause.addEventListener('click',()=>{
-      const paused=awards.dataset.paused!=='true';
-      awards.dataset.paused=String(paused);
-      pause.setAttribute('aria-pressed',String(paused));
-      pause.setAttribute('aria-label',paused?'Resume awards carousel':'Pause awards carousel');
-      pause.innerHTML=paused?'<span aria-hidden="true">▶</span> Resume':'<span aria-hidden="true">Ⅱ</span> Pause';
-    });
   }
   const journey = supportsJourney();
   mountFooterModel(home, journey);

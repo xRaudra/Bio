@@ -74,7 +74,11 @@ export function mountContactPreviews(root, home) {
   const mobile = document.createElement('section');
   mobile.className = 'bio-mobile-enquiry';
   mobile.setAttribute('aria-label', 'Enquiry');
-  home.prepend(mobile);
+  // Awards and company introduction follow the hero at every breakpoint.
+  const introduction = home.querySelector('#bioscan-introduction');
+  const awards = home.querySelector('#awards-honours');
+  if (introduction || awards) (introduction || awards).after(mobile);
+  else home.prepend(mobile);
   const media = matchMedia(mobileBreakpoint);
   const place = () => {
     const card = root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2');
