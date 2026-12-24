@@ -851,3 +851,38 @@ header[data-framer-name="Hero"] [data-framer-name="Phone Halt"] {
 @media(prefers-reduced-motion:reduce){
   .bio-enquiry-shell .bio-enquiry-submit {transition:none;animation:none!important;}
 }
+
+/* Full-viewport hero: keep the real content in normal flow, while the
+   animated white backdrop covers every pixel through the hero's bottom. */
+header[data-framer-name="Hero"] {
+  --bio-hero-top:16px;--bio-hero-bottom:24px;--bio-hero-side:16px;
+  min-height:100vh!important;min-height:100svh!important;
+  box-sizing:border-box;background:#fff!important;
+}
+header[data-framer-name="Hero"] > .framer-oijnfc,
+header[data-framer-name="Hero"] .framer-17ceh16 {
+  min-height:calc(100vh - var(--bio-hero-top) - var(--bio-hero-bottom))!important;
+  min-height:calc(100svh - var(--bio-hero-top) - var(--bio-hero-bottom))!important;
+  box-sizing:border-box;background:#fff!important;
+}
+header[data-framer-name="Hero"] .framer-17ceh16 {isolation:isolate;}
+header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
+  top:calc(-1 * var(--bio-hero-top))!important;
+  left:calc(-1 * var(--bio-hero-side))!important;
+  right:auto!important;bottom:auto!important;
+  width:calc(100% + 2 * var(--bio-hero-side))!important;
+  height:calc(100% + var(--bio-hero-top) + var(--bio-hero-bottom))!important;
+  min-height:0!important;max-height:none!important;
+  padding:0!important;transform:none!important;border-radius:0!important;
+  background:#fff!important;z-index:0!important;
+  -webkit-mask:none!important;mask:none!important;pointer-events:none;
+}
+header[data-framer-name="Hero"] [data-framer-name="Background Contents"] .framer-1xey877-container {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+@media(min-width:1200px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 > [data-framer-name="Content"] {align-self:center!important;}
+}
+@media(max-width:1199px) {
+  header[data-framer-name="Hero"] {--bio-hero-top:0px;--bio-hero-bottom:24px;--bio-hero-side:0px;}
+}
