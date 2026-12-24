@@ -1774,11 +1774,11 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
     display:flex!important;align-items:center!important;justify-content:center!important;
   }
   header[data-framer-name="Hero"] .bio-hero-model {
-    width:100%!important;max-width:400px!important;height:clamp(270px,87vw,400px)!important;
+    width:min(100%,72vw)!important;max-width:320px!important;height:clamp(215px,69vw,320px)!important;
     margin:0!important;
   }
   header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
-    width:100%!important;max-width:400px!important;height:clamp(270px,87vw,400px)!important;
+    width:min(100%,72vw)!important;max-width:320px!important;height:clamp(215px,69vw,320px)!important;
   }
   header[data-framer-name="Hero"] :is([data-framer-name="Subtext"],.ssr-variant:has(>[data-framer-name="Subtext"])) {
     grid-column:1;grid-row:3;justify-self:center;align-self:center;
