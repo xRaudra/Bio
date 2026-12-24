@@ -3,7 +3,6 @@ const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
   ['#technology-research', 'right', 1.65],
   ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
-  ['#about-us', 'right', -.3],
   ['#resources', 'left', .6]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
