@@ -648,9 +648,10 @@ header[data-framer-name="Hero"] .bio-hero-awards strong {
 /* Enquiry: consistent label/control rhythm and quiet glass shell. */
 .bio-enquiry-shell,.bio-mobile-enquiry .bio-enquiry-shell {
   --enquiry-control-inset:14px;--enquiry-control-y:11px;
-  padding:clamp(18px,1.6vw,24px);border:1px solid #ffffffee;border-radius:24px;
-  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,251,254,.88));
-  box-shadow:0 10px 32px rgba(28,68,98,.12),inset 0 0 0 3px #ffffff88;
+  padding:clamp(18px,1.6vw,24px);border:var(--bio-glass-inner-border);border-radius:var(--bio-glass-inner-radius);
+  background:var(--bio-glass-inner-fill);
+  box-shadow:var(--bio-glass-inner-shadow);
+  -webkit-backdrop-filter:blur(var(--bio-glass-inner-blur));backdrop-filter:blur(var(--bio-glass-inner-blur));
 }
 .bio-enquiry-shell .bio-enquiry-form {gap:7px;line-height:1.45;}
 .bio-enquiry-shell .bio-enquiry-form h2 {
@@ -887,20 +888,6 @@ header[data-framer-name="Hero"] [data-framer-name="Background Contents"] .framer
   header[data-framer-name="Hero"] {--bio-hero-top:0px;--bio-hero-bottom:24px;--bio-hero-side:0px;}
 }
 
-/* Unified glass cards. Match the enquiry shell's surface, border, radius,
-   and soft inset edge without stacking expensive backdrop filters. */
-.bio-home-content {
-  --bio-glass-surface:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,251,254,.88));
-  --bio-glass-border:1px solid #ffffffee;
-  --bio-glass-shadow:0 10px 32px rgba(28,68,98,.12),inset 0 0 0 3px #ffffff88;
-}
-.bio-home-content :is(.bio-card,.bio-panel,.bio-awards-tile,.bio-feature-card,.bio-contact-copy,.bio-contact-direct,.ce-stage,.ce-views),
-.bio-home-content .bio-faq .bio-faq-list details {
-  background:var(--bio-glass-surface);
-  border:var(--bio-glass-border);
-  border-radius:24px;
-  box-shadow:var(--bio-glass-shadow);
-}
 .bio-home-content .bio-trust-list span,
 .bio-home-content .ce-views .ce-view {
   background:rgba(255,255,255,.85);border:1px solid #cedbe4;border-radius:10px;
@@ -989,32 +976,6 @@ header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications-ti
   .bio-faq .bio-faq-word {font-size:clamp(32px,9vw,54px);}
 }
 
-/* Glass finish: use the enquiry shell's translucent white surface,
-   frosted blur, rounded white frame and soft edge across the home cards. */
-.bio-home-content {
-  --bio-glass-surface:linear-gradient(140deg,rgba(221,238,249,.65),rgba(255,255,255,.76) 57%,rgba(255,255,255,.56));
-  --bio-glass-border:4px solid rgba(255,255,255,.90);
-  --bio-glass-shadow:0 10px 32px rgba(28,68,98,.12),inset 0 0 0 1px #d5e4ef80;
-}
-.bio-home-content :is(.bio-card,.bio-panel,.bio-awards-tile,.bio-feature-card,.bio-contact-copy,.bio-contact-direct,.ce-stage,.ce-views),
-.bio-home-content .bio-faq .bio-faq-list details {
-  background:var(--bio-glass-surface);
-  border:var(--bio-glass-border);
-  box-shadow:var(--bio-glass-shadow);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  box-sizing:border-box;
-}
-.bio-home-content .bio-scene-feature-stack .bio-feature-card[data-active="true"] {
-  border-color:#fff;
-  background:linear-gradient(145deg,rgba(202,230,246,.88),rgba(255,255,255,.72) 78%);
-  box-shadow:0 0 0 2px #23699b,0 12px 32px rgba(35,105,155,.16);
-}
-@media(max-width:767px) {
-  .bio-home-content :is(.bio-card,.bio-panel,.bio-awards-tile,.bio-feature-card,.bio-contact-copy,.bio-contact-direct,.ce-stage,.ce-views),
-  .bio-home-content .bio-faq .bio-faq-list details {border-width:3px;}
-}
-
 /* Full-bleed awards track: no inset clipping, fading masks or card shadows.
    Only the viewport boundary contains the horizontally travelling cards. */
 .bio-home-content {--bio-page-gutter:24px;}
@@ -1088,3 +1049,77 @@ header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications-ti
   .bio-product-features .bio-product-feature {grid-column:1;grid-row:auto;min-height:0;padding:18px;}
   .bio-product-feature-note {text-align:left;margin-top:18px;}
 }
+
+/* Canonical glass system: copied from the actual enquiry form's outer Framer
+   shell and inner .bio-enquiry-shell, not a separately invented card gradient. */
+:root {
+  --bio-glass-outer-fill:rgba(255,255,255,.20);
+  --bio-glass-outer-border:rgba(0,0,0,.08);
+  --bio-glass-outer-radius:32px;
+  --bio-glass-outer-blur:10px;
+  --bio-glass-outer-shadow:0 .78363px .78363px -.535714px #0000000a,
+    0 1.91965px 1.91965px -1.07143px #0000000a,
+    0 3.63745px 3.63745px -1.60714px #0000000a,
+    0 6.35004px 6.35004px -2.14286px #0000000a,
+    0 11.0519px 11.0519px -2.67857px #0000000a,
+    0 20.2428px 20.2428px -3.21429px #00000008,
+    0 40px 40px -3.75px #00000005;
+  --bio-glass-inner-fill:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,251,254,.88));
+  --bio-glass-inner-border:1px solid #ffffffee;
+  --bio-glass-inner-radius:24px;
+  --bio-glass-inner-blur:14px;
+  --bio-glass-inner-shadow:0 10px 32px rgba(28,68,98,.12),inset 0 0 0 3px #ffffff88;
+}
+header[data-framer-name="Hero"] .framer-1vx1qp2 {
+  background:var(--bio-glass-outer-fill);
+  -webkit-backdrop-filter:blur(var(--bio-glass-outer-blur));
+  backdrop-filter:blur(var(--bio-glass-outer-blur));
+  box-shadow:var(--bio-glass-outer-shadow);
+}
+.bio-home-content {
+  --bio-glass-frame:8px;
+}
+.bio-home-content :is(.bio-card,.bio-panel,.bio-feature-card,.bio-contact-copy,.bio-contact-direct,.ce-stage,.ce-views,.bio-awards-tile),
+.bio-home-content .bio-faq .bio-faq-list details {
+  /* Transparent outer rim exposes a separate glass layer; the identical
+     enquiry inner surface starts at the padding edge. */
+  background:var(--bio-glass-inner-fill) padding-box,
+    linear-gradient(var(--bio-glass-outer-fill),var(--bio-glass-outer-fill)) border-box;
+  border:var(--bio-glass-frame) solid transparent;
+  border-radius:var(--bio-glass-outer-radius);
+  outline:1px solid var(--bio-glass-outer-border);
+  outline-offset:-1px;
+  box-shadow:var(--bio-glass-outer-shadow),var(--bio-glass-inner-shadow),inset 0 0 0 1px #ffffffee;
+  -webkit-backdrop-filter:blur(var(--bio-glass-inner-blur));
+  backdrop-filter:blur(var(--bio-glass-inner-blur));
+  box-sizing:border-box;
+}
+.bio-home-content .bio-scene-feature-stack .bio-feature-card[data-active="true"] {
+  background:var(--bio-glass-inner-fill) padding-box,
+    linear-gradient(var(--bio-glass-outer-fill),var(--bio-glass-outer-fill)) border-box;
+  border-color:transparent;
+  outline:2px solid #23699b;
+  outline-offset:-1px;
+  box-shadow:var(--bio-glass-outer-shadow),var(--bio-glass-inner-shadow),inset 0 0 0 1px #ffffffee;
+}
+/* Awards keep the matching two-layer frame but no external drop shadows.
+   Avoid a separate live backdrop filter on every moving tile. */
+.bio-home-content .bio-awards-tile {
+  box-shadow:inset 0 0 0 1px #ffffffee,inset 0 0 0 3px #ffffff88;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border-radius:24px;--bio-glass-frame:6px;
+}
+.bio-home-content .bio-awards-section[data-loop="true"] .bio-awards-marquee {
+  -webkit-backdrop-filter:blur(var(--bio-glass-outer-blur));
+  backdrop-filter:blur(var(--bio-glass-outer-blur));
+}
+@media(max-width:767px) {
+  .bio-home-content {--bio-glass-frame:6px;}
+  .bio-home-content :is(.bio-card,.bio-panel,.bio-feature-card,.bio-contact-copy,.bio-contact-direct,.ce-stage,.ce-views),
+  .bio-home-content .bio-faq .bio-faq-list details {border-radius:26px;}
+}
+/* Ordinary section surfaces stay below the travelling device; the final
+   footer remains above it for the intentional concealed model docking. */
+body.bio-journey-active .bio-home-content > .bio-awards-section {z-index:auto;}
+body.bio-journey-active .bio-about-copy {z-index:auto;background:transparent;}
+body.bio-journey-active .bio-journey-stage {transform-origin:50% 50%;will-change:transform;}

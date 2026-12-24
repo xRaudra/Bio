@@ -172,10 +172,10 @@ export function mountJourney(root, home, showcase) {
   const toolbar = showcase.querySelector('.ce-toolbar');
   const modeLabel = showcase.querySelector('.ce-mode-label');
   const galleryStatus = showcase.querySelector('.ce-status');
-  let viewer = null, viewerActive = false, selected = '3d', pending = 0;
+  let viewer = null, viewerActive = false, selected = '3d';
   let lastYaw = null, lastTransform = '', lastZone = '';
-  let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = 0;
-  let galleryBounds = null;
+  let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
+  let galleryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -209,7 +209,7 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
     const roll=entry.scene==='feature-card'?-12:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
-    return {...entry,anchorY:y,hold,x:rect.left+rect.width/2,width,height,roll,opacity:1};
+    return {...entry,anchorY:y,hold,x:rect.left+rect.width/2,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
     if(focus<=points[0].start)return {...points[0],y:points[0].anchorY};
@@ -225,63 +225,85 @@ export function mountJourney(root, home, showcase) {
         const arc=Math.sin(Math.PI*t)**2;
         const crossing=Math.abs(p.x-q.x)>Math.min(p.width,q.width)*.35;
         const shrink=1-(innerWidth<768?.20:crossing?.17:.06)*arc;
-        return {kind:'transition',x:mix(p.x,q.x,t),y:mix(p.anchorY,q.anchorY,t),
-          width:mix(p.width,q.width,t)*shrink,height:mix(p.height,q.height,t)*shrink,
-          yaw:mix(p.yaw,q.yaw,t)+.16*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?4:-4)*arc,opacity:1};
+        // Interpolate viewport offsets, not distant document coordinates.
+        // This keeps the single device visible even across tall text-only sections.
+        let width=mix(p.width,q.width,t)*shrink,height=mix(p.height,q.height,t)*shrink;
+        const fit=Math.min(1,innerHeight*.80/Math.max(1,height));
+        const scale=mix(1,fit,arc);
+        width*=scale;height*=scale;
+        const offset=mix(p.anchorY-p.end,q.anchorY-q.start,t);
+        let viewportY=innerHeight*.52+offset;
+        const safeHalf=Math.min(height*.43,innerHeight*.40);
+        const safeY=clamp(viewportY,safeHalf+12,Math.max(safeHalf+12,innerHeight-safeHalf-12));
+        viewportY=mix(viewportY,safeY,arc);
+        return {kind:'transition',x:mix(p.x,q.x,t),y:focus-innerHeight*.52+viewportY,
+          width,height,yaw:mix(p.yaw,q.yaw,t)+.16*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?4:-4)*arc,opacity:1};
       }
     }
     return {...points[points.length-1],y:points[points.length-1].anchorY};
   }
-  function update() {
-    pending=0;
+  function measure() {
     placeHero();
-    // Read stable anchor geometry first; cap the hold windows so no adjacent
-    // sections overlap, even on compact screens or after an FAQ opens.
-    const points=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
-    if(!points.length)return;
-    points.forEach((p,i)=>{
-      const prev=points[i-1],next=points[i+1];
+    cachedPoints=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
+    cachedPoints.forEach((p,i)=>{
+      const prev=cachedPoints[i-1],next=cachedPoints[i+1];
       p.start=p.anchorY-Math.min(p.hold,prev?(p.anchorY-prev.anchorY)*.30:p.hold);
       p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
     });
-    const pose=sample(points,scrollY+innerHeight*.52);
-    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.kind);
     const gr=galleryMedia.getBoundingClientRect();
     galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
-    target={...pose,zone,scale:Math.min(pose.width/440,pose.height/550)};
-    if(!displayed||lastViewport!==innerWidth||Math.abs(displayed.y-target.y)>innerHeight*1.3)displayed={...target};
-    lastViewport=innerWidth;
-    // Scene decoration can animate independently; it never moves the anchor.
+    heroBottom=hero.getBoundingClientRect().bottom+scrollY;
+    faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
+    geometryDirty=false;
+  }
+  function update() {
+    const sy=scrollY;
+    const viewport=innerWidth+'x'+innerHeight;
+    const resized=viewport!==lastViewport;
+    // The hero can move with the initial sticky layout. Other anchors are
+    // cached in document space and only remeasured when layout changes.
+    if(geometryDirty||resized||!cachedPoints.length||(sy!==lastScroll&&sy<heroBottom))measure();
+    if(!cachedPoints.length)return;
+    const pose=sample(cachedPoints,sy+innerHeight*.52);
+    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.kind);
+    target={...pose,y:pose.y-sy,zone,scale:Math.min(pose.width/440,pose.height/550)};
+    if(!displayed||resized||(Number.isFinite(lastScroll)&&Math.abs(sy-lastScroll)>innerHeight*.85))displayed={...target};
+    lastScroll=sy;lastViewport=viewport;
     const sceneVisibility=new Map();
-    for(const p of points){
+    for(const p of cachedPoints){
       const section=p.slot.closest('.bio-scene');
       if(!section)continue;
-      const r=p.slot.getBoundingClientRect();
-      sceneVisibility.set(section,sceneVisibility.get(section)||(r.top<innerHeight*.85&&r.bottom>innerHeight*.12));
+      sceneVisibility.set(section,sceneVisibility.get(section)||(p.slotTop-sy<innerHeight*.85&&p.slotBottom-sy>innerHeight*.12));
     }
     for(const [section,visible] of sceneVisibility)section.classList.toggle('bio-scene-in-view',visible);
-    if(!motionFrame)motionFrame=requestAnimationFrame(renderMotion);
+  }
+  function tick(now) {
+    motionFrame=0;
+    if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
+    renderMotion(now);
   }
   function renderMotion(now) {
-    motionFrame=0;
     if(!target||!displayed)return;
     const dt=lastFrame?Math.min(50,now-lastFrame):16.7;
     lastFrame=now;
-    // Time-based damping, independent of scroll-event frequency and refresh rate.
-    const alpha=1-Math.exp(-dt/72);
+    // The vertical coordinate follows scroll in the same animation frame;
+    // only the lateral shift, scale and rotation have short damping.
+    const alpha=1-Math.exp(-dt/42);
+    displayed.y=target.y;
     let unsettled=false;
-    for(const key of ['x','y','scale','roll','yaw','width','height']){
+    for(const key of ['x','scale','roll','yaw','width','height']){
       const epsilon=key==='scale'||key==='yaw'?.0005:.12;
       if(Math.abs(target[key]-displayed[key])>epsilon){
         displayed[key]=mix(displayed[key],target[key],alpha);unsettled=true;
       }else displayed[key]=target[key];
     }
-    const p=displayed, x=clamp(p.x,p.width/2,innerWidth-p.width/2), y=p.y-scrollY;
+    const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), x=clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
     stage.style.opacity='1';
     const visible=y+p.height/2>0&&y-p.height/2<innerHeight;
-    const galleryImage=selected!=='3d'&&(target.kind==='showcase'||(galleryBounds&&p.y+p.height/2>galleryBounds.top&&p.y-p.height/2<galleryBounds.bottom));
+    const absoluteY=y+scrollY;
+    const galleryImage=selected!=='3d'&&(target.kind==='showcase'||(galleryBounds&&absoluteY+p.height/2>galleryBounds.top&&absoluteY-p.height/2<galleryBounds.bottom));
     const interactive=visible&&!galleryImage&&(target.kind==='hero'||target.kind==='showcase')&&!unsettled;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
@@ -289,12 +311,11 @@ export function mountJourney(root, home, showcase) {
     // Keep a readable real letter until the model has actually reached the
     // tiny inline slot; let the letter return as the model moves to the CTA.
     if(faqLetter){
-      const r=faqLetter.getBoundingClientRect();
       const rendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);
-      const docked=rendered&&visible&&!galleryImage&&
-        Math.abs(x-(r.left+r.width/2))<Math.max(5,r.width*.30)&&
-        Math.abs(y-(r.top+r.height/2))<Math.max(5,r.height*.26)&&
-        p.width<r.width*1.55&&p.width>r.width*.65;
+      const docked=!!faqPoint&&rendered&&visible&&!galleryImage&&
+        Math.abs(x-faqPoint.x)<Math.max(5,faqPoint.slotWidth*.30)&&
+        Math.abs(y-(faqPoint.anchorY-scrollY))<Math.max(5,faqPoint.slotHeight*.26)&&
+        p.width<faqPoint.slotWidth*1.55&&p.width>faqPoint.slotWidth*.65;
       faqLetter.classList.toggle('bio-faq-letter-docked',docked);
     }
     const canvas=host.querySelector('canvas');
@@ -306,10 +327,12 @@ export function mountJourney(root, home, showcase) {
       viewer.setJourneyYaw?.(p.yaw,target.zone!==lastZone);lastYaw=p.yaw;
     }
     lastZone=target.zone;
-    if(unsettled)motionFrame=requestAnimationFrame(renderMotion);
+    if(unsettled)scheduleFrame();
     else lastFrame=0;
   }
-  function requestUpdate(){if(!pending)pending=requestAnimationFrame(update);}
+  function scheduleFrame(){if(!motionFrame)motionFrame=requestAnimationFrame(tick);}
+  function requestUpdate(){geometryDirty=true;scheduleFrame();}
+  function requestScroll(){scheduleFrame();}
   function updateGallery() {
     const is3D=selected==='3d';
     showcase.querySelector('.ce-stage').dataset.mode=selected;
@@ -344,8 +367,9 @@ export function mountJourney(root, home, showcase) {
   }
   poster.addEventListener('load',requestUpdate);
   updateGallery();
-  window.addEventListener('scroll',requestUpdate,{passive:true});
+  window.addEventListener('scroll',requestScroll,{passive:true});
   window.addEventListener('resize',requestUpdate,{passive:true});
+  window.visualViewport?.addEventListener('resize',requestUpdate,{passive:true});
   const ro=new ResizeObserver(requestUpdate);
   ro.observe(home); ro.observe(hero); ro.observe(galleryMedia); ro.observe(footer);
   for(const infos of sectionSlots.values()) for(const info of infos) ro.observe(info.slot);

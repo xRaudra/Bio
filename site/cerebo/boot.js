@@ -2,7 +2,7 @@ import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
 import { mountContactPreviews } from './contact-preview.js?v=enquiry-demo-3';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=section-links-2';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-11-features';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-12-sync';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
