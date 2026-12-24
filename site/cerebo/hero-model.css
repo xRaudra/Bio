@@ -812,11 +812,11 @@ header[data-framer-name="Hero"] [data-framer-name="Phone Halt"] {
     height:clamp(495px,41.6vw,599px)!important;
   }
 }
-/* A standalone full-width light-blue recognition band, immediately after
+/* A standalone full-width recognition band, immediately after
    the compact hero and before the Bioscan Research introduction. */
 .bio-home-content {grid-template-columns:minmax(0,1fr);}
 .bio-home-content > .bio-section.bio-awards-section {
   width:100vw;max-width:none;justify-self:center;margin:0;
   padding:clamp(32px,4vw,52px) clamp(18px,4vw,64px);
-  background:linear-gradient(115deg,#e5eef4 0%,#eff5f8 55%,#e4eef4 100%);
+  background:transparent;
 }
