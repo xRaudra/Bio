@@ -1806,3 +1806,24 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   }
   .bio-home-content > .bio-section.bio-awards-section {padding-top:16px!important;}
 }
+
+/* Keep the next section heading in the first phone viewport. The grid
+   may grow for larger text or very short screens rather than clip content. */
+@media(max-width:809px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 {
+    min-height:calc(100vh - 60px)!important;
+    min-height:calc(100svh - 60px)!important;
+    align-content:space-between!important;
+    gap:clamp(8px,1.4vh,14px)!important;
+    gap:clamp(8px,1.4svh,14px)!important;
+    padding-top:clamp(78px,10vh,94px)!important;
+    padding-top:clamp(78px,10svh,94px)!important;
+    padding-bottom:12px!important;
+  }
+  header[data-framer-name="Hero"] .bio-hero-model,
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+    height:clamp(180px,min(69vw,calc(100vh - 420px)),320px)!important;
+    height:clamp(180px,min(69vw,calc(100svh - 420px)),320px)!important;
+  }
+  .bio-home-content > .bio-section.bio-awards-section {padding-top:10px!important;}
+}
