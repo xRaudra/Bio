@@ -779,3 +779,44 @@ header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
   .bio-enquiry-shell .bio-enquiry-form select option:is(:hover,:focus-visible) {background:#e4eff6;}
   @media(prefers-reduced-motion:reduce){.bio-enquiry-shell .bio-enquiry-form select::picker-icon {transition:none;}}
 }
+
+/* The legacy phone-halt scene belongs to the original template. Our one
+   travelling CEREBO canvas now has its first scene only inside the hero. */
+header[data-framer-name="Hero"] [data-framer-name="Phone Halt"] {
+  display:none!important; height:0!important; min-height:0!important;
+}
+#main [data-layout-template="true"] {min-height:0!important;}
+@media(min-width:1200px) {
+  header[data-framer-name="Hero"] {padding-bottom:24px!important;}
+  header[data-framer-name="Hero"] .framer-17ceh16 {
+    display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+    gap:0!important;align-items:center!important;justify-items:center;
+  }
+  header[data-framer-name="Hero"] .framer-17ceh16 > [data-framer-name="Content"] {
+    grid-column:1;grid-row:1;position:relative!important;top:auto!important;left:auto!important;
+    transform:none!important;width:100%!important;min-width:0;max-width:1440px;
+    padding-top:clamp(88px,8.15vw,117px)!important;padding-bottom:20px!important;
+    align-self:start;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    grid-column:1;grid-row:1;position:relative!important;top:auto!important;
+    transform:none!important;align-self:end;justify-self:center;
+    height:auto!important;min-height:0!important;padding:0!important;margin:0 0 24px!important;
+    width:31%!important;max-width:500px;overflow:visible!important;
+  }
+  header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
+    height:calc(100% + var(--bio-hero-inset,16px))!important;min-height:0!important;
+  }
+  header[data-framer-name="Hero"] .bio-hero-model,
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+    height:clamp(495px,41.6vw,599px)!important;
+  }
+}
+/* A standalone full-width light-blue recognition band, immediately after
+   the compact hero and before the Bioscan Research introduction. */
+.bio-home-content {grid-template-columns:minmax(0,1fr);}
+.bio-home-content > .bio-section.bio-awards-section {
+  width:100vw;max-width:none;justify-self:center;margin:0;
+  padding:clamp(32px,4vw,52px) clamp(18px,4vw,64px);
+  background:linear-gradient(115deg,#e5eef4 0%,#eff5f8 55%,#e4eef4 100%);
+}
