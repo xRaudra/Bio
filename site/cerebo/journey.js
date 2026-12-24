@@ -2,8 +2,7 @@ const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
   ['#technology-research', 'right', 1.65],
-  ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
-  ['#resources', 'left', .6]
+  ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -122,6 +121,14 @@ export function mountStaticScenes(home) { prepareScenes(home); }
 
 function setupSlots(home) {
   const result = prepareScenes(home);
+  const media=home.querySelector('#resources');
+  const mediaHeader=media?.querySelector('.bio-media-header');
+  if(mediaHeader){
+    const slot=makeSlot();
+    slot.className='bio-media-model-slot';
+    mediaHeader.append(slot);
+    result.set(media,[{slot,section:media,yaw:.6,side:'right',kind:'section',scene:'media',zone:'media'}]);
+  }
   for (const [selector, side, yaw] of placements) {
     const section = home.querySelector(selector);
     if (!section || result.has(section)) continue;
