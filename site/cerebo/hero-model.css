@@ -639,8 +639,8 @@ header[data-framer-name="Hero"] .bio-hero-awards {
   border:1px solid rgba(255,255,255,.80);background:rgba(255,255,255,.26);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 3px 12px rgba(24,49,88,.06);
-  color:#fff;font-size:12px;font-weight:400;line-height:1.45;
-  text-shadow:0 1px 2px rgba(25,46,63,.75),0 0 4px rgba(25,46,63,.36);
+  color:#22658e;font-size:12px;font-weight:400;line-height:1.45;
+  text-shadow:none;
 }
 header[data-framer-name="Hero"] .bio-hero-awards strong {
   font-size:inherit;line-height:inherit;letter-spacing:normal;font-weight:400;color:#22658e;text-shadow:none;
@@ -819,4 +819,35 @@ header[data-framer-name="Hero"] [data-framer-name="Phone Halt"] {
   width:100vw;max-width:none;justify-self:center;margin:0;
   padding:clamp(32px,4vw,52px) clamp(18px,4vw,64px);
   background:transparent;
+}
+
+/* Align the real foreground columns on a common vertical center. */
+@media(min-width:1200px) {
+  header[data-framer-name="Hero"] .framer-quh6p5 {align-items:center!important;}
+  header[data-framer-name="Hero"] .framer-dhxpx3,
+  header[data-framer-name="Hero"] .framer-olliyv {padding-top:0!important;align-self:center;}
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    align-self:center!important;
+    /* The content grid has top navigation clearance and 20px bottom padding. */
+    margin:calc(clamp(88px,8.15vw,117px) - 20px) 0 0!important;
+  }
+}
+.bio-enquiry-shell .bio-enquiry-submit {
+  justify-content:center;text-align:center;gap:0;position:relative;
+  transition:background-color .26s ease,opacity .26s ease,box-shadow .26s ease;
+}
+.bio-enquiry-shell .bio-enquiry-submit[data-state="sending"] {
+  cursor:wait;animation:bio-enquiry-sending 1s ease-in-out infinite;
+}
+.bio-enquiry-shell .bio-enquiry-submit[data-state="sent"] {
+  background:#22658e;animation:bio-enquiry-confirm .28s ease-out;
+}
+.bio-enquiry-shell .bio-enquiry-form .bio-enquiry-status:not([hidden]) {
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+@keyframes bio-enquiry-sending {0%,100%{opacity:1;}50%{opacity:.7;}}
+@keyframes bio-enquiry-confirm {from{opacity:.65;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce){
+  .bio-enquiry-shell .bio-enquiry-submit {transition:none;animation:none!important;}
 }

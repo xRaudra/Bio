@@ -15,18 +15,44 @@ function buildEnquiryForm() {
       <select id="enquiry-type" name="interest"><option value="general">Product enquiry</option><option value="demo">Book a demo</option><option value="research">Research collaboration</option><option value="partnership">Business partnership</option></select>
       <label for="enquiry-message">Message <span>(optional)</span></label>
       <textarea id="enquiry-message" name="message" rows="2" placeholder="How can we help?"></textarea>
-      <button class="bio-enquiry-submit" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+      <button class="bio-enquiry-submit" type="submit">Send enquiry</button>
       <p class="bio-enquiry-status" role="status" aria-live="polite" hidden></p>
-      <p class="bio-enquiry-preview">Form preview · Delivery pending setup</p>
+      <p class="bio-enquiry-preview">Demo form · No enquiry is submitted</p>
     </form>`;
   const form = shell.querySelector('form');
   const status = form.querySelector('.bio-enquiry-status');
+  const preview = form.querySelector('.bio-enquiry-preview');
+  const submit = form.querySelector('.bio-enquiry-submit');
+  let busy = false;
+  function state(name, label) {
+    submit.dataset.state = name;
+    submit.textContent = label;
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    status.textContent = 'Preview only. Your enquiry has not been sent.';
+    if (busy) return;
+    busy = true;
+    submit.setAttribute('aria-disabled','true');
+    submit.setAttribute('aria-busy','true');
+    state('sending','Sending…');
+    preview.textContent = 'Demo only · Simulating enquiry';
     status.hidden = false;
+    status.textContent = 'Simulating enquiry submission.';
+    setTimeout(() => {
+      state('sent','Enquiry Sent');
+      submit.setAttribute('aria-busy','false');
+      preview.textContent = 'Demo only · No enquiry was sent';
+      status.textContent = 'Demo complete. No enquiry was actually sent.';
+      setTimeout(() => {
+        state('idle','Send enquiry');
+        submit.removeAttribute('aria-disabled');
+        submit.removeAttribute('aria-busy');
+        preview.textContent = 'Demo form · No enquiry is submitted';
+        busy = false;
+      }, 2000);
+    }, 900);
   });
-  form.addEventListener('input', () => { status.hidden = true; });
+  form.addEventListener('input', () => { if (!busy) status.hidden = true; });
   return shell;
 }
 
