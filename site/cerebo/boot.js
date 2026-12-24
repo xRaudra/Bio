@@ -2,7 +2,7 @@ import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
 import { mountContactPreviews } from './contact-preview.js';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-6';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-7';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -221,6 +221,23 @@ function mount() {
   home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
+  const awards=home.querySelector('.bio-awards-section');
+  const track=awards?.querySelector('.bio-awards-track');
+  const pause=awards?.querySelector('.bio-awards-pause');
+  if(track && pause){
+    const duplicate=track.firstElementChild.cloneNode(true);
+    duplicate.setAttribute('aria-hidden','true');
+    track.append(duplicate);
+    awards.dataset.loop='true';
+    pause.hidden=false;
+    pause.addEventListener('click',()=>{
+      const paused=awards.dataset.paused!=='true';
+      awards.dataset.paused=String(paused);
+      pause.setAttribute('aria-pressed',String(paused));
+      pause.setAttribute('aria-label',paused?'Resume awards carousel':'Pause awards carousel');
+      pause.innerHTML=paused?'<span aria-hidden="true">▶</span> Resume':'<span aria-hidden="true">Ⅱ</span> Pause';
+    });
+  }
   const journey = supportsJourney();
   mountFooterModel(home, journey);
   const section = renderShowcase();

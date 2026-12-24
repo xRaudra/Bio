@@ -89,6 +89,9 @@ function connectBenefitCards(grid, slot) {
 
 function prepareScenes(home) {
   const result=new Map();
+  const about=home.querySelector('#bioscan-introduction');
+  const aboutSlot=about?.querySelector('.bio-about-device');
+  if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'right',kind:'section',scene:'about'}]);
   const tech=home.querySelector('#technology-research');
   const benefits=home.querySelector('#product-benefits');
   if(tech && benefits) benefits.before(tech);
