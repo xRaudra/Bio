@@ -111,7 +111,7 @@ function prepareScenes(home) {
   }
   const faq=home.querySelector('#faq');
   const faqLetter=faq?.querySelector('.bio-faq-letter-slot');
-  if(faqLetter)result.set(faq,[{slot:faqLetter,section:faq,yaw:1.65,side:'inline',kind:'section',scene:'faq-letter',zone:'faq-letter'}]);
+  if(faqLetter)result.set(faq,[{slot:faqLetter,section:faq,yaw:0,side:'inline',kind:'section',scene:'faq-letter',zone:'faq-letter'}]);
   markActiveFeature(tech);
   document.body.classList.add('bio-scene-active');
   return result;
@@ -197,7 +197,7 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
       y=footer.getBoundingClientRect().top+scrollY;hold=0;
     } else if(entry.scene==='faq-letter') {
-      width=Math.min(rect.width*1.22,rect.height*1.02);height=width*1.25;
+      width=Math.min(rect.width*.96,rect.height*.78);height=width*1.25;
       hold=Math.min(innerHeight*.34,Math.max(100,entry.section.getBoundingClientRect().height*.30));
     } else if(entry.scene==='feature-card') {
       width=Math.min(rect.width*.94,rect.height*.82,small?290:430);
@@ -234,7 +234,7 @@ export function mountJourney(root, home, showcase) {
     placeHero();
     // Read stable anchor geometry first; cap the hold windows so no adjacent
     // sections overlap, even on compact screens or after an FAQ opens.
-    const points=ordered().map(pointFor).filter(p=>p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
+    const points=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
     if(!points.length)return;
     points.forEach((p,i)=>{
       const prev=points[i-1],next=points[i+1];
