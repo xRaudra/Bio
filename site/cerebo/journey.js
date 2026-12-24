@@ -1,11 +1,10 @@
 const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
-  ['#screening-challenge', 'left', .7],
-  ['#product-benefits', 'center', -.45], ['#technology-research', 'right', 1.65],
+  ['#technology-research', 'right', 1.65],
   ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
   ['#about-us', 'right', -.3],
-  ['#resources', 'left', .6], ['#faq', 'left', -.15]
+  ['#resources', 'left', .6]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -39,47 +38,35 @@ function deviceSlot(scene, image = '01_side_three_quarter') {
   return slot;
 }
 
-/* Connect the real card midpoints to the device slot, rather than drawing
-   diagonals across the whole grid. Local layout coordinates ignore entrance
-   transforms and stay accurate when text wraps or the viewport changes. */
-function connectBenefitCards(grid, slot) {
-  const cards=[...grid.querySelectorAll('.bio-card')];
-  const layer=element('div','bio-benefit-connectors');
-  layer.setAttribute('aria-hidden','true');
-  const lines=cards.map(()=>element('span','bio-benefit-connector'));
-  layer.append(...lines);
-  grid.prepend(layer);
-  let pending=0;
-  function draw(){
+/* Only the workflow card nearest the viewport centre is highlighted. */
+function markActiveFeature(section) {
+  const cards=[...section?.querySelectorAll('.bio-feature-card')||[]];
+  if(!cards.length || section.dataset.activeTracking==='true')return;
+  section.dataset.activeTracking='true';
+  let pending=0, active=null;
+  function update(){
     pending=0;
-    const cx=slot.offsetLeft+slot.offsetWidth/2;
-    const cy=slot.offsetTop+slot.offsetHeight/2;
-    if(!grid.offsetWidth||!slot.offsetWidth)return;
-    cards.forEach((card,i)=>{
-      const x=card.offsetLeft,y=card.offsetTop,w=card.offsetWidth,h=card.offsetHeight;
-      const mx=x+w/2,my=y+h/2;
-      // Intersect a ray from the card center towards the model with its
-      // rectangle. Use the midpoint of the facing edge for a neat fan.
-      let ex,ey;
-      if(x+w<=cx){ex=x+w-1;ey=my;}
-      else if(x>=cx){ex=x+1;ey=my;}
-      else if(y>=cy){ex=mx;ey=y+1;}
-      else {ex=mx;ey=y+h-1;}
-      const dx=ex-cx,dy=ey-cy;
-      const line=lines[i];
-      line.style.left=cx+'px';line.style.top=(cy-1)+'px';
-      line.style.width=Math.hypot(dx,dy)+'px';
-      line.style.setProperty('--bio-connector-angle',Math.atan2(dy,dx)+'rad');
-    });
+    const focus=innerHeight*.52;
+    let winner=cards[0],distance=Infinity;
+    for(const card of cards){
+      const rect=card.getBoundingClientRect();
+      const d=Math.abs(rect.top+rect.height/2-focus);
+      if(d<distance){winner=card;distance=d;}
+    }
+    if(winner===active)return;
+    for(const card of cards){
+      const selected=card===winner;
+      card.dataset.active=String(selected);
+      if(selected)card.setAttribute('aria-current','step');
+      else card.removeAttribute('aria-current');
+    }
+    active=winner;
   }
-  function schedule(){if(!pending)pending=requestAnimationFrame(draw);}
-  if('ResizeObserver' in window){
-    const observer=new ResizeObserver(schedule);
-    observer.observe(grid);observer.observe(slot);cards.forEach(card=>observer.observe(card));
-  }
+  function schedule(){if(!pending)pending=requestAnimationFrame(update);}
+  window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
-  document.fonts?.ready.then(schedule);
-  schedule();
+  if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);ro.observe(section);}
+  update();
 }
 
 function prepareScenes(home) {
@@ -88,8 +75,6 @@ function prepareScenes(home) {
   const aboutSlot=about?.querySelector('.bio-about-device');
   if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'right',kind:'section',scene:'about'}]);
   const tech=home.querySelector('#technology-research');
-  const benefits=home.querySelector('#product-benefits');
-  if(tech && benefits) benefits.before(tech);
   if(tech) {
     const intro=tech.querySelector('.bio-section-copy');
     const stack=tech.querySelector('.bio-step-list');
@@ -112,7 +97,7 @@ function prepareScenes(home) {
       result.set(tech,entries);
     }
   }
-  for(const [selector,scene,yaw] of [['#product-benefits','benefits',-.45],['#who-we-serve','audience',-.65]]) {
+  for(const [selector,scene,yaw] of [['#who-we-serve','audience',-.65]]) {
     const section=home.querySelector(selector);
     const heading=section?.querySelector('.bio-section-copy');
     const grid=section?.querySelector('.bio-grid');
@@ -122,9 +107,12 @@ function prepareScenes(home) {
     [...grid.querySelectorAll('.bio-card')].forEach((c,i)=>{c.dataset.sceneCard=String(i+1);});
     heading.classList.add('bio-scene-heading');
     section.classList.add('bio-scene','bio-scene-'+scene);
-    if(scene==='benefits')connectBenefitCards(grid,slot);
     result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
   }
+  const faq=home.querySelector('#faq');
+  const faqLetter=faq?.querySelector('.bio-faq-letter-slot');
+  if(faqLetter)result.set(faq,[{slot:faqLetter,section:faq,yaw:1.65,side:'inline',kind:'section',scene:'faq-letter',zone:'faq-letter'}]);
+  markActiveFeature(tech);
   document.body.classList.add('bio-scene-active');
   return result;
 }
@@ -136,23 +124,12 @@ function setupSlots(home) {
     const section = home.querySelector(selector);
     if (!section || result.has(section)) continue;
     const slot = makeSlot();
-    slot.dataset.scene = selector === '.bio-trust' ? 'reveal' : selector === '#technology-research' ? 'optics' : selector === '#product-benefits' ? 'features' : 'standard';
+    slot.dataset.scene = 'standard';
     section.classList.add('bio-journey-section', 'bio-journey-' + side);
-    if (selector === '#faq') {
-      const intro = section.querySelector('.bio-section-copy');
-      const questions = section.querySelector('.bio-faq-list');
-      const left = document.createElement('div');
-      left.className = 'bio-journey-faq-intro';
-      if (intro) left.append(intro);
-      left.append(slot);
-      section.prepend(left);
-      questions?.classList.add('bio-journey-content');
-    } else {
-      const copy = document.createElement('div');
-      copy.className = 'bio-journey-content';
-      copy.append(...section.childNodes);
-      section.append(copy, slot);
-    }
+    const copy = document.createElement('div');
+    copy.className = 'bio-journey-content';
+    copy.append(...section.childNodes);
+    section.append(copy, slot);
     result.set(section, [{ slot, section, yaw, side, kind: 'section', scene:slot.dataset.scene }]);
   }
   return result;
@@ -187,6 +164,7 @@ export function mountJourney(root, home, showcase) {
   document.body.classList.add('bio-journey-active');
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
+  const faqLetter=home.querySelector('.bio-faq-letter-slot');
   const showcasePoster = showcase.querySelector('.ce-poster');
   const toolbar = showcase.querySelector('.ce-toolbar');
   const modeLabel = showcase.querySelector('.ce-mode-label');
@@ -206,7 +184,7 @@ export function mountJourney(root, home, showcase) {
   function pointFor(entry) {
     const rect=entry.slot.getBoundingClientRect();
     const small=innerWidth<768;
-    const central=['reveal','benefits','audience'].includes(entry.scene);
+    const central=entry.scene==='audience';
     let width=Math.min(rect.width,small?290:central?520:440), height;
     let y=scrollY+rect.top+rect.height/2;
     let hold=Math.min(innerHeight*.19,rect.height*.22);
@@ -218,6 +196,9 @@ export function mountJourney(root, home, showcase) {
     } else if(entry.kind==='footer') {
       width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
       y=footer.getBoundingClientRect().top+scrollY;hold=0;
+    } else if(entry.scene==='faq-letter') {
+      width=Math.min(rect.width*1.22,rect.height*1.02);height=width*1.25;
+      hold=Math.min(innerHeight*.34,Math.max(100,entry.section.getBoundingClientRect().height*.30));
     } else if(entry.scene==='feature-card') {
       width=Math.min(rect.width*.94,rect.height*.82,small?290:430);
       height=width*1.25;
@@ -233,7 +214,7 @@ export function mountJourney(root, home, showcase) {
       const p=points[i],q=points[i+1];
       if(focus<=p.end || !q) {
         const progress=clamp((focus-p.start)/Math.max(1,p.end-p.start),0,1);
-        const turn=p.scene==='feature-card'?.18:p.scene==='benefits'?.34:p.scene==='audience'?.22:0;
+        const turn=p.scene==='feature-card'?.18:p.scene==='audience'?.22:0;
         return {...p,y:p.anchorY,yaw:p.yaw+turn*Math.sin(Math.PI*progress)**2};
       }
       if(focus<q.start){
@@ -261,7 +242,7 @@ export function mountJourney(root, home, showcase) {
       p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
     });
     const pose=sample(points,scrollY+innerHeight*.52);
-    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.kind);
+    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.kind);
     const gr=galleryMedia.getBoundingClientRect();
     galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
     target={...pose,zone,scale:Math.min(pose.width/440,pose.height/550)};
@@ -302,6 +283,17 @@ export function mountJourney(root, home, showcase) {
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
     stage.style.visibility=visible&&!galleryImage?'visible':'hidden';
+    // Keep a readable real letter until the model has actually reached the
+    // tiny inline slot; let the letter return as the model moves to the CTA.
+    if(faqLetter){
+      const r=faqLetter.getBoundingClientRect();
+      const rendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);
+      const docked=rendered&&visible&&!galleryImage&&
+        Math.abs(x-(r.left+r.width/2))<Math.max(5,r.width*.30)&&
+        Math.abs(y-(r.top+r.height/2))<Math.max(5,r.height*.26)&&
+        p.width<r.width*1.55&&p.width>r.width*.65;
+      faqLetter.classList.toggle('bio-faq-letter-docked',docked);
+    }
     const canvas=host.querySelector('canvas');
     if(canvas)canvas.tabIndex=interactive?0:-1;
     if(viewer&&viewerActive!==(visible&&!galleryImage)){
@@ -347,6 +339,7 @@ export function mountJourney(root, home, showcase) {
       reveal.observe(card);
     });
   }
+  poster.addEventListener('load',requestUpdate);
   updateGallery();
   window.addEventListener('scroll',requestUpdate,{passive:true});
   window.addEventListener('resize',requestUpdate,{passive:true});

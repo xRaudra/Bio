@@ -1,5 +1,5 @@
 import { applyRollingText } from './link-motion.js';
-import { mountMegaMenu } from './mega-menu.js';
+import { mountMegaMenu } from './mega-menu.js?v=section-links-2';
 export function mountNavigation() {
   const nav = document.querySelector('.bio-nav');
   if (!nav || nav.dataset.initialized) return;

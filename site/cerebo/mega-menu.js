@@ -14,7 +14,7 @@ const groups = {
     items: [
       {"label":"Product Overview","description":"Meet the CEREBO® device.","href":"#cerebo-showcase","image":"product","title":"Explore CEREBO®.","text":"Discover the portable screening device and its interactive showcase."},
       {"label":"How it works","description":"Explore the screening process.","href":"#technology-research","image":"sensor","title":"How CEREBO® works.","text":"Explore the optical measurements and AI-assisted analysis described on the homepage."},
-      {"label":"Features & Benefits","description":"Discover the device design priorities.","href":"#product-benefits","image":"profile","title":"Designed for point-of-care workflows.","text":"Explore the product’s key design priorities and benefits."},
+      {"label":"Features & Benefits","description":"Explore the device design and intended use.","href":"#cerebo-showcase","image":"profile","title":"Designed for point-of-care workflows.","text":"Explore the device’s handheld design and intended use."},
       {"label":"Technical Specifications","description":"Explore device views; full specifications are pending.","href":"#cerebo-views","image":"display","title":"Get closer to CEREBO®.","text":"View the display, sensor and device design. Detailed specifications will be added after client confirmation."},
       {"label":"Request a Demo","description":"Explore the demo enquiry form.","href":"#book-demo","image":"opposite","title":"Experience CEREBO®.","text":"Preview the demo request form for the device."},
     ],
@@ -22,7 +22,7 @@ const groups = {
   about: {
     title: "About Us",
     items: [
-      {"label":"Our story","description":"Meet Bioscan Research.","href":"#about-us","image":"brand","title":"Our story.","text":"Discover the purpose behind Bioscan Research and CEREBO®."},
+      {"label":"Our story","description":"Meet Bioscan Research.","href":"#bioscan-introduction","image":"brand","title":"Our story.","text":"Discover the purpose behind Bioscan Research and CEREBO®."},
       {"label":"Mission & Vision","description":"Explore our purpose and direction.","href":"#about-us","image":"brand","title":"Making neurological assessment more accessible.","text":"Explore the company’s mission and vision."},
       {"label":"Leadership & Team","description":"Company overview; team details are pending.","href":"#about-us","image":"brand","title":"Leadership & Team.","text":"Learn about Bioscan Research. Leadership profiles will be added after client confirmation."},
       {"label":"Milestones","description":"Follow our research and progress.","href":"#resources","image":"opposite","title":"Progress through collaboration.","text":"Explore the company and research milestones."},
