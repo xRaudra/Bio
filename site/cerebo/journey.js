@@ -4,7 +4,7 @@ const placements = [
   ['#screening-challenge', 'left', .7],
   ['#product-benefits', 'center', -.45], ['#technology-research', 'right', 1.65],
   ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
-  ['.bio-impact', 'center', .35], ['#about-us', 'right', -.3],
+  ['#about-us', 'right', -.3],
   ['#resources', 'left', .6], ['#faq', 'left', -.15]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -37,11 +37,6 @@ function deviceSlot(scene, image = '01_side_three_quarter') {
   poster.alt=''; poster.loading='lazy'; poster.decoding='async';
   slot.append(poster);
   return slot;
-}
-function detailChip(title, description) {
-  const chip=element('div','bio-detail-chip');
-  chip.append(element('strong','',title),element('span','',description));
-  return chip;
 }
 
 /* Connect the real card midpoints to the device slot, rather than drawing
@@ -130,22 +125,6 @@ function prepareScenes(home) {
     if(scene==='benefits')connectBenefitCards(grid,slot);
     result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
   }
-  const impact=home.querySelector('.bio-impact');
-  if(impact) {
-    const intro=impact.querySelector('.bio-impact-panel');
-    if(intro) {
-      intro.classList.remove('bio-panel','bio-impact-panel');intro.classList.add('bio-scene-heading');
-      const strip=element('div','bio-workflow');
-      const left=element('div','bio-workflow-side');
-      const right=element('div','bio-workflow-side');
-      const slot=deviceSlot('workflow');
-      for(const title of ['Point-of-care screening','Optical measurements']) left.append(detailChip(title,''));
-      for(const title of ['Clinical judgement','Further evaluation']) right.append(detailChip(title,''));
-      strip.append(left,slot,right);impact.replaceChildren(intro,strip);
-      impact.classList.add('bio-scene','bio-scene-workflow');
-      result.set(impact,[{slot,section:impact,yaw:.35,side:'center',kind:'section',scene:'workflow'}]);
-    }
-  }
   document.body.classList.add('bio-scene-active');
   return result;
 }
@@ -227,7 +206,7 @@ export function mountJourney(root, home, showcase) {
   function pointFor(entry) {
     const rect=entry.slot.getBoundingClientRect();
     const small=innerWidth<768;
-    const central=['reveal','benefits','audience','workflow'].includes(entry.scene);
+    const central=['reveal','benefits','audience'].includes(entry.scene);
     let width=Math.min(rect.width,small?290:central?520:440), height;
     let y=scrollY+rect.top+rect.height/2;
     let hold=Math.min(innerHeight*.19,rect.height*.22);
@@ -282,7 +261,7 @@ export function mountJourney(root, home, showcase) {
       p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
     });
     const pose=sample(points,scrollY+innerHeight*.52);
-    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.section?.classList.contains('bio-impact')?'human-impact':pose.kind);
+    const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.section?.classList.contains('bio-trust')?'trust':pose.kind);
     const gr=galleryMedia.getBoundingClientRect();
     galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
     target={...pose,zone,scale:Math.min(pose.width/440,pose.height/550)};
