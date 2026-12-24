@@ -636,10 +636,11 @@ header[data-framer-name="Hero"] [data-framer-name="Background Contents"] :is([da
 header[data-framer-name="Hero"] .bio-hero-awards {
   display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px;
   max-width:100%;box-sizing:border-box;padding:7px 12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.65);background:rgba(30,86,120,.88);
+  border:1px solid rgba(255,255,255,.80);background:rgba(255,255,255,.26);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 3px 12px rgba(24,49,88,.06);
   color:#fff;font-size:12px;font-weight:400;line-height:1.45;
+  text-shadow:0 1px 2px rgba(25,46,63,.75),0 0 4px rgba(25,46,63,.36);
 }
 header[data-framer-name="Hero"] .bio-hero-awards strong {
   font-size:inherit;line-height:inherit;letter-spacing:normal;font-weight:400;color:inherit;
@@ -733,3 +734,48 @@ header[data-framer-name="Hero"] .bio-hero-awards strong {
 
 /* Keep the mobile enquiry usable when the 3D model travels between sections. */
 .bio-journey-active .bio-mobile-enquiry {position:relative;z-index:901;}
+
+/* Nudge all foreground hero content up while keeping the backdrop and hero
+   document flow intact. Independent translate preserves legacy transforms. */
+header[data-framer-name="Hero"] .framer-17ceh16 > [data-framer-name="Content"],
+header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+  translate:0 -10px !important;
+}
+/* Keep the native select and keyboard behaviour; use themed options and
+   the rounded anchored picker in browsers with customizable-select support. */
+.bio-enquiry-shell .bio-enquiry-form select {
+  cursor:pointer;
+}
+.bio-enquiry-shell .bio-enquiry-form select option {
+  background-color:#fff;color:#26364a;font-family:'Inter',system-ui,sans-serif;
+}
+@supports (appearance:base-select) {
+  .bio-enquiry-shell .bio-enquiry-form select,
+  .bio-enquiry-shell .bio-enquiry-form select::picker(select) {
+    appearance:base-select;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select {
+    background-image:none;padding:var(--enquiry-control-y) var(--enquiry-control-inset);
+    align-items:center;gap:8px;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select::picker-icon {
+    color:#23699b;font-size:13px;transition:rotate .18s ease;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select:open::picker-icon {rotate:180deg;}
+  .bio-enquiry-shell .bio-enquiry-form select::picker(select) {
+    margin-block:6px;padding:5px;border:1px solid #cedbe4;border-radius:12px;
+    background:#fff;color:#26364a;box-shadow:0 12px 28px rgba(28,68,98,.16);
+    font:400 14px/1.4 'Inter',system-ui,sans-serif;max-height:min(320px,55vh);
+    overflow-y:auto;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select option {
+    display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 12px;
+    border-radius:7px;background:#fff;color:#26364a;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select option::checkmark {
+    order:1;margin-inline-start:auto;color:#23699b;
+  }
+  .bio-enquiry-shell .bio-enquiry-form select option:checked {background:#edf5fa;color:#23699b;}
+  .bio-enquiry-shell .bio-enquiry-form select option:is(:hover,:focus-visible) {background:#e4eff6;}
+  @media(prefers-reduced-motion:reduce){.bio-enquiry-shell .bio-enquiry-form select::picker-icon {transition:none;}}
+}
