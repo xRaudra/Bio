@@ -1350,3 +1350,32 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   .bio-about-device-row {grid-template-columns:minmax(0,1fr);}
   .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {max-width:138px;}
 }
+
+/* Give the product photography more horizontal space without changing the glass treatment. */
+@media (min-width:901px) {
+  .bio-section.bio-about-intro.bio-about-with-gallery {
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    gap:clamp(24px,3vw,42px);
+  }
+  .bio-about-with-gallery .bio-about-gallery {
+    width:100%;max-width:520px;justify-self:end;
+  }
+}
+.bio-about-gallery .bio-about-gallery-preview {
+  box-sizing:border-box;aspect-ratio:1 / 1;min-height:0;min-width:0;height:auto;
+}
+.bio-about-gallery-thumbs {
+  align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.bio-about-gallery-thumb {
+  box-sizing:border-box;position:relative;display:block;padding:0;
+  width:100%;height:auto;min-height:0;min-width:0;aspect-ratio:1 / 1;
+  overflow:hidden;align-self:start;
+}
+.bio-about-gallery-thumb img {
+  position:absolute;display:block;inset:7%;width:86%;height:86%;
+  max-width:100%;max-height:100%;object-fit:contain;
+}
+@media (max-width:900px) {
+  .bio-about-with-gallery .bio-about-gallery {width:min(100%,440px);max-width:440px;}
+}

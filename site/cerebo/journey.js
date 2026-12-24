@@ -250,6 +250,18 @@ export function mountJourney(root, home, showcase) {
       p.start=p.anchorY-Math.min(p.hold,prev?(p.anchorY-prev.anchorY)*.30:p.hold);
       p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
     });
+    // Dock the device while the compact About card is visible, rather than
+    // letting its short default hold send the model through the adjacent copy.
+    cachedPoints.forEach((p,i)=>{
+      if(p.scene!=='about')return;
+      const prev=cachedPoints[i-1],next=cachedPoints[i+1];
+      const fullCardStart=p.slotBottom-innerHeight*.48+12;
+      const fullCardEnd=p.slotTop+innerHeight*.52-12;
+      const minStart=prev?prev.end+Math.min(32,Math.max(0,(p.anchorY-prev.end)*.12)):-Infinity;
+      const maxEnd=next?next.start-Math.min(32,Math.max(0,(next.start-p.anchorY)*.12)):Infinity;
+      p.start=Math.max(minStart,Math.min(p.start,fullCardStart));
+      p.end=Math.min(maxEnd,Math.max(p.end,fullCardEnd));
+    });
     const gr=galleryMedia.getBoundingClientRect();
     galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
