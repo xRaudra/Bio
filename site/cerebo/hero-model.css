@@ -1608,3 +1608,18 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   .bio-media-news .bio-media-feed {height:100%;max-height:100%;align-self:stretch;}
 }
 @media(prefers-reduced-motion:reduce){.bio-media-news .bio-media-feed::before,.bio-media-news .bio-media-feed::after {transition:none;}}
+
+/* Contact information belongs to the main CTA, not a second nested card. */
+.bio-home-content .bio-contact-with-model .bio-contact-direct {
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0 0 0 clamp(0px,1vw,12px);
+  align-self:center;
+}
+@media(max-width:1119px) {
+  .bio-home-content .bio-contact-with-model .bio-contact-direct {padding:0;}
+}
