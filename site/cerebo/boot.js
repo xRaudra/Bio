@@ -1,8 +1,8 @@
-import { mountHeroModel } from './hero-model.js?v=hero-blend-16';
-import { mountContactPreviews } from './contact-preview.js?v=nav-impact-14';
+import { mountHeroModel } from './hero-model.js?v=mobile-awards-33';
+import { mountContactPreviews } from './contact-preview.js?v=mobile-awards-33';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=nav-impact-14';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=audience-mosaic-28';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=mobile-awards-33';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -187,7 +187,7 @@ function mountFooterModel(home, journey = false) {
   const media = slot.querySelector('.bio-footer-model-media');
   const host = slot.querySelector('.bio-footer-model-canvas');
   const poster = slot.querySelector('.bio-footer-model-poster');
-  if (journey || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+  if (journey || matchMedia('(max-width: 1199px)').matches || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
   let started = false;
   const observer = new IntersectionObserver(async entries => {
     if (started || !entries.some(entry => entry.isIntersecting)) return;

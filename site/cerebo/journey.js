@@ -9,7 +9,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
 export function supportsJourney() {
   // Respect reduced motion and avoid a WebGL download on data-saving connections.
-  return !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  return matchMedia('(min-width:1200px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
     !navigator.connection?.saveData && 'IntersectionObserver' in window &&
     'ResizeObserver' in window;
 }
@@ -147,7 +147,7 @@ export function mountJourney(root, home, showcase) {
   if (!hero || !showcase) return null;
   const heroAnchor = document.createElement('div');
   heroAnchor.className = 'bio-hero-model bio-journey-hero-anchor';
-  heroAnchor.innerHTML = '<div class="bio-hero-media"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">Drag to Rotate</span></div>';
+  heroAnchor.innerHTML = '<div class="bio-hero-media"><img class="bio-hero-poster bio-journey-mobile-poster" src="'+posterUrl+'" alt="CEREBO handheld screening device"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">Drag to Rotate</span></div>';
   function placeHero() {
     hero = root.querySelector('header[data-framer-name="Hero"]') || hero;
     const candidates = [...hero.querySelectorAll('[data-framer-name="Phone Sticky"]')];
@@ -298,6 +298,7 @@ export function mountJourney(root, home, showcase) {
   }
   function tick(now) {
     motionFrame=0;
+    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';faqLetter?.classList.remove('bio-faq-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
     if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
     renderMotion(now);
   }
@@ -355,7 +356,7 @@ export function mountJourney(root, home, showcase) {
   }
   function scheduleFrame(){if(!motionFrame)motionFrame=requestAnimationFrame(tick);}
   function requestUpdate(){geometryDirty=true;scheduleFrame();}
-  function requestScroll(){scheduleFrame();}
+  function requestScroll(){if(innerWidth>=1200)scheduleFrame();}
   function updateGallery() {
     const is3D=selected==='3d';
     showcase.querySelector('.ce-stage').dataset.mode=selected;

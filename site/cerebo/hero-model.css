@@ -1639,3 +1639,94 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
 }
 .bio-media-news .bio-media-clipping:hover img,
 .bio-media-news .bio-media-clipping:focus-visible img {transform:scale(1.02);}
+
+/* Photography fills the glass-card interior; the full clippings remain linked. */
+.bio-about-with-gallery .bio-about-gallery-image {
+  inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;
+  transition:opacity .24s ease,transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.bio-about-with-gallery .bio-about-gallery-thumb img {
+  transition:transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.bio-media-news .bio-media-clipping img {
+  inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+@media(hover:hover) {
+  .bio-about-with-gallery .bio-about-gallery-preview:hover .bio-about-gallery-image[data-active="true"],
+  .bio-about-with-gallery .bio-about-gallery-thumb:hover img,
+  .bio-media-news .bio-media-clipping:hover img {transform:scale(1.055);}
+}
+.bio-about-with-gallery .bio-about-gallery-thumb:focus-visible img,
+.bio-media-news .bio-media-clipping:focus-visible img {transform:scale(1.055);}
+@media(prefers-reduced-motion:reduce) {
+  .bio-about-with-gallery .bio-about-gallery-image,.bio-about-with-gallery .bio-about-gallery-thumb img,
+  .bio-media-news .bio-media-clipping img {transition:none!important;transform:none!important;}
+}
+
+/* Official award graphics, using the existing glass tiles and marquee. */
+.bio-home-content .bio-awards-tile {
+  flex-basis:268px;width:268px;min-height:104px;gap:10px;padding:12px 14px;
+}
+.bio-home-content .bio-awards-logo {
+  flex:0 0 65px;width:65px;height:49px;padding:0;object-fit:contain;
+  border-radius:7px;background:transparent;mix-blend-mode:multiply;
+}
+.bio-home-content .bio-awards-tile>div {min-width:0;}
+.bio-home-content .bio-awards-section[data-loop="true"] .bio-awards-track {animation-duration:96s;}
+@media(max-width:767px){
+  .bio-home-content .bio-awards-tile {flex-basis:242px;width:242px;min-height:100px;padding:10px 12px;}
+  .bio-home-content .bio-awards-logo {flex-basis:57px;width:57px;height:44px;}
+}
+
+/* Compact navigation has a plain enquiry link; the desktop CTA stays unchanged. */
+.bio-nav-links>.bio-mobile-enquiry-item {display:none;}
+@media(max-width:1199px) {
+  .bio-nav-links>.bio-desktop-demo-item {display:none;}
+  .bio-nav-links>.bio-mobile-enquiry-item {display:block;}
+  .bio-nav-links .bio-mobile-enquiry-link {
+    display:flex;justify-content:flex-start;align-items:center;min-height:47px;
+    padding:0 10px;margin:0;background:transparent;color:inherit;
+    font:inherit;border-radius:0;
+  }
+  .bio-nav-links .bio-mobile-enquiry-link:hover {background:transparent;color:#23699b;}
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    position:relative!important;top:auto!important;transform:none!important;
+  }
+  body.bio-journey-active .bio-journey-stage {display:none!important;}
+  body.bio-journey-active .bio-scene-poster,
+  body.bio-journey-active .bio-footer-model-media {visibility:visible!important;opacity:1!important;}
+  body.bio-journey-active .bio-journey-hero-anchor .bio-hero-controls {display:none!important;}
+  body.bio-journey-active .ce-stage[data-mode="3d"] .ce-poster {display:block!important;visibility:visible!important;}
+  body.bio-journey-active .ce-toolbar {display:none!important;}
+  body.bio-journey-active .bio-faq-letter-slot .bio-faq-glyph {opacity:1;}
+  body.bio-journey-active .bio-journey-section:has(.bio-journey-slot[data-scene="standard"]) {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  body.bio-journey-active .bio-journey-section:has(.bio-journey-slot[data-scene="standard"]) .bio-journey-content {grid-column:1;}
+  body.bio-journey-active .bio-journey-slot[data-scene="standard"],body.bio-journey-active .bio-media-model-slot {display:none;}
+}
+.bio-journey-mobile-poster {display:none;}
+@media(max-width:1199px){.bio-journey-mobile-poster {display:block;}}
+/* Native modal preserves focus, Escape and the existing single form state. */
+.bio-enquiry-dialog {
+  position:fixed;width:min(440px,calc(100% - 32px));max-width:calc(100% - 32px);
+  max-height:calc(100dvh - 32px);margin:auto;padding:8px;
+  border:1px solid rgba(255,255,255,.82);border-radius:30px;
+  background:rgba(255,255,255,.65);box-shadow:0 20px 70px rgba(22,49,71,.26);
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.bio-enquiry-dialog::backdrop {background:rgba(28,49,65,.36);backdrop-filter:blur(5px);}
+body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
+.bio-enquiry-dialog-close {
+  position:absolute;right:19px;top:19px;z-index:1;display:grid;place-items:center;
+  width:36px;height:36px;border:1px solid rgba(35,105,155,.15);border-radius:50%;
+  background:#fff;color:#23699b;font:400 25px/1 system-ui,sans-serif;cursor:pointer;
+}
+.bio-enquiry-dialog-close:focus-visible {outline:2px solid #23699b;outline-offset:2px;}
+.bio-enquiry-dialog .bio-enquiry-shell {padding:22px 19px;box-shadow:none;}
+.bio-enquiry-dialog .bio-enquiry-form h2 {padding-right:38px;font-size:clamp(18px,5vw,23px);}
+.bio-enquiry-dialog .bio-enquiry-form {grid-template-columns:minmax(0,1fr);gap:6px;}
+.bio-enquiry-dialog .bio-enquiry-form :is(input,select,textarea) {font-size:16px;}
+@media(max-width:360px){.bio-enquiry-dialog .bio-enquiry-shell {padding:18px 12px;}}

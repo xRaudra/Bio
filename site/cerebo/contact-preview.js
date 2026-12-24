@@ -97,26 +97,57 @@ function buildSupportControls() {
 
 export function mountContactPreviews(root, home) {
   const shell = buildEnquiryForm();
-  const mobile = document.createElement('section');
-  mobile.className = 'bio-mobile-enquiry';
-  mobile.setAttribute('aria-label', 'Enquiry');
-  // Awards and company introduction follow the hero at every breakpoint.
-  const introduction = home.querySelector('#bioscan-introduction');
-  const awards = home.querySelector('#awards-honours');
-  if (introduction || awards) (introduction || awards).after(mobile);
-  else home.prepend(mobile);
+  // One form, reused in the desktop hero or a native modal on compact screens.
+  const dialog = document.createElement('dialog');
+  dialog.id = 'bio-enquiry-dialog';
+  dialog.className = 'bio-enquiry-dialog';
+  dialog.setAttribute('aria-labelledby', 'book-demo');
+  dialog.innerHTML = '<button class="bio-enquiry-dialog-close" type="button" aria-label="Close enquiry form">×</button><div class="bio-enquiry-dialog-content"></div>';
+  const modalContent = dialog.querySelector('.bio-enquiry-dialog-content');
+  const closeButton = dialog.querySelector('.bio-enquiry-dialog-close');
+  document.body.append(dialog);
   const media = matchMedia(mobileBreakpoint);
-  const place = () => {
+  let opener = null;
+  function closeDialog(){ if(dialog.open)dialog.close(); }
+  function place() {
     const card = root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2');
-    const target = card && !media.matches ? card : mobile;
-    if (shell.parentElement !== target) target.append(shell);
-    mobile.hidden = target !== mobile;
-  };
+    const target = card && !media.matches ? card : modalContent;
+    if (shell.parentElement !== target) {
+      if (target === card) closeDialog();
+      target.append(shell);
+    }
+  }
+  function openDialog(trigger) {
+    place();
+    if(shell.parentElement!==modalContent || dialog.open)return;
+    opener=trigger;
+    dialog.showModal();
+    closeButton.focus({preventScroll:true});
+  }
+  closeButton.addEventListener('click',closeDialog);
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();
+  });
+  dialog.addEventListener('close',()=>{
+    const focusTarget=opener?.getClientRects().length?opener:document.querySelector('.bio-menu-toggle');
+    focusTarget?.focus({preventScroll:true});
+    opener=null;
+  });
   place();
   media.addEventListener('change', place);
   new MutationObserver(() => {
-    if (!shell.isConnected || (!media.matches && shell.closest('.bio-mobile-enquiry') && root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2'))) place();
+    if (!shell.isConnected || (!media.matches && shell.parentElement===modalContent && root.querySelector('header[data-framer-name="Hero"] .framer-1vx1qp2'))) place();
   }).observe(root, { childList: true, subtree: true });
+  window.addEventListener('click',event=>{
+    const trigger=event.target.closest('a[href="#enquiry-form"], a[href="#book-demo"]');
+    if(!trigger||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(!media.matches && shell.parentElement!==modalContent)return;
+    event.preventDefault();
+    // Existing purpose handlers run in the same capture phase before opening.
+    queueMicrotask(()=>openDialog(trigger));
+  },{capture:true});
   const support = buildSupportControls();
   document.body.append(support);
   let cookieBanner;
@@ -169,7 +200,7 @@ export function mountContactPreviews(root, home) {
     else if (!message.value.includes(next)) message.value = next + '\n' + message.value;
     lastAutoTopic = next;
   }, { capture: true });
-  const syncDemoHash = () => { if (location.hash === '#book-demo') selectDemo(); };
+  const syncDemoHash = () => { if (location.hash === '#book-demo') selectDemo(); if (media.matches && ['#book-demo','#enquiry-form'].includes(location.hash)) openDialog(null); };
   window.addEventListener('hashchange', syncDemoHash);
   syncDemoHash();
 }

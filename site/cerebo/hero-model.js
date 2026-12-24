@@ -54,7 +54,7 @@ export function mountHeroModel(root) {
     enable.hidden = true;
     host.hidden = false;
     loading = import('./viewer.bundle.js?v=rotation-only-1').then(module => module.createViewer({
-      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, scrollMode: 'hero', fitScale: .68,
+      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, ...(matchMedia('(min-width:1200px)').matches ? {scrollMode:'hero'} : {}), fitScale: .68,
     })).then(result => {
       viewer = result;
       host.querySelector('canvas')?.setAttribute('aria-label', 'Interactive CEREBO device. Drag or use arrow keys to rotate. Press Home to reset.');
