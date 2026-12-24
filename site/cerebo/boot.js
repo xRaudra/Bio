@@ -2,7 +2,7 @@ import { mountHeroModel } from './hero-model.js?v=hero-blend-16';
 import { mountContactPreviews } from './contact-preview.js?v=nav-impact-14';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=nav-impact-14';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=hero-blend-16';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=about-gallery-17';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -257,6 +257,39 @@ function mountImpactCounters(home) {
   }else begin();
 }
 
+/* Existing product renders act as replaceable gallery image placeholders. */
+function mountAboutGallery(home) {
+  const gallery=home.querySelector('.bio-about-gallery');
+  if(!gallery||gallery.dataset.ready==='true')return;
+  gallery.dataset.ready='true';
+  const controls=[...gallery.querySelectorAll('[data-gallery-select]')];
+  const images=[...gallery.querySelectorAll('[data-gallery-view]')];
+  function select(id) {
+    if(!images.some(image=>image.dataset.galleryView===id))return;
+    for(const image of images){
+      const active=image.dataset.galleryView===id;
+      image.dataset.active=String(active);
+      image.setAttribute('aria-hidden',String(!active));
+    }
+    for(const button of controls)button.setAttribute('aria-pressed',String(button.dataset.gallerySelect===id));
+  }
+  for(const button of controls){
+    const activate=()=>select(button.dataset.gallerySelect);
+    button.addEventListener('pointerenter',activate);
+    button.addEventListener('focus',activate);
+    button.addEventListener('click',activate);
+    button.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      event.preventDefault();
+      const index=controls.indexOf(button);
+      const next=event.key==='Home'?0:event.key==='End'?controls.length-1:
+        (index+(event.key==='ArrowRight'?1:controls.length-1))%controls.length;
+      controls[next]?.focus();
+    });
+  }
+  select(controls[0]?.dataset.gallerySelect);
+}
+
 // The current navigation, home content and footer are server-rendered outside
 // the legacy animation runtime, so there is no retired view to flash.
 function mount() {
@@ -267,6 +300,7 @@ function mount() {
   mountNavigation();
   mountBranding();
   mountImpactCounters(home);
+  mountAboutGallery(home);
   const awards=home.querySelector('.bio-awards-section');
   const track=awards?.querySelector('.bio-awards-track');
   if(track?.firstElementChild){

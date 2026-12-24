@@ -73,7 +73,7 @@ function prepareScenes(home) {
   const result=new Map();
   const about=home.querySelector('#bioscan-introduction');
   const aboutSlot=about?.querySelector('.bio-about-device');
-  if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'right',kind:'section',scene:'about'}]);
+  if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'left',kind:'section',scene:'about'}]);
   const productFeatures=home.querySelector('#cerebo-features');
   const featuresSlot=productFeatures?.querySelector('.bio-product-feature-device');
   if(featuresSlot)result.set(productFeatures,[{slot:featuresSlot,section:productFeatures,yaw:.18,side:'center',kind:'section',scene:'product-features',zone:'product-features'}]);

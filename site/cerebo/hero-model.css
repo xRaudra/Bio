@@ -1216,3 +1216,63 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   header[data-framer-name="Hero"] .framer-17ceh16 {min-height:0!important;}
   .bio-home-content > .bio-section.bio-awards-section {padding-top:16px;}
 }
+
+/* About Bioscan: one compact glass 3D docking card to the left of the
+   company copy; the former right-side model space is an image gallery. */
+.bio-section.bio-about-intro.bio-about-with-gallery {
+  grid-template-columns:minmax(0,.68fr) minmax(0,1.52fr) minmax(0,1.05fr);
+  gap:clamp(16px,2.1vw,30px);align-items:center;
+}
+.bio-about-with-gallery .bio-about-copy {grid-column:2;grid-row:1;min-width:0;background:transparent;}
+.bio-about-with-gallery .bio-about-copy h2 {font-size:clamp(30px,3.1vw,48px);line-height:1.13;}
+.bio-about-with-gallery .bio-about-copy>p:not(.bio-eyebrow) {font-size:clamp(14px,1.18vw,17px);line-height:1.6;}
+.bio-about-with-gallery .bio-about-model-card {
+  grid-column:1;grid-row:1;width:100%;max-width:250px;
+  min-height:0;padding:10px;align-self:center;justify-self:center;
+}
+.bio-about-with-gallery .bio-about-model-card .bio-about-device {
+  display:block;position:relative;width:100%;height:clamp(228px,23vw,295px);
+  min-height:0;grid-column:auto;grid-row:auto;align-self:auto;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 50%,#d8edf44d,transparent 72%);
+}
+.bio-about-with-gallery .bio-about-model-card .bio-scene-poster {inset:0;width:100%;height:100%;object-fit:contain;}
+.bio-about-with-gallery .bio-about-gallery {
+  grid-column:3;grid-row:1;min-width:0;width:100%;max-width:360px;
+  align-self:center;justify-self:center;display:grid;gap:10px;
+}
+.bio-about-gallery .bio-about-gallery-preview {
+  display:block;position:relative;aspect-ratio:1;width:100%;height:auto;
+  min-height:0;padding:0;overflow:hidden;
+}
+.bio-about-gallery-image {
+  position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;
+  opacity:0;transition:opacity .24s ease;pointer-events:none;
+}
+.bio-about-gallery-image[data-active="true"] {opacity:1;}
+.bio-about-gallery-thumbs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.bio-about-gallery-thumb {
+  padding:5px;display:grid;place-items:center;width:100%;min-width:0;aspect-ratio:1;
+  border:3px solid #fff;border-radius:15px;background:var(--bio-glass-inner-fill);
+  box-shadow:0 0 0 1px var(--bio-glass-outer-border);cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.bio-about-gallery-thumb img {width:100%;height:100%;object-fit:contain;pointer-events:none;}
+.bio-about-gallery-thumb[aria-pressed="true"],.bio-about-gallery-thumb:focus-visible {
+  border-color:#fff;box-shadow:0 0 0 2px #23699b;outline:none;
+}
+@media(max-width:1023px) {
+  .bio-section.bio-about-intro.bio-about-with-gallery {grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px;}
+  .bio-about-with-gallery .bio-about-copy {grid-column:1/-1;grid-row:1;}
+  .bio-about-with-gallery .bio-about-model-card {grid-column:1;grid-row:2;max-width:250px;}
+  .bio-about-with-gallery .bio-about-gallery {grid-column:2;grid-row:2;max-width:330px;}
+  .bio-about-with-gallery .bio-about-model-card .bio-about-device {height:280px;}
+}
+@media(max-width:520px) {
+  .bio-section.bio-about-intro.bio-about-with-gallery {grid-template-columns:minmax(0,1fr);gap:18px;}
+  .bio-about-with-gallery .bio-about-model-card {grid-column:1;grid-row:2;width:min(100%,235px);}
+  .bio-about-with-gallery .bio-about-model-card .bio-about-device {height:245px;}
+  .bio-about-with-gallery .bio-about-gallery {grid-column:1;grid-row:3;width:min(100%,340px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .bio-about-gallery-image,.bio-about-gallery-thumb {transition:none;}
+}
