@@ -1836,3 +1836,23 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
     row-gap:8px!important;
   }
 }
+
+/* Unframed awards: original partner artwork with transparent outer margins,
+   no tile or icon backgrounds, borders, strokes, or drop shadows. */
+.bio-home-content .bio-awards-tile {
+  background:none!important;border:0!important;outline:0!important;
+  box-shadow:none!important;filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-radius:0!important;
+}
+.bio-home-content .bio-awards-logo {
+  border:0!important;outline:0!important;background:none!important;
+  box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal;
+  object-fit:contain;padding:0;flex-basis:76px;width:76px;height:54px;
+}
+.bio-home-content .bio-awards-section[data-loop="true"] .bio-awards-marquee {
+  background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+@media(max-width:767px) {
+  .bio-home-content .bio-awards-logo {flex-basis:65px;width:65px;height:48px;}
+}
