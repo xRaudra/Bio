@@ -290,6 +290,33 @@ function mountAboutGallery(home) {
   select(controls[0]?.dataset.gallerySelect);
 }
 
+/* Keep scroll indicators in sync with the right news feed only. */
+function mountNewsScrollFades(home) {
+  const wrap=home.querySelector('.bio-media-feed');
+  const feed=wrap?.querySelector('.bio-media-secondary');
+  if(!feed)return;
+  let frame=0;
+  const update=()=>{
+    frame=0;
+    const max=Math.max(0,feed.scrollHeight-feed.clientHeight);
+    wrap.dataset.canScrollUp=String(feed.scrollTop>2);
+    wrap.dataset.canScrollDown=String(feed.scrollTop<max-2);
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  feed.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(schedule);
+    observer.observe(feed);
+    for(const card of feed.children)observer.observe(card);
+  }
+  if('MutationObserver' in window){
+    const observer=new MutationObserver(schedule);
+    observer.observe(feed,{childList:true,subtree:true});
+  }
+  requestAnimationFrame(update);
+}
+ 
 // The current navigation, home content and footer are server-rendered outside
 // the legacy animation runtime, so there is no retired view to flash.
 function mount() {
@@ -301,6 +328,7 @@ function mount() {
   mountBranding();
   mountImpactCounters(home);
   mountAboutGallery(home);
+  mountNewsScrollFades(home);
   const awards=home.querySelector('.bio-awards-section');
   const track=awards?.querySelector('.bio-awards-track');
   if(track?.firstElementChild){
