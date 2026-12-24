@@ -1818,7 +1818,7 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
     gap:clamp(8px,1.4svh,14px)!important;
     padding-top:clamp(78px,10vh,94px)!important;
     padding-top:clamp(78px,10svh,94px)!important;
-    padding-bottom:12px!important;
+    padding-bottom:36px!important;
   }
   header[data-framer-name="Hero"] .bio-hero-model,
   header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
@@ -1826,4 +1826,13 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
     height:clamp(180px,min(69vw,calc(100svh - 420px)),320px)!important;
   }
   .bio-home-content > .bio-section.bio-awards-section {padding-top:10px!important;}
+}
+
+/* On short phones, reserve a smaller but still distinct gap without hiding
+   certification labels or moving the awards heading farther down. */
+@media(max-width:809px) and (max-height:700px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 {
+    padding-bottom:27px!important;
+    row-gap:8px!important;
+  }
 }
