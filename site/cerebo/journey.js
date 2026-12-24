@@ -1,7 +1,7 @@
 const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
-  ['.bio-trust', 'center', .35], ['#screening-challenge', 'left', .7],
+  ['#screening-challenge', 'left', .7],
   ['#product-benefits', 'center', -.45], ['#technology-research', 'right', 1.65],
   ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65],
   ['.bio-impact', 'center', .35], ['#about-us', 'right', -.3],
@@ -89,20 +89,6 @@ function connectBenefitCards(grid, slot) {
 
 function prepareScenes(home) {
   const result=new Map();
-  const trust=home.querySelector('.bio-trust');
-  if(trust) {
-    const copy=element('div','bio-scene-heading');
-    copy.append(...trust.childNodes);
-    const orbit=element('div','bio-detail-orbit');
-    const left=element('div','bio-detail-side bio-detail-left');
-    const right=element('div','bio-detail-side bio-detail-right');
-    const slot=deviceSlot('reveal');
-    left.append(detailChip('Non-invasive','Optical screening'),detailChip('Portable','Handheld design'));
-    right.append(detailChip('NIRS','Near-infrared light'),detailChip('AI-assisted','Machine-learning analysis'));
-    orbit.append(left,slot,right); trust.append(orbit,copy);
-    trust.classList.add('bio-scene','bio-scene-intro');
-    result.set(trust,[{slot,section:trust,yaw:.35,side:'center',kind:'section',scene:'reveal'}]);
-  }
   const tech=home.querySelector('#technology-research');
   const benefits=home.querySelector('#product-benefits');
   if(tech && benefits) benefits.before(tech);
