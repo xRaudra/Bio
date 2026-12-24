@@ -104,10 +104,9 @@ function prepareScenes(home) {
     const grid=section?.querySelector('.bio-grid');
     if(!section||!heading||!grid)continue;
     const slot=deviceSlot(scene);
-    grid.classList.add('bio-scene-network'); grid.append(slot);
-    [...grid.querySelectorAll('.bio-card')].forEach((c,i)=>{c.dataset.sceneCard=String(i+1);});
-    heading.classList.add('bio-scene-heading');
-    section.classList.add('bio-scene','bio-scene-'+scene);
+    slot.classList.add('bio-audience-model-tile');
+    grid.append(slot);
+    section.classList.add('bio-scene');
     result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
   }
   const faq=home.querySelector('#faq');
@@ -259,7 +258,7 @@ export function mountJourney(root, home, showcase) {
     // Dock the device while the compact About card is visible, rather than
     // letting its short default hold send the model through the adjacent copy.
     cachedPoints.forEach((p,i)=>{
-      if(p.scene!=='about')return;
+      if(p.scene!=='about'&&p.scene!=='audience')return;
       const prev=cachedPoints[i-1],next=cachedPoints[i+1];
       const fullCardStart=p.slotBottom-innerHeight*.48+12;
       const fullCardEnd=p.slotTop+innerHeight*.52-12;

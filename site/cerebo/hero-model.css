@@ -1513,3 +1513,78 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   .bio-media-news .bio-media-featured .bio-media-visual {aspect-ratio:16 / 9;}
   .bio-media-news .bio-media-secondary .bio-media-visual {aspect-ratio:16 / 9;}
 }
+
+/* Image-led audience mosaic; five existing audience stories and a dedicated model tile. */
+.bio-audience-mosaic .bio-section-copy {max-width:850px;}
+.bio-audience-mosaic .bio-audience-grid {
+  --audience-tile-height:clamp(300px,27vw,350px);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);
+  align-items:stretch;min-width:0;
+}
+.bio-audience-mosaic .bio-audience-grid .bio-audience-card {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  min-height:var(--audience-tile-height);height:var(--audience-tile-height);
+  display:flex;justify-content:flex-end;align-items:stretch;padding:0;
+  border:6px solid rgba(255,255,255,.86);border-radius:24px;
+  background:#234d60;box-shadow:0 0 0 1px var(--bio-glass-outer-border),0 8px 22px rgba(24,49,88,.08);
+}
+.bio-audience-mosaic .bio-audience-grid .bio-audience-card::before {content:none;}
+.bio-audience-mosaic .bio-audience-grid .bio-audience-photo {
+  position:absolute;z-index:-2;top:50%;left:50%;width:max(100%,calc(var(--audience-tile-height) * 2));
+  aspect-ratio:2 / 1;background-image:url('/cerebo/assets/audience-photos.webp');
+  background-size:300% 200%;background-repeat:no-repeat;
+  transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.bio-audience-mosaic .bio-audience-card::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,49,69,.05) 10%,rgba(12,43,62,.24) 32%,rgba(11,36,52,.88) 79%,rgba(9,32,47,.96) 100%);
+}
+.bio-audience-mosaic #audience-clinicians {grid-column:1/6;grid-row:1;}
+.bio-audience-mosaic #audience-hospitals {grid-column:6/10;grid-row:1;}
+.bio-audience-mosaic #audience-researchers {grid-column:10/13;grid-row:1;}
+.bio-audience-mosaic #audience-patients {grid-column:1/6;grid-row:2;}
+.bio-audience-mosaic #audience-investors {grid-column:9/13;grid-row:2;}
+.bio-audience-mosaic #audience-clinicians .bio-audience-photo {background-position:0% 0%;}
+.bio-audience-mosaic #audience-hospitals .bio-audience-photo {background-position:50% 0%;}
+.bio-audience-mosaic #audience-researchers .bio-audience-photo {background-position:100% 0%;}
+.bio-audience-mosaic #audience-patients .bio-audience-photo {background-position:0% 100%;}
+.bio-audience-mosaic #audience-investors .bio-audience-photo {background-position:50% 100%;}
+.bio-audience-mosaic .bio-audience-caption {
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  padding:clamp(14px,1.7vw,22px);color:white;min-width:0;
+}
+.bio-audience-mosaic .bio-audience-caption h3 {
+  color:white;font-size:clamp(19px,1.8vw,26px);line-height:1.17;letter-spacing:-.028em;margin:0;
+}
+.bio-audience-mosaic .bio-audience-caption p {
+  color:#f2f7fa;font-size:clamp(13px,1.1vw,15px);line-height:1.45;margin:0;
+}
+.bio-audience-mosaic .bio-audience-caption a {
+  display:inline-flex;align-items:center;gap:5px;color:white;font-size:13px;font-weight:600;
+  margin-top:3px;padding:0;text-underline-offset:4px;
+}
+.bio-audience-mosaic .bio-audience-caption a:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+.bio-audience-mosaic .bio-audience-card:hover .bio-audience-photo,
+.bio-audience-mosaic .bio-audience-card:focus-within .bio-audience-photo {transform:translate(-50%,-50%) scale(1.04);}
+.bio-audience-mosaic .bio-audience-grid .bio-audience-model-tile {
+  grid-column:6/9;grid-row:2;width:100%;height:var(--audience-tile-height);
+  min-height:0;align-self:stretch;justify-self:stretch;
+  border:6px solid rgba(255,255,255,.86);border-radius:24px;
+  background:radial-gradient(ellipse at center,#c9e9f58e,#f8fbfc 75%);
+  box-shadow:0 0 0 1px var(--bio-glass-outer-border),0 8px 22px rgba(24,49,88,.08);
+}
+@media(max-width:1000px) {
+  .bio-audience-mosaic .bio-audience-grid {grid-template-columns:repeat(2,minmax(0,1fr));--audience-tile-height:310px;}
+  .bio-audience-mosaic #audience-clinicians {grid-column:1;grid-row:1;}
+  .bio-audience-mosaic #audience-hospitals {grid-column:2;grid-row:1;}
+  .bio-audience-mosaic #audience-researchers {grid-column:1;grid-row:2;}
+  .bio-audience-mosaic #audience-patients {grid-column:2;grid-row:2;}
+  .bio-audience-mosaic #audience-investors {grid-column:1;grid-row:3;}
+  .bio-audience-mosaic .bio-audience-grid .bio-audience-model-tile {grid-column:2;grid-row:3;}
+}
+@media(max-width:560px) {
+  .bio-audience-mosaic .bio-audience-grid {grid-template-columns:minmax(0,1fr);gap:14px;--audience-tile-height:300px;}
+  .bio-audience-mosaic .bio-audience-grid :is(#audience-clinicians,#audience-hospitals,#audience-researchers,#audience-patients,#audience-investors,.bio-audience-model-tile) {grid-column:auto;grid-row:auto;}
+  .bio-audience-mosaic .bio-audience-grid .bio-audience-card,.bio-audience-mosaic .bio-audience-grid .bio-audience-model-tile {border-width:5px;border-radius:20px;}
+}
+@media(prefers-reduced-motion:reduce) {.bio-audience-mosaic .bio-audience-photo {transition:none;}}
