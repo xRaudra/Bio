@@ -1325,3 +1325,28 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {max-width:170px;}
   .bio-about-with-gallery .bio-about-device-row .bio-about-note {grid-column:1;grid-row:2;}
 }
+
+/* A smaller model CTA balanced against the adjacent clinical note. */
+.bio-about-device-row {
+  grid-template-columns:minmax(0,clamp(134px,12vw,158px)) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,20px);margin-top:18px;
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+  padding:5px;border-width:6px;border-radius:24px;gap:0;align-self:center;
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {
+  height:clamp(104px,9.4vw,134px);
+}
+.bio-about-device-row .bio-about-model-card .bio-about-link {
+  min-height:28px;padding:2px 0;font-size:clamp(10px,.88vw,12px);gap:3px;
+  white-space:normal;
+}
+@media(max-width:520px) {
+  .bio-about-device-row {grid-template-columns:minmax(0,126px) minmax(0,1fr);gap:10px;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {padding:4px;border-width:5px;border-radius:20px;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {height:102px;}
+}
+@media(max-width:359px) {
+  .bio-about-device-row {grid-template-columns:minmax(0,1fr);}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {max-width:138px;}
+}
