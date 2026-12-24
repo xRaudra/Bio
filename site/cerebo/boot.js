@@ -212,6 +212,51 @@ function mountFooterModel(home, journey = false) {
   observer.observe(slot);
 }
 
+/* Count once on the first view after each page load; no-JS and reduced
+   motion visitors retain the complete values rendered in the document. */
+function mountImpactCounters(home) {
+  const stats=home.querySelector('.bio-impact-stats');
+  if(!stats||stats.dataset.countMounted==='true')return;
+  stats.dataset.countMounted='true';
+  const nodes=[...stats.querySelectorAll('[data-count]')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!nodes.length||reduced.matches)return;
+  const format=new Intl.NumberFormat('en-US');
+  const values=nodes.map(node=>({node,target:Number(node.dataset.count),prefix:node.dataset.prefix||''}));
+  const write=(progress)=>{
+    const eased=1-Math.pow(1-progress,3);
+    for(const entry of values){
+      const number=progress>=1?entry.target:Math.floor(entry.target*eased);
+      const next=entry.prefix+format.format(number);
+      if(entry.node.textContent!==next)entry.node.textContent=next;
+    }
+  };
+  write(0);
+  let started=false;
+  function begin(){
+    if(started)return;
+    started=true;
+    if(reduced.matches){write(1);return;}
+    let first;
+    const tick=(now)=>{
+      if(first===undefined)first=now;
+      const progress=reduced.matches?1:Math.min(1,(now-first)/1450);
+      write(progress);
+      if(progress<1)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        observer.disconnect();
+        begin();
+      }
+    },{threshold:.15});
+    observer.observe(stats);
+  }else begin();
+}
+
 // The current navigation, home content and footer are server-rendered outside
 // the legacy animation runtime, so there is no retired view to flash.
 function mount() {
@@ -221,6 +266,7 @@ function mount() {
   home.dataset.bioMounted = 'true';
   mountNavigation();
   mountBranding();
+  mountImpactCounters(home);
   const awards=home.querySelector('.bio-awards-section');
   const track=awards?.querySelector('.bio-awards-track');
   if(track?.firstElementChild){
