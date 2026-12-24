@@ -142,7 +142,7 @@ export function mountJourney(root, home, showcase) {
   if (!hero || !showcase) return null;
   const heroAnchor = document.createElement('div');
   heroAnchor.className = 'bio-hero-model bio-journey-hero-anchor';
-  heroAnchor.innerHTML = '<div class="bio-hero-media"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">drag to rotate</span></div>';
+  heroAnchor.innerHTML = '<div class="bio-hero-media"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">Drag to Rotate</span></div>';
   function placeHero() {
     hero = root.querySelector('header[data-framer-name="Hero"]') || hero;
     const candidates = [...hero.querySelectorAll('[data-framer-name="Phone Sticky"]')];

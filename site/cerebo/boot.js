@@ -1,8 +1,8 @@
-import { mountHeroModel } from './hero-model.js?v=plain-hint-2';
+import { mountHeroModel } from './hero-model.js?v=hero-blend-16';
 import { mountContactPreviews } from './contact-preview.js?v=nav-impact-14';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=nav-impact-14';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=journey-12-sync';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=hero-blend-16';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },

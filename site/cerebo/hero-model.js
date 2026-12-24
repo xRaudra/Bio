@@ -10,7 +10,7 @@ export function mountHeroModel(root) {
       <div class="bio-hero-canvas" hidden></div>
     </div>
     <div class="bio-hero-controls" hidden>
-      <span class="bio-hero-control-hint">drag to rotate</span>
+      <span class="bio-hero-control-hint">Drag to Rotate</span>
     </div>
     <button class="bio-hero-enable" type="button" hidden>Explore in 3D</button>
     <p class="bio-hero-status" role="status" aria-live="polite"></p>`;

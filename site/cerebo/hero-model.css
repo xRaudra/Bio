@@ -1169,3 +1169,50 @@ header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications {g
   .bio-impact-stats {gap:16px 0;margin-bottom:24px;}
   .bio-impact-stat dd {font-size:clamp(26px,6.7vw,36px);}
 }
+
+/* Blend the existing animated white hero into the homepage's grey
+   surface, without a hard boundary or a decorative layer over content. */
+header[data-framer-name="Hero"] {
+  --bio-hero-peek:76px;
+  --bio-hero-bottom:12px;
+  padding-bottom:var(--bio-hero-bottom)!important;
+  min-height:calc(100vh - var(--bio-hero-peek))!important;
+  min-height:calc(100svh - var(--bio-hero-peek))!important;
+  background:linear-gradient(180deg,#fff 0%,#fff 62%,#f0f1f2 100%)!important;
+}
+header[data-framer-name="Hero"] > .framer-oijnfc,
+header[data-framer-name="Hero"] .framer-17ceh16 {
+  min-height:calc(100vh - var(--bio-hero-peek) - var(--bio-hero-top) - var(--bio-hero-bottom))!important;
+  min-height:calc(100svh - var(--bio-hero-peek) - var(--bio-hero-top) - var(--bio-hero-bottom))!important;
+  background:transparent!important;
+}
+header[data-framer-name="Hero"] [data-framer-name="Background Contents"] {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.54) 84%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.54) 84%,transparent 100%)!important;
+  -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+}
+header[data-framer-name="Hero"] .bio-hero-controls,
+header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
+.bio-home-content > .bio-section.bio-awards-section {padding-top:12px;}
+@media(min-width:1200px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 > [data-framer-name="Content"] {padding-bottom:12px!important;}
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"] {
+    margin:calc(clamp(88px,8.15vw,117px) - 12px) 0 0!important;
+  }
+  header[data-framer-name="Hero"] .bio-hero-model,
+  header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]:not(:has(.bio-hero-model))::before {
+    height:clamp(420px,min(41.6vw,calc(100vh - 195px)),599px)!important;
+    height:clamp(420px,min(41.6vw,calc(100svh - 195px)),599px)!important;
+  }
+}
+@media(min-width:768px) and (max-width:1199px) {
+  header[data-framer-name="Hero"] .framer-17ceh16 {padding-bottom:20px!important;}
+}
+@media(max-width:767px) {
+  /* Stacked mobile content defines the height; never clip the headline,
+     certification logos or product to force a viewport peek. */
+  header[data-framer-name="Hero"],
+  header[data-framer-name="Hero"] > .framer-oijnfc,
+  header[data-framer-name="Hero"] .framer-17ceh16 {min-height:0!important;}
+  .bio-home-content > .bio-section.bio-awards-section {padding-top:16px;}
+}
