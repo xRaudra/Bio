@@ -74,6 +74,9 @@ function prepareScenes(home) {
   const about=home.querySelector('#bioscan-introduction');
   const aboutSlot=about?.querySelector('.bio-about-device');
   if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'right',kind:'section',scene:'about'}]);
+  const productFeatures=home.querySelector('#cerebo-features');
+  const featuresSlot=productFeatures?.querySelector('.bio-product-feature-device');
+  if(featuresSlot)result.set(productFeatures,[{slot:featuresSlot,section:productFeatures,yaw:.18,side:'center',kind:'section',scene:'product-features',zone:'product-features'}]);
   const tech=home.querySelector('#technology-research');
   if(tech) {
     const intro=tech.querySelector('.bio-section-copy');
@@ -184,7 +187,7 @@ export function mountJourney(root, home, showcase) {
   function pointFor(entry) {
     const rect=entry.slot.getBoundingClientRect();
     const small=innerWidth<768;
-    const central=entry.scene==='audience';
+    const central=entry.scene==='audience'||entry.scene==='product-features';
     let width=Math.min(rect.width,small?290:central?520:440), height;
     let y=scrollY+rect.top+rect.height/2;
     let hold=Math.min(innerHeight*.19,rect.height*.22);
