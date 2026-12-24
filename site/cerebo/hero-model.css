@@ -1623,3 +1623,17 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
 @media(max-width:1119px) {
   .bio-home-content .bio-contact-with-model .bio-contact-direct {padding:0;}
 }
+
+/* Official team photography and original press clippings. */
+.bio-about-with-gallery .bio-about-gallery-image {
+  inset:3%;width:94%;height:94%;object-fit:contain;border-radius:16px;
+}
+.bio-about-with-gallery .bio-about-gallery-thumb img {
+  inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px;
+}
+.bio-media-news .bio-media-clipping {background:#fff;}
+.bio-media-news .bio-media-clipping img {
+  inset:2%;width:96%;height:96%;object-fit:contain;
+}
+.bio-media-news .bio-media-clipping:hover img,
+.bio-media-news .bio-media-clipping:focus-visible img {transform:scale(1.02);}
