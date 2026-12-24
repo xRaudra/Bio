@@ -85,7 +85,7 @@ function prepareScenes(home) {
       const entries=[];
       const views=['03_sensor','02_display','01_side_three_quarter'];
       const angles=[1.65,-1.1,.3];
-      const tags=[['Near-infrared light','Optical measurements'],['Machine-learning analysis','Signal patterns'],['Screening information','Clinical judgement']];
+      const tags=[['Low-energy near-infrared light','Non-invasive optical sensing'],['Returned light measurements','Differential light absorption'],['Machine-learning analysis','Screening, not diagnosis']];
       [...stack.children].forEach((card,i)=>{
         const copy=element('div','bio-feature-text');copy.append(...card.childNodes);
         const list=element('ul','bio-feature-points');
