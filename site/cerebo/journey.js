@@ -181,7 +181,7 @@ export function mountJourney(root, home, showcase) {
   let viewer = null, viewerActive = false, selected = '3d';
   let lastYaw = null, lastTransform = '', lastZone = '';
   let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
-  let galleryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null;
+  let galleryBounds = null, mediaStoryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -270,6 +270,8 @@ export function mountJourney(root, home, showcase) {
     });
     const gr=galleryMedia.getBoundingClientRect();
     galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
+    const mediaGrid=home.querySelector('.bio-media-grid')?.getBoundingClientRect();
+    mediaStoryBounds=mediaGrid?{top:mediaGrid.top+scrollY,bottom:mediaGrid.bottom+scrollY,left:mediaGrid.left,right:mediaGrid.right}:null;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
     geometryDirty=false;
@@ -318,9 +320,13 @@ export function mountJourney(root, home, showcase) {
     const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), x=clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
-    stage.style.opacity='1';
     const visible=y+p.height/2>0&&y-p.height/2<innerHeight;
     const absoluteY=y+scrollY;
+    // Keep the moving model visible in the media heading, but fade it when
+    // its path intersects the news grid so it cannot obscure editorial content.
+    const storyOverlap=mediaStoryBounds&&x+p.width*.38>mediaStoryBounds.left&&x-p.width*.38<mediaStoryBounds.right
+      ?Math.max(0,Math.min(absoluteY+p.height*.4,mediaStoryBounds.bottom)-Math.max(absoluteY-p.height*.4,mediaStoryBounds.top)):0;
+    stage.style.opacity=String(1-clamp(storyOverlap/Math.max(12,p.height*.18),0,1));
     const galleryImage=selected!=='3d'&&(target.kind==='showcase'||(galleryBounds&&absoluteY+p.height/2>galleryBounds.top&&absoluteY-p.height/2<galleryBounds.bottom));
     const interactive=visible&&!galleryImage&&(target.kind==='hero'||target.kind==='showcase')&&!unsettled;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
