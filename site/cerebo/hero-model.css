@@ -2661,22 +2661,24 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   transform:translate(-50%,-50%);
 }
 
-/* Use a soft opacity gradient on glyphs only, with extra mask bleed for
-   letter overhangs and the registered mark. The device stays fully opaque. */
+/* Fade towards the actual section background without masking or clipping glyphs. */
 .bio-home-content #bio-showcase-slot .bio-meet-wordmark,
 .bio-home-content #bio-showcase-slot .bio-meet-glyph,
 .bio-home-content #bio-showcase-slot .bio-meet-last sup {
   color:rgba(35,105,155,.58);
+  -webkit-text-fill-color:currentColor;
+  -webkit-mask:none;
+  mask:none;
 }
-.bio-home-content #bio-showcase-slot .bio-meet-wordmark > span:not(.bio-meet-letter-slot),
-.bio-home-content #bio-showcase-slot .bio-meet-glyph {
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.55) 48%,transparent 90%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.55) 48%,transparent 90%);
-  -webkit-mask-size:calc(100% + .5em) calc(100% + .18em);
-  mask-size:calc(100% + .5em) calc(100% + .18em);
-  -webkit-mask-position:center;
-  mask-position:center;
-  -webkit-mask-repeat:no-repeat;
-  mask-repeat:no-repeat;
-  mask-clip:no-clip;
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark > span {
+  -webkit-mask:none;
+  mask:none;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark::after {
+  content:"";
+  position:absolute;
+  inset:-.12em -.12em;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent 10%,color-mix(in srgb,var(--token-8382c315-2003-4b3b-88f4-1adefa8e1567,#f0f1f2) 40%,transparent) 55%,color-mix(in srgb,var(--token-8382c315-2003-4b3b-88f4-1adefa8e1567,#f0f1f2) 85%,transparent) 100%);
 }
