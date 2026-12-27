@@ -27,18 +27,45 @@ export function mountNavigation() {
   document.addEventListener('pointerdown', event => { if (!nav.contains(event.target)) setOpen(false); });
   compact.addEventListener('change', () => setOpen(false));
   nav.dataset.hidden = 'false';
+  const firstSection = document.getElementById('awards-honours');
   const footer = document.querySelector('footer.bio-compact-footer');
-  let contrastFrame = 0;
+  let frame = 0;
+  let previousY = Math.max(0, window.scrollY);
+  let anchorY = previousY;
+  let direction = 0;
   function refreshSurface() {
-    contrastFrame = 0;
-    const bounds = nav.getBoundingClientRect();
-    nav.dataset.surface = footer && footer.getBoundingClientRect().top <= bounds.top + bounds.height * .55 ? 'dark' : 'light';
+    // Use the fixed header's untransformed height: hiding must not alter the background threshold.
+    const headerMid = nav.offsetHeight * .5;
+    nav.dataset.glass = String(!!firstSection && firstSection.getBoundingClientRect().top <= headerMid);
+    nav.dataset.surface = footer && footer.getBoundingClientRect().top <= headerMid ? 'dark' : 'light';
   }
-  function scheduleSurface() {
-    if (!contrastFrame) contrastFrame = requestAnimationFrame(refreshSurface);
+  function update() {
+    frame = 0;
+    refreshSurface();
+    const currentY = Math.max(0, window.scrollY);
+    const nextDirection = Math.sign(currentY - previousY);
+    if (nextDirection && direction !== nextDirection) {
+      direction = nextDirection;
+      anchorY = previousY;
+    }
+    previousY = currentY;
+    if (currentY <= 12 || (compact.matches && links.dataset.open === 'true') || nav.querySelector(':focus-visible')) {
+      nav.dataset.hidden = 'false';
+      anchorY = currentY;
+      return;
+    }
+    if (direction < 0 && anchorY - currentY >= 10) {
+      nav.dataset.hidden = 'false';
+    } else if (direction > 0 && currentY - anchorY >= 12) {
+      setOpen(false);
+      nav.dataset.hidden = 'true';
+    }
   }
-  window.addEventListener('scroll', scheduleSurface, { passive: true });
-  window.addEventListener('resize', scheduleSurface, { passive: true });
+  function scheduleUpdate() { if (!frame) frame = requestAnimationFrame(update); }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  window.addEventListener('load', scheduleUpdate, { once: true });
+  nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
   refreshSurface();
 
 }
