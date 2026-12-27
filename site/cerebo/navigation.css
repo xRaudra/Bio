@@ -418,3 +418,12 @@ footer.bio-compact-footer .bio-footer-container > .bio-footer-rights { margin-to
   .bio-nav { background: rgba(249,252,254,.88); }
   .bio-nav[data-surface='dark'] { background: rgba(20,25,29,.91); }
 }
+
+/* Only the hero uses bare navigation; the glass returns past the hero. */
+.bio-nav:not([data-glass='true']) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border: 0;
+}
