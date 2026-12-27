@@ -297,7 +297,7 @@ footer.bio-compact-footer .bio-footer-container > .bio-footer-rights { margin-to
   backdrop-filter: none; -webkit-backdrop-filter: none;
   transform: none; opacity: 1; visibility: visible;
 }
-.bio-nav[data-hidden='true'] { transform: none; opacity: 1; visibility: visible; }
+
 .bio-nav > .bio-nav-book-cta { display: none; }
 @media (min-width: 1241px) {
   .bio-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
@@ -335,4 +335,40 @@ footer.bio-compact-footer .bio-footer-container > .bio-footer-rights { margin-to
 .bio-nav[data-surface='dark'] .bio-mega-menu { color: #242424; --bio-blue: #176e9e; }
 @media (max-width: 1240px) {
   .bio-nav[data-surface='dark'] .bio-nav-links[data-open='true'] { --bio-blue: #176e9e; color: #242424; }
+}
+
+/* Compact scroll-aware header. Keep the pill CTA independent and links viewport-centred. */
+.bio-nav {
+  font-size: 14px; padding: 8px clamp(24px, 3.1vw, 44px);
+  isolation: isolate;
+  transition: transform 260ms cubic-bezier(.22,.75,.25,1), opacity 200ms ease, visibility 260ms;
+}
+.bio-nav::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(250,252,253,.74);
+  backdrop-filter: blur(24px) saturate(135%); -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border-bottom: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 4px 20px rgba(31,54,66,.07);
+  opacity: 0; transition: opacity 220ms ease;
+}
+.bio-nav[data-glass='true']::before { opacity: 1; }
+.bio-nav[data-surface='dark']::before { background: rgba(20,25,29,.68); border-bottom-color: rgba(255,255,255,.13); }
+.bio-nav[data-hidden='true'] { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+.bio-nav .bio-home img { width: 112px; }
+@media (min-width: 1241px) {
+  .bio-nav .bio-nav-links { gap: clamp(20px, 1.7vw, 28px); }
+  .bio-nav .bio-nav-links > li > .bio-menu-trigger { min-height: 40px; font-size: 14px; }
+  .bio-nav > .bio-nav-book-cta { min-height: 34px; padding: 0 14px; font-size: 13px; }
+}
+@media (max-width: 1240px) {
+  .bio-nav { padding: 8px 24px; }
+  .bio-nav .bio-home img { width: 108px; }
+  .bio-nav .bio-menu-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+}
+@media (max-width: 620px) {
+  .bio-nav { padding: max(8px, env(safe-area-inset-top)) 16px 8px; }
+  .bio-nav .bio-home img { width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-nav, .bio-nav::before { transition: none; }
 }
