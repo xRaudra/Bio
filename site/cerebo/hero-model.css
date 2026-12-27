@@ -2319,3 +2319,17 @@ body.bio-journey-active .bio-meet-letter-docked .bio-meet-glyph {opacity:0;}
   padding:32px 16px;
   gap:16px;
 }
+
+/* Tighter model bounding slot; preserve the copy-defined vertical size. */
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+  grid-template-columns:minmax(0,clamp(100px,9vw,124px)) minmax(0,1fr);
+}
+@media(max-width:520px) {
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+    grid-template-columns:minmax(0,100px) minmax(0,1fr);
+  }
+}
+@media(max-width:359px) {
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {grid-template-columns:minmax(0,1fr);}
+  .bio-about-with-gallery .bio-about-model-content {width:112px;}
+}
