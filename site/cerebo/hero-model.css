@@ -2660,3 +2660,23 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   left:50%;
   transform:translate(-50%,-50%);
 }
+
+/* Use a soft opacity gradient on glyphs only, with extra mask bleed for
+   letter overhangs and the registered mark. The device stays fully opaque. */
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark,
+.bio-home-content #bio-showcase-slot .bio-meet-glyph,
+.bio-home-content #bio-showcase-slot .bio-meet-last sup {
+  color:rgba(35,105,155,.58);
+}
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark > span:not(.bio-meet-letter-slot),
+.bio-home-content #bio-showcase-slot .bio-meet-glyph {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.55) 48%,transparent 90%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.55) 48%,transparent 90%);
+  -webkit-mask-size:calc(100% + .5em) calc(100% + .18em);
+  mask-size:calc(100% + .5em) calc(100% + .18em);
+  -webkit-mask-position:center;
+  mask-position:center;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  mask-clip:no-clip;
+}
