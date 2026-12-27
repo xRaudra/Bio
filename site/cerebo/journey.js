@@ -234,13 +234,16 @@ export function mountJourney(root, home, showcase) {
     const central=entry.scene==='audience'||entry.scene==='product-features';
     let width=Math.min(rect.width,small?290:central?520:440), height;
     let y=scrollY+rect.top+rect.height/2;
+    let x=rect.left+rect.width/2;
     let hold=Math.min(innerHeight*.19,rect.height*.22);
     if(entry.kind==='hero') {
       width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
       hold=Math.min(innerHeight*.30,rect.height*.32);
     } else if(entry.scene==='meet-letter') {
       const sceneBounds=(entry.section.closest('#bio-showcase-slot')||entry.section).getBoundingClientRect();
-      y=scrollY+sceneBounds.top+sceneBounds.height/2;
+      const wordmarkBounds=(entry.section.querySelector('.bio-meet-wordmark')||entry.slot).getBoundingClientRect();
+      x=wordmarkBounds.left+wordmarkBounds.width/2;
+      y=scrollY+wordmarkBounds.top+wordmarkBounds.height/2;
       width=Math.min(rect.width*2.20,rect.height*2.05,innerHeight*.86);height=width*1.25;
       hold=Math.min(innerHeight*.32,Math.max(96,sceneBounds.height*.28));
     } else if(entry.kind==='footer') {
@@ -265,7 +268,7 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
     const roll=entry.scene==='feature-card'?-12:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
-    return {...entry,anchorY:y,hold,x:rect.left+rect.width/2,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
+    return {...entry,anchorY:y,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
     if(focus<=points[0].start)return {...points[0],y:points[0].anchorY};
