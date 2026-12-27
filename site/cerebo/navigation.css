@@ -393,24 +393,28 @@ footer.bio-compact-footer .bio-footer-container > .bio-footer-rights { margin-to
   .bio-nav { min-height: 60px; }
 }
 
-/* Frosted glass throughout, with a lighter tint over the animated hero. */
-.bio-nav::before {
-  opacity: 1;
-  background: rgba(248, 251, 253, .58);
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border-bottom: 1px solid rgba(255,255,255,.52);
-  box-shadow: 0 4px 18px rgba(31,54,66,.045);
-  transition: background 240ms ease, box-shadow 240ms ease;
+/* Real glass layer: blur the page directly behind the entire fixed header.
+   A light-to-clear gradient and double specular edge match the site's glass cards. */
+.bio-nav {
+  isolation: auto;
+  background: linear-gradient(180deg, rgba(255,255,255,.48) 0%, rgba(247,251,254,.20) 72%, rgba(255,255,255,.32) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88),
+    inset 0 -1px 0 rgba(255,255,255,.82),
+    inset 0 -3px 8px rgba(255,255,255,.29),
+    0 1px 0 rgba(51,88,112,.10),
+    0 8px 24px rgba(29,64,89,.065);
 }
-.bio-nav:not([data-glass='true'])::before {
-  background: rgba(250,252,254,.42);
-  box-shadow: 0 2px 12px rgba(31,54,66,.025);
+.bio-nav::before { content: none; }
+.bio-nav[data-surface='dark'] {
+  background: linear-gradient(180deg, rgba(44,55,64,.57), rgba(23,34,42,.30));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(255,255,255,.20),
+    0 8px 24px rgba(0,0,0,.17);
 }
-.bio-nav[data-surface='dark']::before {
-  background: rgba(20,25,29,.62);
-  border-bottom-color: rgba(255,255,255,.13);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bio-nav::before { transition: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bio-nav { background: rgba(249,252,254,.88); }
+  .bio-nav[data-surface='dark'] { background: rgba(20,25,29,.91); }
 }
