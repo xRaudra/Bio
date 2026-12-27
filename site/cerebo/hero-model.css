@@ -2317,5 +2317,5 @@ body.bio-journey-active .bio-meet-letter-docked .bio-meet-glyph {opacity:0;}
 /* Consistent inner spacing on the combined Explore CEREBO card. */
 .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
   padding:32px 16px 32px 0;
-  gap:16px;
+  gap:8px;
 }
