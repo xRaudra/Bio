@@ -1912,58 +1912,98 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   .bio-home-content .bio-awards-logo {flex-basis:65px;width:65px;height:48px;}
 }
 
-/* Feature composition: a shared model stage with a real foreground glass overlay.
-   The travelling canvas sits at z-index 900 on the body. Only the feature callouts
-   need 901 so glass blurs the right half of the real model rather than hiding behind it. */
+/* Feature composition: overlapping light glass on the model's right half.
+   The shared travelling model remains at z-index 900. Separate the half-plane
+   from the compact callouts so resizing cards cannot move the optical split. */
+.bio-feature-glass-plane,.bio-feature-orbit-connector {display:none;}
 @media (min-width: 901px) {
   .bio-product-features .bio-product-feature-grid {
+    --feature-gap:clamp(22px,3vw,44px);
     grid-template-columns:minmax(0,.91fr) minmax(0,2.09fr);
     grid-template-areas:"principles device";
-    gap:clamp(22px,3vw,44px);
+    gap:var(--feature-gap);
     min-height:clamp(410px,39vw,510px);
   }
-  .bio-product-features .bio-feature-principles {grid-area:principles;}
+  .bio-product-features .bio-feature-principles {grid-area:principles;z-index:1;}
   .bio-product-features .bio-feature-instrument,
   .bio-product-features .bio-product-feature-device {
     grid-area:device;width:90%;justify-self:start;align-self:stretch;
   }
+  .bio-product-features .bio-feature-instrument {container-type:inline-size;overflow:visible;}
   .bio-product-features .bio-product-feature-device {
     min-height:clamp(410px,39vw,510px);height:100%;
   }
-  .bio-product-features .bio-feature-orbit {width:min(94%,510px);}
+  .bio-product-features .bio-feature-orbit {
+    --orbit-radius:min(47cqw,255px);
+    width:min(94%,510px);overflow:visible;
+  }
   .bio-product-features .bio-feature-ticks {width:min(82%,445px);}
+  /* Position each endpoint relative to the actual orbit. Container units
+     derive line lengths from the same instrument width at every breakpoint. */
+  .bio-product-features .bio-feature-orbit-connector {
+    display:block;position:absolute;z-index:2;pointer-events:none;
+    width:6px;height:6px;border-radius:50%;
+    background:#62aabe;box-shadow:0 0 0 3px rgba(88,167,195,.13);
+    transform:translate(-50%,-50%);
+  }
+  .bio-product-features .bio-feature-orbit-connector::before {
+    content:"";position:absolute;right:3px;top:2.5px;height:1px;
+    background:linear-gradient(90deg,rgba(35,105,155,.04),rgba(35,105,155,.38));
+  }
+  .bio-product-features .bio-feature-orbit-connector[data-point="top"] {left:50%;top:0;}
+  .bio-product-features .bio-feature-orbit-connector[data-point="middle"] {left:0;top:50%;}
+  .bio-product-features .bio-feature-orbit-connector[data-point="bottom"] {left:50%;top:100%;}
+  .bio-product-features .bio-feature-orbit-connector:is([data-point="top"],[data-point="bottom"])::before {
+    width:calc(50cqw + var(--feature-gap));
+  }
+  .bio-product-features .bio-feature-orbit-connector[data-point="middle"]::before {
+    width:calc(50cqw - var(--orbit-radius) + var(--feature-gap));
+  }
+  .bio-product-features .bio-feature-principle::before,
+  .bio-product-features .bio-feature-principle::after {display:none;}
+  .bio-product-features .bio-feature-glass-plane {
+    display:block;grid-area:device;width:55%;height:100%;justify-self:end;
+    align-self:center;position:relative;z-index:2;pointer-events:none;
+    border-left:1px solid rgba(255,255,255,.56);
+    border-radius:0 28px 28px 0;
+    background:linear-gradient(90deg,rgba(237,246,250,.12),rgba(237,246,250,.22) 44%,rgba(240,246,249,.035));
+    -webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+  }
+  body.bio-journey-active .bio-product-features .bio-feature-glass-plane {z-index:901;}
   .bio-product-features .bio-feature-callouts {
-    grid-area:device;justify-self:end;align-self:stretch;
-    width:42%;padding-block:clamp(9px,1.5vw,18px);
-    position:relative;z-index:3;box-sizing:border-box;
-    gap:clamp(10px,1.25vw,16px);
+    grid-area:device;justify-self:start;align-self:center;
+    width:min(31%,224px);min-width:170px;margin-left:59%;
+    padding:0;position:relative;z-index:3;box-sizing:border-box;
+    grid-template-rows:repeat(4,auto);align-content:center;
+    gap:clamp(10px,1.2vw,16px);
   }
-  body.bio-journey-active .bio-product-features .bio-feature-callouts {z-index:901;}
-  .bio-product-features .bio-feature-callouts::before {
-    content:"";position:absolute;z-index:-1;pointer-events:none;
-    left:-31%;right:0;top:4%;bottom:4%;
-    border-radius:0 26px 26px 0;
-    border-left:1px solid rgba(255,255,255,.55);
-    background:linear-gradient(90deg,rgba(238,246,250,.12),rgba(235,245,249,.24) 40%,rgba(240,246,249,.05));
-    -webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 82%,transparent 100%);
-    mask-image:linear-gradient(90deg,#000 0%,#000 82%,transparent 100%);
-  }
+  body.bio-journey-active .bio-product-features .bio-feature-callouts {z-index:902;}
   .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {
-    background:linear-gradient(125deg,rgba(255,255,255,.65),rgba(248,252,255,.30)) padding-box,
-      linear-gradient(130deg,rgba(255,255,255,.29),rgba(255,255,255,.08)) border-box;
-    --bio-glass-frame:3px;border-radius:22px;
-    border-color:transparent;outline:1px solid rgba(255,255,255,.72);
-    box-shadow:0 7px 22px rgba(28,68,98,.08),inset 0 0 0 1px rgba(255,255,255,.55);
-    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
-    padding:12px 48px 12px 18px;
+    min-height:clamp(73px,6.1vw,88px);
+    padding:12px 37px 12px 13px;justify-content:center;
+    background:linear-gradient(120deg,rgba(250,253,255,.25),rgba(255,255,255,.76) 90%);
+    border:1px solid rgba(255,255,255,.55);border-radius:21px;
+    outline:none;
+    box-shadow:0 5px 18px rgba(28,68,98,.065),inset 0 1px 1px rgba(255,255,255,.56);
+    -webkit-backdrop-filter:blur(15px) saturate(115%);backdrop-filter:blur(15px) saturate(115%);
   }
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature h3 {
+    margin:0 0 4px;font-size:clamp(14px,1.23vw,17px);line-height:1.24;
+  }
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature p {
+    font-size:12px;line-height:1.35;
+  }
+  .bio-product-features .bio-feature-callouts .bio-feature-marker {
+    top:10px;right:10px;width:23px;height:23px;transform:none;
+    box-shadow:0 0 0 3px rgba(35,105,155,.09),inset 0 1px 2px #ffffff75;
+  }
+  .bio-product-features .bio-feature-callouts .bio-feature-marker::after {inset:7px;}
   .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature:hover {
-    background:linear-gradient(125deg,rgba(255,255,255,.77),rgba(248,252,255,.44)) padding-box,
-      linear-gradient(130deg,rgba(255,255,255,.36),rgba(255,255,255,.12)) border-box;
-    outline-color:rgba(35,105,155,.40);
+    background:linear-gradient(120deg,rgba(250,253,255,.40),rgba(255,255,255,.84) 90%);
+    border-color:rgba(255,255,255,.85);outline:none;
+    box-shadow:0 6px 18px rgba(28,68,98,.10),inset 0 1px 1px rgba(255,255,255,.70);
   }
   .bio-product-features .bio-feature-callouts .bio-product-feature::before {display:none;}
-  .bio-product-features .bio-feature-principle::after {width:clamp(22px,3vw,44px);}
-  .bio-product-features .bio-feature-principle::before {left:calc(100% + clamp(22px,3vw,44px) - 3px);}
 }
