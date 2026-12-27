@@ -239,8 +239,10 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
       hold=Math.min(innerHeight*.30,rect.height*.32);
     } else if(entry.scene==='meet-letter') {
-      width=Math.min(rect.width*1.80,rect.height*1.65,innerHeight*.76);height=width*1.25;
-      hold=Math.min(innerHeight*.32,Math.max(96,entry.section.getBoundingClientRect().height*.28));
+      const sceneBounds=(entry.section.closest('#bio-showcase-slot')||entry.section).getBoundingClientRect();
+      y=scrollY+sceneBounds.top+sceneBounds.height/2;
+      width=Math.min(rect.width*2.20,rect.height*2.05,innerHeight*.86);height=width*1.25;
+      hold=Math.min(innerHeight*.32,Math.max(96,sceneBounds.height*.28));
     } else if(entry.kind==='footer') {
       width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
       y=footer.getBoundingClientRect().top+scrollY;hold=0;
