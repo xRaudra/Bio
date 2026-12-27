@@ -2081,7 +2081,7 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   .bio-product-features .bio-feature-orbit-connector:is([data-point="top"],[data-point="middle"],[data-point="bottom"])::before {
     width:var(--connector-length,0px);
     transform:rotate(var(--connector-angle,0deg));transform-origin:right center;
-    background:linear-gradient(90deg,rgba(35,105,155,.24),rgba(35,105,155,.45));
+    background:linear-gradient(90deg,rgba(35,105,155,0) 0%,rgba(35,105,155,.08) 25%,rgba(35,105,155,.45) 100%);
   }
   .bio-product-features .bio-feature-orbit-connector:not([style*="--connector-x"]) {visibility:hidden;}
 }
