@@ -1045,7 +1045,7 @@ header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications-ti
 }
 .bio-feature-ticks {
   width:87%;background:repeating-conic-gradient(from 180deg,rgba(35,105,155,.25) 0deg 1.1deg, transparent 1.1deg 3.8deg);
-  -webkit-mask:radial-gradient(circle,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);mask:radial-gradient(circle,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);mask:radial-gradient(circle closest-side,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);
   clip-path:inset(0 49% 0 0);opacity:.72;
 }
 .bio-product-features .bio-product-feature-device {
