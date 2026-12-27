@@ -2537,33 +2537,27 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
   gap:var(--bio-space-16,16px);
 }
 
-/* Meet CEREBO: keep the extended fold and center the wordmark vertically. */
-.bio-home-content #bio-showcase-slot {
-  --bio-meet-extra:clamp(192px,24vh,320px);
-  box-sizing:border-box;
-  padding-bottom:0;
-}
+/* Meet CEREBO: retain the original composition and extend the fold below it. */
 .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {
-  height:auto;
-  min-height:calc(100vh + var(--bio-meet-extra));
-  display:grid;
-  grid-template-rows:1fr auto 1fr;
-  align-content:stretch;
-  align-items:center;
-  gap:0;
-  padding-block:48px;
+  height:100vh;
+  min-height:100vh;
 }
-.bio-home-content #bio-showcase-slot .ce-heading {
-  grid-row:1;
-  align-self:center;
-  margin:0;
-}
-.bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap {
-  grid-row:2;
-  align-self:center;
-  min-width:0;
+
+/* Extra scroll space belongs to the showcase, not the following feature section.
+   The inner wordmark and travelling-device anchor keep their earlier position. */
+.bio-home-content #bio-showcase-slot {
+  box-sizing:border-box;
+  padding-bottom:clamp(192px,24vh,320px);
 }
 @media(max-width:767px) {
-  .bio-home-content #bio-showcase-slot {--bio-meet-extra:clamp(96px,16vh,192px);}
-  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {padding-block:32px;}
+  .bio-home-content #bio-showcase-slot {padding-bottom:clamp(96px,16vh,192px);}
+}
+
+/* Horizontal centering only: retain the original wordmark scale and vertical layout. */
+.bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {
+  margin-inline:auto;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap {
+  align-self:center;
+  margin-inline:auto;
 }
