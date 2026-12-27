@@ -2090,3 +2090,11 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   .bio-product-features .bio-feature-principles {gap:16px;}
   .bio-product-features .bio-feature-callouts {gap:16px;}
 }
+
+/* Distinct whitespace between the feature introduction, device and clinical note. */
+.bio-home-content .bio-product-features .bio-scene-heading {margin-bottom:32px;}
+.bio-home-content .bio-product-features .bio-product-feature-note {margin-top:32px;}
+@media(min-width:901px) {
+  .bio-home-content .bio-product-features .bio-scene-heading {margin-bottom:40px;}
+  .bio-home-content .bio-product-features .bio-product-feature-note {margin-top:40px;}
+}
