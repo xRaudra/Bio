@@ -2052,3 +2052,41 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
 @media(max-width:560px) {
   .bio-home-content .bio-product-features .bio-feature-principle h3 {font-size:25px;}
 }
+
+/* Feature-specific 8px spacing rhythm: ample text breathing room, compact
+   enough for a standard laptop viewport without sacrificing legibility. */
+.bio-home-content .bio-product-features .bio-feature-principle h3 {margin-bottom:8px;}
+.bio-home-content .bio-product-features .bio-feature-principle p {line-height:1.55;}
+.bio-product-features .bio-feature-principle-label {margin-top:8px;font-size:12px;}
+@media (min-width:901px) {
+  .bio-home-content > .bio-section.bio-product-features {
+    --feature-scene-height:clamp(360px,calc(100vh - 304px),512px);
+    --feature-scene-height:clamp(360px,calc(100svh - 304px),512px);
+    padding-block:32px 24px;
+  }
+  .bio-product-features .bio-scene-heading {margin-bottom:24px;}
+  .bio-product-features .bio-product-feature-grid {--feature-gap:32px;}
+  .bio-product-features .bio-feature-principles {gap:16px;}
+  .bio-product-features .bio-feature-principle {padding:8px 0;}
+  .bio-home-content .bio-product-features .bio-feature-principle h3 {margin-bottom:8px;}
+  .bio-home-content .bio-product-features .bio-feature-principle p {font-size:14px;line-height:1.55;}
+  .bio-product-features .bio-feature-callouts {gap:16px;}
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {min-height:72px;padding:8px 40px 8px 16px;}
+  .bio-product-features .bio-feature-callouts .bio-feature-marker {top:8px;right:8px;}
+  .bio-product-features .bio-product-feature-note {margin-top:16px;}
+  /* Connector geometry is computed from title text and orbit bounds. */
+  .bio-product-features .bio-feature-orbit-connector:is([data-point="top"],[data-point="middle"],[data-point="bottom"]) {
+    left:var(--connector-x,50%);top:var(--connector-y,50%);
+  }
+  .bio-product-features .bio-feature-orbit-connector:is([data-point="top"],[data-point="middle"],[data-point="bottom"])::before {
+    width:var(--connector-length,0px);
+    transform:rotate(var(--connector-angle,0deg));transform-origin:right center;
+    background:linear-gradient(90deg,rgba(35,105,155,.24),rgba(35,105,155,.45));
+  }
+  .bio-product-features .bio-feature-orbit-connector:not([style*="--connector-x"]) {visibility:hidden;}
+}
+@media (max-width:900px) {
+  .bio-product-features .bio-product-feature-grid {gap:24px;}
+  .bio-product-features .bio-feature-principles {gap:16px;}
+  .bio-product-features .bio-feature-callouts {gap:16px;}
+}
