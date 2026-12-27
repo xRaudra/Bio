@@ -2117,3 +2117,13 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
 @media(max-width:560px) {
   .bio-home-content .bio-product-features .bio-feature-callouts {gap:16px;}
 }
+
+/* Equalize the content-hugging card stack using its widest intrinsic item. */
+@media(min-width:901px) {
+  .bio-home-content .bio-product-features .bio-feature-callouts {grid-template-columns:minmax(0,1fr);justify-items:stretch;}
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {width:100%;max-width:100%;}
+}
+@media(min-width:561px) and (max-width:900px) {
+  .bio-home-content .bio-product-features .bio-feature-callouts {width:fit-content;max-width:100%;justify-items:stretch;justify-self:center;}
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {width:100%;max-width:100%;}
+}
