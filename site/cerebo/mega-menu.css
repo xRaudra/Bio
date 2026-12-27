@@ -6,7 +6,7 @@
 }
 .bio-nav-links .bio-menu-trigger.bio-product { font-weight: 700; color: var(--bio-blue); }
 .bio-nav-links .bio-menu-trigger[aria-expanded='true'] { color: var(--bio-blue); }
-.bio-menu-trigger::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-135deg); position: absolute; top: calc(50% - 1px); right: -12px; opacity: 0; }
+.bio-menu-trigger::after { content: ''; flex: none; box-sizing: border-box; width: 8px; height: 8px; margin-left: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); position: static; opacity: 0; transition: opacity .16s ease, transform .16s ease; }
 .bio-menu-trigger[aria-expanded='true']::after { opacity: 1; }
 .bio-menu-trigger:focus-visible,.bio-mega-item:focus-visible { outline: 2px solid var(--bio-blue); outline-offset: 4px; }
 .bio-mega-menu {
@@ -45,8 +45,8 @@
 @media(width < 768px) {
   .bio-nav-links[data-open='true'] { max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; scrollbar-width: thin; }
   .bio-nav-links .bio-menu-trigger { display: flex; padding: 0 30px 0 10px; min-height: 48px; text-align: left; width:100%; box-sizing: border-box; }
-  .bio-menu-trigger::after { right: 15px; transform: rotate(45deg); opacity: 1; top: calc(50% - 4px); }
-  .bio-menu-trigger[aria-expanded='true']::after { transform: rotate(-135deg); }
+  .bio-menu-trigger::after { position: absolute; right: 15px; transform: rotate(-45deg); opacity: 1; top: calc(50% - 4px); margin-left: 0; }
+  .bio-menu-trigger[aria-expanded='true']::after { transform: translateY(-2px) rotate(45deg); }
   .bio-mega-menu { position: static; width: 100%; display: grid; grid-template-columns: 1fr; padding: 5px; gap: 5px; border-radius: 14px; box-shadow: none; max-height: none; overflow: visible; }
   .bio-mega-preview, .bio-mega-group { display: none !important; }
   .bio-mega-options { padding: 0; }
@@ -62,3 +62,7 @@
 
 @media(width < 768px){body:has(.bio-nav-links[data-open="true"]) .bio-support { visibility: hidden; pointer-events: none; }}
 
+
+/* Preserve safe spacing on portrait tablets with chevrons occupying their own inline space. */
+@media (768px <= width < 900px) { .bio-nav .bio-nav-links { gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .bio-menu-trigger::after { transition: none; } }
