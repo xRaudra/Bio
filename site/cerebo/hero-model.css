@@ -2202,3 +2202,30 @@ body.bio-journey-active .bio-meet-letter-docked .bio-meet-glyph {opacity:0;}
   .bio-home-content .bio-meet-wordmark-section {gap:24px;padding:72px 0 24px;}
   .bio-meet-wordmark {font-size:min(20.3cqw,42vh);}
 }
+
+/* More compact, translucent Explore CEREBO card without changing other glass cards. */
+.bio-about-device-row {
+  grid-template-columns:minmax(0,clamp(120px,10.5vw,136px)) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,20px);
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+  --bio-glass-inner-fill:linear-gradient(145deg,rgba(255,255,255,.74),rgba(248,251,254,.56));
+  --bio-glass-outer-fill:rgba(255,255,255,.16);
+  --bio-glass-inner-shadow:0 6px 18px rgba(28,68,98,.08),inset 0 0 0 2px rgba(255,255,255,.52);
+  --bio-glass-outer-shadow:0 4px 14px rgba(28,68,98,.07);
+  padding:4px;border-width:5px;border-radius:21px;
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {
+  height:clamp(88px,8.1vw,112px);
+}
+@media(max-width:520px) {
+  .bio-about-device-row {grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:10px;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+    border-width:4px;padding:4px;border-radius:18px;
+  }
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {height:88px;}
+}
+@media(max-width:359px) {
+  .bio-about-device-row {grid-template-columns:minmax(0,1fr);}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {max-width:122px;}
+}
