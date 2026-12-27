@@ -201,10 +201,10 @@ export function mountJourney(root, home, showcase) {
   if (!heroAnchor.isConnected) return null;
   const sectionSlots = setupSlots(home);
   const heroMedia = heroAnchor.querySelector('.bio-hero-media');
-  const galleryMedia = showcase.querySelector('.ce-media');
+  const meetLetter = showcase.querySelector('.bio-meet-letter-slot');
   const footerSlot = home.querySelector('.bio-footer-model-slot');
   const footer = document.querySelector('footer.bio-compact-footer');
-  if (!galleryMedia || !footerSlot || !footer) return null;
+  if (!meetLetter || !footerSlot || !footer) return null;
 
   const stage = document.createElement('div');
   stage.className = 'bio-journey-stage';
@@ -216,19 +216,15 @@ export function mountJourney(root, home, showcase) {
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
   const faqLetter=home.querySelector('.bio-faq-letter-slot');
-  const showcasePoster = showcase.querySelector('.ce-poster');
-  const toolbar = showcase.querySelector('.ce-toolbar');
-  const modeLabel = showcase.querySelector('.ce-mode-label');
-  const galleryStatus = showcase.querySelector('.ce-status');
-  let viewer = null, viewerActive = false, selected = '3d';
+  let viewer = null, viewerActive = false;
   let lastYaw = null, lastTransform = '', lastZone = '';
   let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
-  let galleryBounds = null, mediaStoryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null;
+  let mediaStoryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
     ...[...home.querySelectorAll('.bio-section, #cerebo-showcase')].flatMap(section =>
-      section === showcase ? [{slot:galleryMedia,section,yaw:-.16,kind:'showcase'}] :
+      section === showcase ? [{slot:meetLetter,section,yaw:0,side:'inline',kind:'section',scene:'meet-letter',zone:'meet-letter'}] :
       sectionSlots.get(section) || []),
     {slot:footerSlot, section:footer, yaw:.02, kind:'footer'}
   ];
@@ -242,8 +238,9 @@ export function mountJourney(root, home, showcase) {
     if(entry.kind==='hero') {
       width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
       hold=Math.min(innerHeight*.30,rect.height*.32);
-    } else if(entry.kind==='showcase') {
-      width=Math.min(rect.width*.84,rect.height*.8,490);height=width*1.25;
+    } else if(entry.scene==='meet-letter') {
+      width=Math.min(rect.width*1.10,rect.height*.93);height=width*1.25;
+      hold=Math.min(innerHeight*.32,Math.max(96,entry.section.getBoundingClientRect().height*.28));
     } else if(entry.kind==='footer') {
       width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
       y=footer.getBoundingClientRect().top+scrollY;hold=0;
@@ -313,12 +310,11 @@ export function mountJourney(root, home, showcase) {
       p.start=Math.max(minStart,Math.min(p.start,fullCardStart));
       p.end=Math.min(maxEnd,Math.max(p.end,fullCardEnd));
     });
-    const gr=galleryMedia.getBoundingClientRect();
-    galleryBounds={top:gr.top+scrollY,bottom:gr.bottom+scrollY};
     const mediaGrid=home.querySelector('.bio-media-grid')?.getBoundingClientRect();
     mediaStoryBounds=mediaGrid?{top:mediaGrid.top+scrollY,bottom:mediaGrid.bottom+scrollY,left:mediaGrid.left,right:mediaGrid.right}:null;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
+    meetPoint=cachedPoints.find(p=>p.scene==='meet-letter')||null;
     geometryDirty=false;
   }
   function update() {
@@ -344,7 +340,7 @@ export function mountJourney(root, home, showcase) {
   }
   function tick(now) {
     motionFrame=0;
-    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';faqLetter?.classList.remove('bio-faq-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
+    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';faqLetter?.classList.remove('bio-faq-letter-docked');meetLetter.classList.remove('bio-meet-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
     if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
     renderMotion(now);
   }
@@ -373,25 +369,31 @@ export function mountJourney(root, home, showcase) {
     const storyOverlap=mediaStoryBounds&&x+p.width*.38>mediaStoryBounds.left&&x-p.width*.38<mediaStoryBounds.right
       ?Math.max(0,Math.min(absoluteY+p.height*.4,mediaStoryBounds.bottom)-Math.max(absoluteY-p.height*.4,mediaStoryBounds.top)):0;
     stage.style.opacity=String(1-clamp(storyOverlap/Math.max(12,p.height*.18),0,1));
-    const galleryImage=selected!=='3d'&&(target.kind==='showcase'||(galleryBounds&&absoluteY+p.height/2>galleryBounds.top&&absoluteY-p.height/2<galleryBounds.bottom));
-    const interactive=visible&&!galleryImage&&(target.kind==='hero'||target.kind==='showcase')&&!unsettled;
+    const interactive=visible&&target.kind==='hero'&&!unsettled;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
-    stage.style.visibility=visible&&!galleryImage?'visible':'hidden';
+    stage.style.visibility=visible?'visible':'hidden';
     // Keep a readable real letter until the model has actually reached the
     // tiny inline slot; let the letter return as the model moves to the CTA.
     if(faqLetter){
       const rendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);
-      const docked=!!faqPoint&&rendered&&visible&&!galleryImage&&
+      const docked=!!faqPoint&&rendered&&visible&&
         Math.abs(x-faqPoint.x)<Math.max(5,faqPoint.slotWidth*.30)&&
         Math.abs(y-(faqPoint.anchorY-scrollY))<Math.max(5,faqPoint.slotHeight*.26)&&
         p.width<faqPoint.slotWidth*1.55&&p.width>faqPoint.slotWidth*.65;
       faqLetter.classList.toggle('bio-faq-letter-docked',docked);
     }
+    // Dock the single travelling device in the full-width product wordmark.
+    const meetRendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);
+    const meetDocked=!!meetPoint&&meetRendered&&visible&&
+      Math.abs(x-meetPoint.x)<Math.max(8,meetPoint.slotWidth*.20)&&
+      Math.abs(y-(meetPoint.anchorY-scrollY))<Math.max(8,meetPoint.slotHeight*.18)&&
+      Math.abs(p.width-meetPoint.width)<Math.max(12,meetPoint.width*.20);
+    meetLetter.classList.toggle('bio-meet-letter-docked',meetDocked);
     const canvas=host.querySelector('canvas');
     if(canvas)canvas.tabIndex=interactive?0:-1;
-    if(viewer&&viewerActive!==(visible&&!galleryImage)){
-      viewerActive=visible&&!galleryImage;viewer.setActive(viewerActive);
+    if(viewer&&viewerActive!==(visible)){
+      viewerActive=visible;viewer.setActive(viewerActive);
     }
     if(viewer&&(Math.abs(p.yaw-(lastYaw??Infinity))>.0005||target.zone!==lastZone)){
       viewer.setJourneyYaw?.(p.yaw,target.zone!==lastZone);lastYaw=p.yaw;
@@ -403,23 +405,6 @@ export function mountJourney(root, home, showcase) {
   function scheduleFrame(){if(!motionFrame)motionFrame=requestAnimationFrame(tick);}
   function requestUpdate(){geometryDirty=true;scheduleFrame();}
   function requestScroll(){if(innerWidth>=1200)scheduleFrame();}
-  function updateGallery() {
-    const is3D=selected==='3d';
-    showcase.querySelector('.ce-stage').dataset.mode=selected;
-    showcase.querySelector('.ce-stage').dataset.state=is3D?(viewer?'ready':stage.dataset.state):'image';
-    showcase.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===selected)));
-    showcasePoster.hidden=is3D;
-    toolbar.hidden=!is3D||!viewer;
-    modeLabel.textContent=is3D?(viewer?'Interactive 3D':'Product preview'):showcase.querySelector('[data-view="'+selected+'"] span')?.textContent||'Product view';
-    if(!is3D) showcasePoster.src=assets+'CEREBO_v37_'+selected+'.webp';
-    requestUpdate();
-  }
-  showcase.addEventListener('click',event=>{
-    const view=event.target.closest('[data-view]');
-    const control=event.target.closest('[data-action]');
-    if(view && !view.disabled) { selected=view.dataset.view; updateGallery(); }
-    if(control) { viewer?.action(control.dataset.action); }
-  });
   // Reveal the actual Bioscan cards in sequence without hiding information while loading.
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -436,12 +421,11 @@ export function mountJourney(root, home, showcase) {
     });
   }
   poster.addEventListener('load',requestUpdate);
-  updateGallery();
   window.addEventListener('scroll',requestScroll,{passive:true});
   window.addEventListener('resize',requestUpdate,{passive:true});
   window.visualViewport?.addEventListener('resize',requestUpdate,{passive:true});
   const ro=new ResizeObserver(requestUpdate);
-  ro.observe(home); ro.observe(hero); ro.observe(galleryMedia); ro.observe(footer);
+  ro.observe(home); ro.observe(hero); ro.observe(meetLetter); ro.observe(footer);
   for(const infos of sectionSlots.values()) for(const info of infos) ro.observe(info.slot);
   new MutationObserver(()=>{if(!heroAnchor.isConnected||!heroAnchor.parentElement?.getBoundingClientRect().width)placeHero();requestUpdate();}).observe(root,{childList:true,subtree:true});
   document.fonts?.ready.then(requestUpdate);
@@ -458,14 +442,12 @@ export function mountJourney(root, home, showcase) {
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       poster.hidden=true;
-      galleryStatus.textContent='';
       lastYaw=null;lastZone='';
-      updateGallery(); requestUpdate();
+      requestUpdate();
     } catch(error) {
       host.hidden=true;
       stage.dataset.state='fallback';
-      galleryStatus.textContent='Interactive 3D is unavailable; explore the product renders.';
-      updateGallery(); requestUpdate();
+      requestUpdate();
       console.warn('CEREBO journey using product render',error);
     }
   }
