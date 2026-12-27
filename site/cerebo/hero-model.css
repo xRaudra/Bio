@@ -2645,14 +2645,18 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   -webkit-text-fill-color:currentColor;
 }
 
-/* Match the enlarged live device in the static/tablet showcase without moving text. */
-.bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
-  width:240%;
-  height:240%;
-  inset:-70%;
+/* Match the live device's center on static, tablet and mobile views. */
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark {
+  position:relative;
 }
-@media(min-width:768px) {
-  .bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
-    transform:translateY(-148px);
-  }
+.bio-home-content #bio-showcase-slot .bio-meet-letter-slot {
+  position:static;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
+  width:2.376em;
+  height:2.448em;
+  inset:auto;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
 }
