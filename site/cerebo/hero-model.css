@@ -2537,33 +2537,8 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
   gap:var(--bio-space-16,16px);
 }
 
-/* Meet CEREBO is one complete viewport scene, not a constrained content card. */
-.bio-home-content #bio-showcase-slot {
-  width:100%;max-width:none;min-height:100vh;min-height:100svh;
-  min-height:100dvh;margin:0;padding:0;align-items:stretch;
-}
+/* Meet CEREBO: adjust height only; retain the previous design. */
 .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {
-  width:100%;max-width:none;height:100vh;height:100svh;height:100dvh;
-  min-height:100vh;min-height:100svh;min-height:100dvh;
-  margin:0;padding:64px 0;gap:48px;justify-content:center;
-  align-items:stretch;scroll-margin-top:0;box-sizing:border-box;
-}
-.bio-home-content #bio-showcase-slot .ce-heading {margin:0;flex:none;}
-.bio-home-content #bio-showcase-slot .ce-brand {margin-bottom:8px;}
-.bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap {flex:none;}
-.bio-home-content #bio-showcase-slot .bio-meet-wordmark {
-  font-size:min(clamp(42px,20.3cqw,340px),42dvh);
-}
-@media(max-width:767px) {
-  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {padding:48px 0;gap:32px;}
-  .bio-home-content #bio-showcase-slot .bio-meet-wordmark {font-size:min(clamp(32px,20.3cqw,156px),42dvh);}
-}
-@media(max-height:550px) {
-  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {padding:24px 0;gap:24px;}
-  .bio-home-content #bio-showcase-slot .bio-meet-wordmark {font-size:min(20.3cqw,30dvh);}
-}
-/* Exception for very short or enlarged-text viewports: allow content to grow
-   rather than clip the existing copy or the R-shaped device. */
-@media(max-height:360px) {
-  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {height:auto;min-height:100dvh;}
+  height:100vh;
+  min-height:100vh;
 }
