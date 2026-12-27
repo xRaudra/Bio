@@ -2561,3 +2561,40 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
   align-self:center;
   margin-inline:auto;
 }
+
+/* Center the wordmark in the full extended showcase while retaining its
+   original width, typography, heading position and travelling-model anchor. */
+.bio-home-content #bio-showcase-slot {
+  --bio-meet-extra:clamp(192px,24vh,320px);
+  padding-bottom:var(--bio-meet-extra);
+}
+.bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {
+  position:relative;
+  container-type:inline-size;
+}
+/* Reserve the previous in-flow wordmark height so the heading does not shift. */
+.bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section::after {
+  content:"";
+  flex:none;
+  height:calc(clamp(42px,20.3cqw,340px) * 1.02);
+}
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap {
+  position:absolute;
+  inset-inline:0;
+  top:calc(50% + var(--bio-meet-extra) / 2);
+  width:100%;
+  transform:translateY(-50%);
+}
+@media(max-width:767px) {
+  .bio-home-content #bio-showcase-slot {--bio-meet-extra:clamp(96px,16vh,192px);}
+}
+@media(max-width:560px) {
+  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section::after {
+    height:calc(clamp(32px,20.3cqw,120px) * 1.02);
+  }
+}
+@media(max-height:550px) and (orientation:landscape) {
+  .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section::after {
+    height:calc(min(20.3cqw,42vh) * 1.02);
+  }
+}
