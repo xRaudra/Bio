@@ -2007,3 +2007,6 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   }
   .bio-product-features .bio-feature-callouts .bio-product-feature::before {display:none;}
 }
+
+/* Enlarged product-features fallback at desktop/tablet widths; phone layout is unchanged. */
+@media (min-width:901px) { .bio-product-features .bio-product-feature-device .bio-scene-poster {transform:scale(1.1);transform-origin:center;} }
