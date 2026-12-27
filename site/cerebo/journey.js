@@ -67,12 +67,55 @@ function markActiveFeature(section) {
   update();
 }
 
+/* Recalculate the three feature connectors from the rendered title text to
+   the visible left semicircle, keeping exactly one 8px gap beside each title. */
+function alignProductFeatureConnectors(section) {
+  if(!section || section.dataset.featureConnectorsBound==='true')return;
+  const orbit=section.querySelector('.bio-feature-orbit');
+  const titles=[...section.querySelectorAll('.bio-feature-principle h3')];
+  const dots=[...section.querySelectorAll('.bio-feature-orbit-connector')];
+  if(!orbit||titles.length!==3||dots.length!==3)return;
+  section.dataset.featureConnectorsBound='true';
+  let pending=0;
+  function update(){
+    pending=0;
+    if(!matchMedia('(min-width:901px)').matches)return;
+    const bounds=orbit.getBoundingClientRect();
+    const radius=Math.min(bounds.width,bounds.height)/2;
+    if(radius<1)return;
+    const cx=bounds.left+bounds.width/2,cy=bounds.top+bounds.height/2;
+    titles.forEach((title,i)=>{
+      const range=document.createRange();range.selectNodeContents(title);
+      const text=range.getBoundingClientRect();
+      const sx=text.right+8,sy=(text.top+text.bottom)/2;
+      const ey=Math.max(cy-radius+.5,Math.min(cy+radius-.5,sy));
+      const ex=cx-Math.sqrt(Math.max(0,radius*radius-(ey-cy)*(ey-cy)));
+      const dx=ex-sx,dy=ey-sy;
+      const dot=dots[i];
+      dot.style.setProperty('--connector-x',(ex-bounds.left-orbit.clientLeft)+'px');
+      dot.style.setProperty('--connector-y',(ey-bounds.top-orbit.clientTop)+'px');
+      dot.style.setProperty('--connector-length',(dx>0?Math.hypot(dx,dy):0)+'px');
+      dot.style.setProperty('--connector-angle',Math.atan2(dy,Math.max(0.01,dx))*180/Math.PI+'deg');
+    });
+  }
+  function schedule(){if(!pending)pending=requestAnimationFrame(update);}
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(schedule);
+    observer.observe(orbit);observer.observe(section);
+    titles.forEach(title=>observer.observe(title));
+  }
+  window.addEventListener('resize',schedule,{passive:true});
+  if(document.fonts?.ready)document.fonts.ready.then(schedule);
+  schedule();
+}
+
 function prepareScenes(home) {
   const result=new Map();
   const about=home.querySelector('#bioscan-introduction');
   const aboutSlot=about?.querySelector('.bio-about-device');
   if(aboutSlot)result.set(about,[{slot:aboutSlot,section:about,yaw:.35,side:'left',kind:'section',scene:'about'}]);
   const productFeatures=home.querySelector('#cerebo-features');
+  alignProductFeatureConnectors(productFeatures);
   const featuresSlot=productFeatures?.querySelector('.bio-product-feature-device');
   if(featuresSlot)result.set(productFeatures,[{slot:featuresSlot,section:productFeatures,yaw:.18,side:'center',kind:'section',scene:'product-features',zone:'product-features'}]);
   const tech=home.querySelector('#technology-research');
