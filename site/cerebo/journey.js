@@ -239,7 +239,7 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
       hold=Math.min(innerHeight*.30,rect.height*.32);
     } else if(entry.scene==='meet-letter') {
-      width=Math.min(rect.width*1.10,rect.height*.93);height=width*1.25;
+      width=Math.min(rect.width*1.80,rect.height*1.65,innerHeight*.76);height=width*1.25;
       hold=Math.min(innerHeight*.32,Math.max(96,entry.section.getBoundingClientRect().height*.28));
     } else if(entry.kind==='footer') {
       width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
