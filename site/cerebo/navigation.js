@@ -7,7 +7,7 @@ export function mountNavigation() {
   const menu = nav.querySelector('.bio-menu-toggle');
   const links = nav.querySelector('.bio-nav-links');
   links.querySelectorAll(':scope > li > a, :scope > li > button').forEach(applyRollingText);
-  const compact = matchMedia('(max-width: 1240px)');
+  const compact = matchMedia('(width < 768px)');
   const mega = mountMegaMenu(nav, links, compact);
   nav.querySelector('.bio-nav-book-cta')?.addEventListener('pointerenter', () => { if (!compact.matches) mega.close(); });
   function setOpen(open) {
