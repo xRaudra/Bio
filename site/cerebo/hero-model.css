@@ -1911,3 +1911,59 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
 @media(max-width:767px) {
   .bio-home-content .bio-awards-logo {flex-basis:65px;width:65px;height:48px;}
 }
+
+/* Feature composition: a shared model stage with a real foreground glass overlay.
+   The travelling canvas sits at z-index 900 on the body. Only the feature callouts
+   need 901 so glass blurs the right half of the real model rather than hiding behind it. */
+@media (min-width: 901px) {
+  .bio-product-features .bio-product-feature-grid {
+    grid-template-columns:minmax(0,.91fr) minmax(0,2.09fr);
+    grid-template-areas:"principles device";
+    gap:clamp(22px,3vw,44px);
+    min-height:clamp(410px,39vw,510px);
+  }
+  .bio-product-features .bio-feature-principles {grid-area:principles;}
+  .bio-product-features .bio-feature-instrument,
+  .bio-product-features .bio-product-feature-device {
+    grid-area:device;width:90%;justify-self:start;align-self:stretch;
+  }
+  .bio-product-features .bio-product-feature-device {
+    min-height:clamp(410px,39vw,510px);height:100%;
+  }
+  .bio-product-features .bio-feature-orbit {width:min(94%,510px);}
+  .bio-product-features .bio-feature-ticks {width:min(82%,445px);}
+  .bio-product-features .bio-feature-callouts {
+    grid-area:device;justify-self:end;align-self:stretch;
+    width:42%;padding-block:clamp(9px,1.5vw,18px);
+    position:relative;z-index:3;box-sizing:border-box;
+    gap:clamp(10px,1.25vw,16px);
+  }
+  body.bio-journey-active .bio-product-features .bio-feature-callouts {z-index:901;}
+  .bio-product-features .bio-feature-callouts::before {
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    left:-31%;right:0;top:4%;bottom:4%;
+    border-radius:0 26px 26px 0;
+    border-left:1px solid rgba(255,255,255,.55);
+    background:linear-gradient(90deg,rgba(238,246,250,.12),rgba(235,245,249,.24) 40%,rgba(240,246,249,.05));
+    -webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 82%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 82%,transparent 100%);
+  }
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {
+    background:linear-gradient(125deg,rgba(255,255,255,.65),rgba(248,252,255,.30)) padding-box,
+      linear-gradient(130deg,rgba(255,255,255,.29),rgba(255,255,255,.08)) border-box;
+    --bio-glass-frame:3px;border-radius:22px;
+    border-color:transparent;outline:1px solid rgba(255,255,255,.72);
+    box-shadow:0 7px 22px rgba(28,68,98,.08),inset 0 0 0 1px rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+    padding:12px 48px 12px 18px;
+  }
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature:hover {
+    background:linear-gradient(125deg,rgba(255,255,255,.77),rgba(248,252,255,.44)) padding-box,
+      linear-gradient(130deg,rgba(255,255,255,.36),rgba(255,255,255,.12)) border-box;
+    outline-color:rgba(35,105,155,.40);
+  }
+  .bio-product-features .bio-feature-callouts .bio-product-feature::before {display:none;}
+  .bio-product-features .bio-feature-principle::after {width:clamp(22px,3vw,44px);}
+  .bio-product-features .bio-feature-principle::before {left:calc(100% + clamp(22px,3vw,44px) - 3px);}
+}
