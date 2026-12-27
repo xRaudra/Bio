@@ -2644,3 +2644,15 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   color:rgba(35,105,155,.25);
   -webkit-text-fill-color:currentColor;
 }
+
+/* Match the enlarged live device in the static/tablet showcase without moving text. */
+.bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
+  width:240%;
+  height:240%;
+  inset:-70%;
+}
+@media(min-width:768px) {
+  .bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
+    transform:translateY(-148px);
+  }
+}
