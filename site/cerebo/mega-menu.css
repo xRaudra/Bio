@@ -6,7 +6,7 @@
 }
 .bio-nav-links .bio-menu-trigger.bio-product { font-weight: 700; color: var(--bio-blue); }
 .bio-nav-links .bio-menu-trigger[aria-expanded='true'] { color: var(--bio-blue); }
-.bio-menu-trigger::after { content: ''; flex: none; box-sizing: border-box; width: 6px; height: 6px; margin-left: 8px; border-right: 1.25px solid currentColor; border-bottom: 1.25px solid currentColor; transform: translateY(-1.5px) rotate(45deg); position: static; opacity: 0; transition: opacity .16s ease, transform .16s ease; }
+.bio-menu-trigger::after { content: ''; flex: none; box-sizing: border-box; width: 6px; height: 6px; margin-left: 8px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; transform: translateY(-1.5px) rotate(45deg); position: static; opacity: 0; transition: opacity .16s ease, transform .16s ease; }
 .bio-menu-trigger[aria-expanded='true']::after { opacity: 1; }
 .bio-menu-trigger:focus-visible,.bio-mega-item:focus-visible { outline: 2px solid var(--bio-blue); outline-offset: 4px; }
 .bio-mega-menu {
