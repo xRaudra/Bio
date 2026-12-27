@@ -2537,8 +2537,18 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
   gap:var(--bio-space-16,16px);
 }
 
-/* Meet CEREBO: adjust height only; retain the previous design. */
+/* Meet CEREBO: retain the original composition and extend the fold below it. */
 .bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section {
   height:100vh;
   min-height:100vh;
+}
+
+/* Extra scroll space belongs to the showcase, not the following feature section.
+   The inner wordmark and travelling-device anchor keep their earlier position. */
+.bio-home-content #bio-showcase-slot {
+  box-sizing:border-box;
+  padding-bottom:clamp(192px,24vh,320px);
+}
+@media(max-width:767px) {
+  .bio-home-content #bio-showcase-slot {padding-bottom:clamp(96px,16vh,192px);}
 }
