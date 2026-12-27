@@ -1004,51 +1004,115 @@ header[data-framer-name="Hero"] .bio-certification-groups .bio-certifications-ti
   .bio-home-content .bio-awards-section[data-loop="true"] .bio-awards-marquee {overflow-x:auto;overflow-y:hidden;}
 }
 
-/* Product features: one shared 3D journey anchor, framed by four glass cards. */
+/* CEREBO feature instrument: one shared 3D anchor, three principles and four compact callouts. */
 .bio-product-features .bio-section-copy {max-width:760px;}
 .bio-product-features .bio-product-feature-grid {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);
-  grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);
-  align-items:stretch;position:relative;min-width:0;
+  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.48fr) minmax(0,.88fr);
+  grid-template-areas:"principles device callouts";
+  align-items:stretch;gap:clamp(18px,2.5vw,38px);position:relative;min-width:0;
 }
-.bio-product-features .bio-product-feature {
-  min-height:clamp(158px,17vw,202px);
-  padding:clamp(18px,2.1vw,30px);justify-content:center;
+.bio-feature-principles {
+  grid-area:principles;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));
+  align-items:center;gap:clamp(16px,2vw,24px);position:relative;min-width:0;
 }
-.bio-product-features .bio-product-feature h3 {
-  margin:0 0 10px;font-size:clamp(19px,1.65vw,24px);line-height:1.25;
+.bio-feature-principle {position:relative;min-width:0;padding:6px 0;}
+.bio-home-content .bio-product-features .bio-feature-principle h3 {
+  font-size:clamp(30px,3.45vw,49px);line-height:1.04;letter-spacing:-.045em;
+  font-weight:600;margin:0 0 9px;color:#16252e;
 }
-.bio-product-features .bio-product-feature p {margin:0;font-size:15px;line-height:1.6;}
-.bio-product-feature[data-feature="optical"] {grid-column:1;grid-row:1;}
-.bio-product-feature[data-feature="analysis"] {grid-column:3;grid-row:1;}
-.bio-product-feature[data-feature="portable"] {grid-column:1;grid-row:2;}
-.bio-product-feature[data-feature="display"] {grid-column:3;grid-row:2;}
+.bio-home-content .bio-product-features .bio-feature-principle p {
+  margin:0;color:#64727e;font-size:clamp(14px,1.16vw,16px);line-height:1.6;max-width:30ch;
+}
+.bio-feature-principle-label {
+  display:inline-block;margin-top:12px;font-size:12px;line-height:1.4;
+  font-weight:500;color:#23699b;
+}
+.bio-feature-instrument {
+  grid-area:device;position:relative;min-width:0;align-self:stretch;
+  pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 51% 51%,rgba(180,220,236,.37),rgba(215,234,244,.14) 51%,transparent 73%);
+}
+.bio-feature-orbit,.bio-feature-ticks {
+  display:block;position:absolute;top:50%;left:50%;width:100%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;
+}
+.bio-feature-orbit {
+  border:1px dashed rgba(35,105,155,.24);
+  box-shadow:inset 0 0 0 19px rgba(255,255,255,.14);
+}
+.bio-feature-orbit::after {
+  content:"";position:absolute;inset:9%;border:1px solid rgba(56,141,175,.19);border-radius:50%;
+}
+.bio-feature-ticks {
+  width:87%;background:repeating-conic-gradient(from 180deg,rgba(35,105,155,.25) 0deg 1.1deg, transparent 1.1deg 3.8deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);mask:radial-gradient(circle,transparent 0 78%,#000 78.5% 89%,transparent 89.5%);
+  clip-path:inset(0 49% 0 0);opacity:.72;
+}
 .bio-product-features .bio-product-feature-device {
-  grid-column:2;grid-row:1/3;width:100%;align-self:stretch;
-  min-height:clamp(348px,36vw,460px);
-  background:radial-gradient(ellipse at 50% 48%,rgba(188,227,241,.56),rgba(218,239,246,.2) 48%,transparent 72%);
-  border-radius:40%;
+  grid-area:device;position:relative;z-index:1;width:100%;align-self:stretch;
+  min-height:clamp(360px,38vw,480px);height:100%;background:transparent;border-radius:0;
 }
-.bio-product-features .bio-product-feature-device .bio-scene-poster {inset:0;width:100%;height:100%;}
-.bio-product-feature-note {
-  margin:24px 0 0;text-align:center;color:#596b79;
-  font-size:12px;line-height:1.5;
+.bio-product-features .bio-product-feature-device .bio-scene-poster {inset:0;width:100%;height:100%;object-fit:contain;}
+.bio-feature-callouts {
+  grid-area:callouts;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));
+  align-content:stretch;gap:clamp(10px,1.25vw,16px);position:relative;min-width:0;
+}
+.bio-home-content .bio-product-features .bio-product-feature {
+  position:relative;justify-content:center;min-height:0;
+  padding:12px 40px 12px 17px;--bio-glass-frame:5px;
+  border-radius:22px;transition:box-shadow .2s ease,outline-color .2s ease;
+}
+.bio-home-content .bio-product-features .bio-product-feature h3 {
+  margin:0 0 4px;font-size:clamp(16px,1.4vw,19px);line-height:1.25;letter-spacing:-.025em;
+}
+.bio-home-content .bio-product-features .bio-product-feature p {margin:0;font-size:13px;line-height:1.4;}
+.bio-feature-marker {
+  position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  width:25px;height:25px;border-radius:50%;background:linear-gradient(145deg,#4badd0,#23699b);
+  box-shadow:0 0 0 4px rgba(35,105,155,.10),inset 0 1px 2px #ffffff80;
+}
+.bio-feature-marker::after {content:"";position:absolute;inset:8px;border:1px solid #fff;border-radius:50%;}
+.bio-home-content .bio-product-features .bio-product-feature:hover {
+  outline-color:rgba(35,105,155,.5);
+  box-shadow:var(--bio-glass-inner-shadow),0 8px 26px rgba(35,105,155,.13);
+}
+.bio-product-feature-note {margin:24px 0 0;text-align:center;color:#596b79;font-size:12px;line-height:1.5;}
+@media(min-width:901px) {
+  .bio-feature-principle::after,.bio-feature-callouts .bio-product-feature::before {
+    content:"";height:1px;position:absolute;top:50%;pointer-events:none;
+    width:clamp(18px,2.5vw,38px);
+  }
+  .bio-feature-principle::after {left:100%;background:linear-gradient(90deg,rgba(35,105,155,.12),rgba(35,105,155,.42));}
+  .bio-feature-principle::before {
+    content:"";width:6px;height:6px;position:absolute;top:calc(50% - 2.5px);
+    left:calc(100% + clamp(18px,2.5vw,38px) - 3px);background:#58a7c3;border-radius:50%;
+    box-shadow:0 0 0 4px #58a7c31a;
+  }
+  .bio-feature-callouts .bio-product-feature::before {right:100%;background:linear-gradient(90deg,rgba(35,105,155,.36),rgba(35,105,155,.1));}
 }
 @media(max-width:900px) {
-  .bio-product-features .bio-product-feature-grid {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;}
-  .bio-product-features .bio-product-feature-device {grid-column:1/-1;grid-row:1;min-height:300px;height:clamp(300px,52vw,400px);width:min(100%,420px);justify-self:center;}
-  .bio-product-feature[data-feature="optical"] {grid-column:1;grid-row:2;}
-  .bio-product-feature[data-feature="analysis"] {grid-column:2;grid-row:2;}
-  .bio-product-feature[data-feature="portable"] {grid-column:1;grid-row:3;}
-  .bio-product-feature[data-feature="display"] {grid-column:2;grid-row:3;}
-  .bio-product-features .bio-product-feature {min-height:145px;}
+  .bio-product-features .bio-product-feature-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"device device" "principles callouts";gap:24px;}
+  .bio-feature-instrument,.bio-product-features .bio-product-feature-device {width:min(100%,440px);justify-self:center;}
+  .bio-product-features .bio-product-feature-device {height:clamp(300px,52vw,400px);min-height:0;}
+  .bio-feature-principles {gap:14px;}
+  .bio-feature-callouts {gap:10px;}
 }
-@media(max-width:480px) {
-  .bio-product-features .bio-product-feature-grid {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;}
-  .bio-product-features .bio-product-feature-device {height:285px;min-height:285px;grid-row:1;}
-  .bio-product-features .bio-product-feature {grid-column:1;grid-row:auto;min-height:0;padding:18px;}
+@media(max-width:560px) {
+  .bio-product-features .bio-product-feature-grid {grid-template-columns:minmax(0,1fr);grid-template-areas:"device" "principles" "callouts";gap:20px;}
+  .bio-feature-instrument,.bio-product-features .bio-product-feature-device {width:min(100%,320px);}
+  .bio-product-features .bio-product-feature-device {height:clamp(245px,75vw,300px);}
+  .bio-feature-principles {grid-template-rows:none;gap:15px;}
+  .bio-feature-principle {padding:0 0 14px;border-bottom:1px solid rgba(35,105,155,.12);}
+  .bio-home-content .bio-product-features .bio-feature-principle h3 {font-size:30px;}
+  .bio-home-content .bio-product-features .bio-feature-principle p {max-width:none;}
+  .bio-feature-principle-label {margin-top:8px;}
+  .bio-feature-callouts {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;}
+  .bio-home-content .bio-product-features .bio-product-feature {padding:13px 10px;min-height:94px;}
+  .bio-feature-marker {display:none;}
   .bio-product-feature-note {text-align:left;margin-top:18px;}
 }
+@media(prefers-reduced-motion:reduce) {.bio-home-content .bio-product-features .bio-product-feature {transition:none;}}
+
 
 /* Canonical glass system: copied from the actual enquiry form's outer Framer
    shell and inner .bio-enquiry-shell, not a separately invented card gradient. */
