@@ -2530,3 +2530,9 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
   footer.bio-compact-footer {padding-top:var(--bio-space-32)!important;padding-inline:var(--bio-space-16);--bio-footer-gap:var(--bio-space-8);}
   footer.bio-compact-footer .bio-footer-layout {column-gap:var(--bio-space-16)!important;row-gap:var(--bio-space-24)!important;}
 }
+
+/* Equal gallery spacing: preview-to-thumbnails and thumbnail-to-thumbnail. */
+.bio-home-content .bio-about-with-gallery .bio-about-gallery,
+.bio-home-content .bio-about-gallery-thumbs {
+  gap:var(--bio-space-16,16px);
+}
