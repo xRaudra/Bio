@@ -2606,3 +2606,24 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
     top:calc(50% + var(--bio-meet-extra) / 2 + 96px);
   }
 }
+
+/* Meet CEREBO: keep the complete wordmark behind the oversized floating device. */
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark {
+  color:rgba(22,28,38,.24);
+}
+body .bio-home-content #bio-showcase-slot .bio-meet-glyph,
+body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-docked .bio-meet-glyph {
+  opacity:1;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-letter-poster {
+  width:200%;
+  height:200%;
+  inset:-50%;
+  z-index:2;
+  max-width:none;
+  filter:drop-shadow(0 12px 15px rgba(23,44,58,.17));
+}
+.bio-journey-stage[data-zone="meet-letter"] .bio-journey-poster,
+.bio-journey-stage[data-zone="meet-letter"] .bio-journey-canvas {
+  filter:drop-shadow(0 18px 22px rgba(23,44,58,.18));
+}
