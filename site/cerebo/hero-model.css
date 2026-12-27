@@ -2229,3 +2229,12 @@ body.bio-journey-active .bio-meet-letter-docked .bio-meet-glyph {opacity:0;}
   .bio-about-device-row {grid-template-columns:minmax(0,1fr);}
   .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {max-width:122px;}
 }
+
+/* Match both sides of the Explore CEREBO row; text stays vertically centered. */
+@media(min-width:360px) {
+  .bio-about-with-gallery .bio-about-device-row {align-items:stretch;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {align-self:stretch;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-note {
+    align-self:stretch;display:flex;align-items:center;box-sizing:border-box;
+  }
+}
