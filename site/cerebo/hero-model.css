@@ -2010,3 +2010,45 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
 
 /* Enlarged product-features fallback at desktop/tablet widths; phone layout is unchanged. */
 @media (min-width:901px) { .bio-product-features .bio-product-feature-device .bio-scene-poster {transform:scale(1.1);transform-origin:center;} }
+
+/* Fit the CEREBO features showcase within a typical desktop viewport, keeping
+   the section's main heading and introduction at their original typography. */
+.bio-home-content .bio-product-features .bio-feature-principle h3 {
+  font-size:clamp(25px,2.5vw,35px);line-height:1.08;margin-bottom:7px;
+}
+.bio-home-content .bio-product-features .bio-feature-principle p {
+  font-size:14px;line-height:1.5;
+}
+.bio-product-features .bio-feature-principle-label {font-size:11.5px;margin-top:8px;line-height:1.4;}
+@media (min-width:901px) {
+  .bio-home-content > .bio-section.bio-product-features {
+    --feature-scene-height:clamp(300px,calc(100vh - 315px),510px);
+    --feature-scene-height:clamp(300px,calc(100svh - 315px),510px);
+    padding-block:clamp(18px,3.2vh,29px) clamp(16px,2.6vh,24px);
+  }
+  .bio-product-features .bio-scene-heading {margin-bottom:clamp(12px,2.2vh,20px);}
+  .bio-product-features .bio-product-feature-grid {min-height:var(--feature-scene-height);}
+  .bio-product-features .bio-product-feature-device {min-height:var(--feature-scene-height);}
+  .bio-product-features .bio-feature-principles {gap:clamp(8px,1.4vh,15px);}
+  .bio-product-features .bio-feature-principle {padding:2px 0;}
+  .bio-home-content .bio-product-features .bio-feature-principle h3 {
+    font-size:clamp(25px,4.1vh,35px);line-height:1.08;margin-bottom:6px;
+  }
+  .bio-home-content .bio-product-features .bio-feature-principle p {
+    font-size:clamp(13px,1.85vh,14px);line-height:1.46;
+  }
+  .bio-product-features .bio-feature-orbit {
+    --orbit-radius:min(47cqw,calc(var(--feature-scene-height) / 2));
+    width:min(94%,var(--feature-scene-height));
+  }
+  .bio-product-features .bio-feature-ticks {width:min(82%,calc(var(--feature-scene-height) * .87));}
+  .bio-product-features .bio-feature-callouts {gap:clamp(8px,1.2vh,12px);}
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {
+    min-height:clamp(59px,9.5vh,83px);
+    padding-block:9px;
+  }
+  .bio-product-features .bio-product-feature-note {margin-top:12px;}
+}
+@media(max-width:560px) {
+  .bio-home-content .bio-product-features .bio-feature-principle h3 {font-size:25px;}
+}
