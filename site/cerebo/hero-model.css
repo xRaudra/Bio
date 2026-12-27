@@ -2266,3 +2266,37 @@ body.bio-journey-active .bio-meet-letter-docked .bio-meet-glyph {opacity:0;}
   .bio-about-with-gallery .bio-about-model-content {width:116px;justify-self:center;}
   .bio-about-with-gallery .bio-about-device-row .bio-about-note {grid-column:1;grid-row:2;text-align:left;}
 }
+
+/* Product visual on the left; the clinical note and brand CTA form one text group. */
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+  grid-template-columns:minmax(0,clamp(136px,12vw,164px)) minmax(0,1fr);
+  padding:8px 16px 8px 8px;gap:clamp(12px,1.6vw,20px);
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {
+  height:clamp(120px,11vw,156px);width:100%;
+}
+.bio-about-with-gallery .bio-about-model-copy {
+  min-width:0;grid-column:2;grid-row:1;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;gap:8px;
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-copy .bio-about-note {
+  font-size:clamp(13px,1.15vw,16px);line-height:1.55;font-weight:400;
+  color:#304b5d;text-align:left;margin:0;
+}
+.bio-about-with-gallery .bio-about-device-row .bio-about-model-copy .bio-about-link {
+  justify-content:flex-start;text-align:left;align-self:flex-start;
+  color:#23699b;font-size:clamp(12px,1.05vw,14px);font-weight:600;
+  line-height:1.4;min-height:28px;padding:0;margin:0;gap:6px;
+}
+@media(max-width:520px) {
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {
+    grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:10px;padding:8px;
+  }
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card .bio-about-device {height:116px;}
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-copy .bio-about-note {font-size:12px;}
+}
+@media(max-width:359px) {
+  .bio-about-with-gallery .bio-about-device-row .bio-about-model-card {grid-template-columns:minmax(0,1fr);padding:12px;gap:12px;}
+  .bio-about-with-gallery .bio-about-model-content {width:136px;}
+  .bio-about-with-gallery .bio-about-model-copy {grid-column:1;grid-row:2;}
+}
