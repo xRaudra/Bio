@@ -2099,6 +2099,21 @@ body:has(.bio-enquiry-dialog[open]) {overflow:hidden;}
   .bio-home-content .bio-product-features .bio-product-feature-note {margin-top:40px;}
 }
 
-/* Additional whitespace between the four floating feature cards. */
-.bio-home-content .bio-product-features .bio-feature-callouts {gap:24px;}
-@media(max-width:560px) {.bio-home-content .bio-product-features .bio-feature-callouts {gap:16px;}}
+/* Floating feature cards: 32px spacing and intrinsic, content-hugging widths. */
+.bio-home-content .bio-product-features .bio-feature-callouts {gap:32px;}
+@media(min-width:901px) {
+  .bio-home-content .bio-product-features .bio-feature-callouts {
+    justify-items:start; width:max-content; min-width:0; max-width:41%;
+  }
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {
+    width:max-content;max-width:100%;min-width:0;box-sizing:border-box;
+    padding-inline:16px 40px;
+  }
+}
+@media(min-width:561px) and (max-width:900px) {
+  .bio-home-content .bio-product-features .bio-feature-callouts {justify-items:start;}
+  .bio-home-content .bio-product-features .bio-feature-callouts .bio-product-feature {width:fit-content;max-width:100%;box-sizing:border-box;}
+}
+@media(max-width:560px) {
+  .bio-home-content .bio-product-features .bio-feature-callouts {gap:16px;}
+}
