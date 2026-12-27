@@ -247,6 +247,12 @@ export function mountJourney(root, home, showcase) {
     } else if(entry.scene==='faq-letter') {
       width=Math.min(rect.width*.96,rect.height*.78);height=width*1.25;
       hold=Math.min(innerHeight*.34,Math.max(100,entry.section.getBoundingClientRect().height*.30));
+    } else if(entry.scene==='about') {
+      // The transparent shared viewer fits its mesh at .68 of its canvas.
+      // Size the canvas so the rendered device matches the copy-defined anchor.
+      const meshFit=.68;
+      width=Math.min(rect.width,rect.height*.8)/meshFit;
+      height=width*1.25;
     } else if(entry.scene==='product-features') {
       // Slightly enlarge only this showcase, preserving the shared anchor and glass alignment.
       width=Math.min(rect.width,520,rect.height*.88);height=width*1.25;
