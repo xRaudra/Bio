@@ -2598,3 +2598,11 @@ footer.bio-compact-footer .bio-footer-socials {gap:var(--bio-space-8);}
     height:calc(min(20.3cqw,42vh) * 1.02);
   }
 }
+
+/* Desktop optical alignment: balance the visible wordmark within the fold
+   by moving it one 96px increment down without changing its dimensions. */
+@media(min-width:768px) {
+  .bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap {
+    top:calc(50% + var(--bio-meet-extra) / 2 + 96px);
+  }
+}
