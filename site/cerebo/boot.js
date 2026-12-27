@@ -1,7 +1,7 @@
 import { mountHeroModel } from './hero-model.js?v=mobile-awards-33';
 import { mountContactPreviews } from './contact-preview.js?v=mobile-awards-33';
 import { mountBranding } from './branding.js';
-import { mountNavigation } from './navigation.js?v=nav-centered-54';
+import { mountNavigation } from './navigation.js?v=nav-scroll-glass-55';
 import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=meet-wordmark-52';
 const assets = '/cerebo/assets/';
 const views = [
