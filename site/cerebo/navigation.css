@@ -356,7 +356,7 @@ footer.bio-compact-footer .bio-footer-container > .bio-footer-rights { margin-to
 .bio-nav[data-hidden='true'] { transform: translateY(-100%); opacity: 0; visibility: hidden; }
 .bio-nav .bio-home img { width: 112px; }
 @media (min-width: 768px) {
-  .bio-nav .bio-nav-links { gap: 32px; }
+  .bio-nav .bio-nav-links { gap: 48px; }
   .bio-nav .bio-nav-links > li > .bio-menu-trigger { min-height: 40px; font-size: 14px; }
   .bio-nav > .bio-nav-book-cta { min-height: 34px; padding: 0 14px; font-size: 13px; }
 }
