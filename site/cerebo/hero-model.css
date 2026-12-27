@@ -2628,15 +2628,19 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   filter:drop-shadow(0 18px 22px rgba(23,44,58,.18));
 }
 
-/* Brand-blue letters fade softly downward; the foreground device remains opaque. */
-.bio-home-content #bio-showcase-slot .bio-meet-wordmark > span:not(.bio-meet-letter-slot),
+/* Keep the faded brand-blue glyphs fully visible, including the registered mark.
+   Use translucent ink rather than a text-clipped gradient. */
+.bio-home-content #bio-showcase-slot,
+.bio-home-content #bio-showcase-slot > .bio-meet-wordmark-section,
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark-wrap,
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark,
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark > span,
 .bio-home-content #bio-showcase-slot .bio-meet-glyph {
-  background:linear-gradient(180deg,rgba(35,105,155,.34) 0%,rgba(35,105,155,.15) 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
+  overflow:visible;
 }
+.bio-home-content #bio-showcase-slot .bio-meet-wordmark,
+.bio-home-content #bio-showcase-slot .bio-meet-glyph,
 .bio-home-content #bio-showcase-slot .bio-meet-last sup {
-  color:rgba(35,105,155,.26);
+  color:rgba(35,105,155,.25);
   -webkit-text-fill-color:currentColor;
 }
