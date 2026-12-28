@@ -2736,9 +2736,9 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
 .bio-rotate-cue-front {z-index:2;}
 .bio-rotate-cue svg {display:block;width:100%;height:100%;overflow:visible;}
 .bio-rotate-cue path {
-  fill:none;stroke:currentColor;stroke-width:1.45;
+  fill:none;stroke:currentColor;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:1;stroke-dashoffset:1;opacity:.78;
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:.88;
 }
 .bio-rotate-cue-label {
   position:absolute;left:50%;top:100%;transform:translateX(-50%);
@@ -2767,4 +2767,15 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
 @media(prefers-reduced-motion:reduce) {
   [data-rotation-cue="true"] > .bio-rotate-cue path {animation:none;stroke-dashoffset:0;}
   [data-rotation-cue="true"] > .bio-rotate-cue .bio-rotate-cue-label {animation:none;opacity:1;}
+}
+
+/* Keep the cue attached to the handle and hide it only during mouse interaction. */
+.bio-rotate-cue {opacity:1;transition:opacity .18s ease;}
+@media(hover:hover) and (pointer:fine) {
+  [data-rotation-cue="true"]:has(canvas:hover) > .bio-rotate-cue {
+    opacity:0;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bio-rotate-cue {transition:none;}
 }
