@@ -76,7 +76,7 @@ header[data-framer-name='Hero'] [data-framer-name='Phone Sticky']:not(:has(.bio-
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: scale(1.48);
+  transform: scale(1.33);
   transform-origin: center center;
 }
 .bio-footer-model-poster { object-fit: contain; display: block; }
@@ -93,7 +93,7 @@ footer.bio-compact-footer { position: relative; z-index: 1; }
   .bio-contact-with-model .bio-contact-copy :is(h2,p) { margin-inline: auto; }
   .bio-footer-model-slot { grid-column: 1; grid-row: 2; width: min(100%,390px); justify-self: center; min-height: clamp(190px, 55vw, 240px); }
   .bio-footer-model-media { top: -5%; }
-  .bio-footer-model-poster,.bio-footer-model-canvas { transform: scale(1.25); }
+  .bio-footer-model-poster,.bio-footer-model-canvas { transform: scale(1.125); }
 }
 
 /* A compact, split contact card and a two-column question section. */

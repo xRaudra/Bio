@@ -352,28 +352,11 @@ function prepareScenes(home) {
       result.set(tech,entries);
     }
   }
-  // Keep the shared device below the research heading without wrapping the carousel.
+  // The first journey terminates at the R in the research heading.
+  // Do not add a device tile or anchor to Who we serve or News.
   const research=home.querySelector('#clinical-evidence');
-  const researchIntro=research?.querySelector('.bio-research-intro');
-  if(researchIntro && supportsJourney()){
-    const slot=deviceSlot('research');
-    slot.classList.add('bio-research-model-slot');
-    researchIntro.append(slot);
-    result.set(research,[{slot,section:research,yaw:.25,side:'left',kind:'section',scene:'research'}]);
-  }
-  // Final scroll-following destination: the Who we serve heading.
-  const audience=home.querySelector('#who-we-serve');
-  const audienceHeading=audience?.querySelector('.bio-section-copy');
-  const audienceGrid=audience?.querySelector('.bio-grid');
-  if(audience && audienceHeading && audienceGrid){
-    const slot=deviceSlot('audience');
-    slot.classList.add('bio-audience-model-tile');
-    const header=element('div','bio-audience-header');
-    audience.insertBefore(header,audienceHeading);
-    header.append(audienceHeading,slot);
-    audience.classList.add('bio-scene');
-    result.set(audience,[{slot,section:audience,yaw:-.65,side:'center',kind:'section',scene:'audience'}]);
-  }
+  const researchLetter=research?.querySelector('.bio-research-letter-slot');
+  if(researchLetter)result.set(research,[{slot:researchLetter,section:research,yaw:0,side:'inline',kind:'section',scene:'research-letter',zone:'research-letter'}]);
   // The second journey begins in the FAQ wordmark, not at the news section.
   const faq=home.querySelector('#faq');
   const faqLetter=faq?.querySelector('.bio-faq-letter-slot');
@@ -432,10 +415,11 @@ export function mountJourney(root, home, showcase) {
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
   const faqLetter=home.querySelector('.bio-faq-letter-slot');
+  const researchLetter=home.querySelector('.bio-research-letter-slot');
   let viewer = null, viewerActive = false;
   let lastYaw = null, lastTransform = '', lastZone = '';
   let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
-  let journeyEndY = Infinity, geometryDirty = true, cachedPoints = [], earlyPoints = [], resumedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
+  let journeyEndY = Infinity, geometryDirty = true, cachedPoints = [], earlyPoints = [], resumedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null, researchPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
@@ -463,8 +447,12 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width*2.20,rect.height*2.05,innerHeight*.86);height=width*1.25;
       hold=Math.min(innerHeight*.32,Math.max(96,sceneBounds.height*.28));
     } else if(entry.kind==='footer') {
-      width=Math.min(rect.width*1.18,small?360:570);height=width*1.25;
+      width=Math.min(rect.width*1.06,small?324:513);height=width*1.25;
       y=footer.getBoundingClientRect().top+scrollY;hold=0;
+    } else if(entry.scene==='research-letter') {
+      // Fit the actual visible product to the cap height of the inline R.
+      width=Math.min(rect.width*1.34,rect.height*1.12);height=width*1.25;
+      hold=Math.min(innerHeight*.32,Math.max(96,entry.section.getBoundingClientRect().height*.30));
     } else if(entry.scene==='faq-letter') {
       width=Math.min(rect.width*.96,rect.height*.78);height=width*1.25;
       hold=Math.min(innerHeight*.34,Math.max(100,entry.section.getBoundingClientRect().height*.30));
@@ -537,7 +525,7 @@ export function mountJourney(root, home, showcase) {
   }
   function measure() {
     placeHero();
-    cachedPoints=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.focusY-b.focusY);
+    cachedPoints=ordered().map(pointFor).filter(p=>(p.scene==='faq-letter'||p.scene==='research-letter')?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.focusY-b.focusY);
     cachedPoints.forEach((p,i)=>{
       const prev=cachedPoints[i-1],next=cachedPoints[i+1];
       p.start=p.focusY-Math.min(p.hold,prev?(p.focusY-prev.focusY)*.30:p.hold);
@@ -559,12 +547,13 @@ export function mountJourney(root, home, showcase) {
       p.start=Math.max(minStart,Math.min(p.start,fullCardStart));
       p.end=Math.min(maxEnd,Math.max(p.end,fullCardEnd));
     });
-    const audience=home.querySelector('#who-we-serve');
-    journeyEndY=audience?audience.getBoundingClientRect().bottom+scrollY:Infinity;
+    const research=home.querySelector('#clinical-evidence');
+    journeyEndY=research?research.getBoundingClientRect().bottom+scrollY:Infinity;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
     // Sample these as separate tracks so there is no interpolation across News.
-    earlyPoints=cachedPoints.filter(p=>p.scene!=='faq-letter'&&p.kind!=='footer');
+    researchPoint=cachedPoints.find(p=>p.scene==='research-letter')||null;
+    earlyPoints=cachedPoints.filter(p=>p.scene!=='faq-letter'&&p.kind!=='footer'&&(!researchPoint||p.focusY<=researchPoint.focusY));
     resumedPoints=cachedPoints.filter(p=>p.scene==='faq-letter'||p.kind==='footer');
     meetPoint=cachedPoints.find(p=>p.scene==='meet-letter')||null;
     geometryDirty=false;
@@ -578,7 +567,7 @@ export function mountJourney(root, home, showcase) {
     if(geometryDirty||resized||!cachedPoints.length||(sy!==lastScroll&&sy<heroBottom))measure();
     if(!cachedPoints.length)return;
     const resume=!!faqPoint&&resumedPoints.length>0&&sy+innerHeight*.92>=faqPoint.slotTop;
-    const segment=resume?'faq-footer':'intro-audience';
+    const segment=resume?'faq-footer':'intro-research';
     const points=resume?resumedPoints:earlyPoints;
     if(!points.length)return;
     const pose=sample(points,sy+innerHeight*.52);
@@ -598,7 +587,7 @@ export function mountJourney(root, home, showcase) {
   }
   function tick(now) {
     motionFrame=0;
-    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';stage.dataset.rotationCue='false';faqLetter?.classList.remove('bio-faq-letter-docked');meetLetter.classList.remove('bio-meet-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
+    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';stage.dataset.rotationCue='false';faqLetter?.classList.remove('bio-faq-letter-docked');researchLetter?.classList.remove('bio-research-letter-docked');meetLetter.classList.remove('bio-meet-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
     if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
     renderMotion(now);
   }
@@ -647,7 +636,7 @@ export function mountJourney(root, home, showcase) {
     const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), isOpticalDock=target.zone==='feature-0'||target.zone==='feature-1', x=isOpticalDock?p.x:clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
-    // The first journey stops at Who we serve. The second resumes at the FAQ R.
+    // The first journey stays at the research R and never enters Who we serve or News.
     const absoluteY=y+scrollY;
     const withinJourney=target.segment==='faq-footer'?1:clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
     const visible=y+p.height/2>0&&y-p.height/2<innerHeight&&withinJourney>0;
@@ -665,6 +654,15 @@ export function mountJourney(root, home, showcase) {
         Math.abs(y-(faqPoint.anchorY-scrollY))<Math.max(5,faqPoint.slotHeight*.26)&&
         p.width<faqPoint.slotWidth*1.55&&p.width>faqPoint.slotWidth*.65;
       faqLetter.classList.toggle('bio-faq-letter-docked',docked);
+    }
+    // Replace the research heading's R only once the device is precisely docked.
+    if(researchLetter){
+      const rendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);
+      const docked=!!researchPoint&&target.zone==='research-letter'&&rendered&&visible&&
+        Math.abs(x-researchPoint.x)<Math.max(4,researchPoint.slotWidth*.20)&&
+        Math.abs(y-(researchPoint.anchorY-scrollY))<Math.max(4,researchPoint.slotHeight*.20)&&
+        Math.abs(p.width-researchPoint.width)<Math.max(4,researchPoint.width*.15);
+      researchLetter.classList.toggle('bio-research-letter-docked',docked);
     }
     // Dock the single travelling device in the full-width product wordmark.
     const meetRendered=!!viewer||(!poster.hidden&&poster.complete&&poster.naturalWidth>0);

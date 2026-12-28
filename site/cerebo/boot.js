@@ -2,7 +2,7 @@ import { mountHeroModel, mountMeetRotation } from './hero-model.js?v=meet-rotate
 import { mountContactPreviews } from './contact-preview.js?v=mobile-awards-33';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=pdf-resources-1';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=research-carousel-1';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=research-letter-stop-1';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -200,12 +200,12 @@ function mountResearchCarousel(home) {
   const cards=[...viewport.querySelectorAll('.bio-research-card')];
   const prev=rail.querySelector('.bio-research-prev'), next=rail.querySelector('.bio-research-next');
   const progress=rail.querySelector('.bio-research-progress');
-  let frame=0, selected=0, hovered=null;
+  let frame=0, selected=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const stops=()=>cards.map(card=>card.offsetLeft-cards[0].offsetLeft);
   const maxScroll=()=>Math.max(0,viewport.scrollWidth-viewport.clientWidth);
   function paint(index){
-    cards.forEach((card,i)=>card.classList.toggle('is-active',i===(hovered??index)));
+    cards.forEach((card,i)=>card.classList.toggle('is-active',i===index));
   }
   function update(){
     frame=0;
@@ -224,7 +224,6 @@ function mountResearchCarousel(home) {
     const positions=stops(), max=maxScroll(), left=viewport.scrollLeft;
     const available=[...new Set(positions.map(pos=>Math.min(max,pos)))];
     const target=direction>0?available.find(pos=>pos>left+3):[...available].reverse().find(pos=>pos<left-3);
-    hovered=null;
     viewport.scrollTo({left:target??(direction>0?max:0),behavior:reduced.matches?'instant':'smooth'});
   }
   prev.addEventListener('click',()=>navigate(-1));
@@ -234,12 +233,6 @@ function mountResearchCarousel(home) {
     if(event.target!==viewport)return;
     if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();navigate(event.key==='ArrowRight'?1:-1);}
     if(event.key==='Home'||event.key==='End'){event.preventDefault();viewport.scrollTo({left:event.key==='Home'?0:maxScroll(),behavior:reduced.matches?'instant':'smooth'});}
-  });
-  cards.forEach((card,i)=>{
-    card.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovered=i;paint(selected);}});
-    card.addEventListener('pointerleave',()=>{hovered=null;paint(selected);});
-    card.addEventListener('focusin',()=>{hovered=i;paint(selected);});
-    card.addEventListener('focusout',event=>{if(!card.contains(event.relatedTarget)){hovered=null;paint(selected);}});
   });
   if('ResizeObserver' in window)new ResizeObserver(schedule).observe(viewport);
   update();

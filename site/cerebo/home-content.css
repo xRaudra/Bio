@@ -289,14 +289,6 @@ header[data-framer-name="Hero"] .bio-certification-hipaa {
   min-width:0;display:flex;flex-direction:column;gap:var(--bio-space-24,24px);
 }
 .bio-home-content #clinical-evidence .bio-research-intro .bio-section-copy {margin:0;}
-.bio-home-content #clinical-evidence .bio-research-model-slot {
-  position:relative;display:block;height:224px;min-height:224px;
-  width:100%;max-width:280px;align-self:center;grid-column:auto;grid-row:auto;
-  background:none;box-shadow:none;border:0;
-}
-.bio-home-content #clinical-evidence .bio-research-model-slot .bio-scene-poster {
-  inset:0;width:100%;height:100%;object-fit:contain;
-}
 .bio-home-content #clinical-evidence .bio-research-rail {
   min-width:0;--research-card-width:clamp(248px,23vw,320px);
 }
@@ -335,18 +327,12 @@ header[data-framer-name="Hero"] .bio-certification-hipaa {
 .bio-home-content #clinical-evidence .bio-research-visual {
   margin:0;min-width:0;min-height:0;border-radius:16px;overflow:hidden;
   background:linear-gradient(135deg,#ecf2f6,#f8fafb);
-  opacity:0;transform:translateY(6px);
-  transition:opacity .25s ease,transform .3s ease;
-}
-.bio-home-content #clinical-evidence .bio-research-card.is-active .bio-research-visual,
-.bio-home-content #clinical-evidence .bio-research-card:focus-within .bio-research-visual {
-  opacity:1;transform:translateY(0);
+  opacity:1;transform:none;
 }
 .bio-home-content #clinical-evidence .bio-research-visual img {
-  display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;
+  display:block;width:100%;height:100%;object-fit:cover;
 }
 .bio-home-content #clinical-evidence .bio-research-visual-contain img {object-fit:contain;padding:8px;}
-.bio-home-content #clinical-evidence .bio-research-card:hover .bio-research-visual img {transform:scale(1.035);}
 .bio-home-content #clinical-evidence .bio-research-card-copy {
   display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;
 }
@@ -382,7 +368,6 @@ header[data-framer-name="Hero"] .bio-certification-hipaa {
 @media(max-width:1199px) {
   .bio-home-content #clinical-evidence .bio-research-layout {grid-template-columns:minmax(0,1fr);gap:24px;}
   .bio-home-content #clinical-evidence .bio-research-intro .bio-section-copy {max-width:760px;}
-  .bio-home-content #clinical-evidence .bio-research-model-slot {display:none;}
   .bio-home-content #clinical-evidence .bio-research-rail {--research-card-width:clamp(250px,38vw,320px);}
 }
 @media(max-width:767px) {
@@ -394,4 +379,29 @@ header[data-framer-name="Hero"] .bio-certification-hipaa {
 }
 @media(prefers-reduced-motion:reduce) {
   .bio-home-content #clinical-evidence :is(.bio-research-card,.bio-research-visual,.bio-research-visual img,.bio-research-progress span) {transition:none;}
+}
+
+/* The research heading keeps a normal letter as a no-motion/loading fallback.
+   The single travelling model docks only in the inline R on desktop. */
+.bio-home-content #clinical-evidence .bio-research-word {
+  display:inline-block;white-space:nowrap;max-width:100%;
+}
+.bio-home-content #clinical-evidence .bio-research-letter-slot {
+  display:inline-grid;place-items:center;width:.77em;height:1em;
+  vertical-align:-.055em;line-height:1;position:relative;overflow:visible;letter-spacing:0;
+}
+.bio-home-content #clinical-evidence .bio-research-glyph {
+  display:block;transition:opacity .13s ease;
+}
+body.bio-journey-active .bio-home-content #clinical-evidence .bio-research-letter-docked .bio-research-glyph {
+  opacity:0;
+}
+@media(max-width:1199px) {
+  .bio-home-content #clinical-evidence .bio-research-letter-slot {
+    display:inline;width:auto;height:auto;vertical-align:baseline;letter-spacing:inherit;
+  }
+  .bio-home-content #clinical-evidence .bio-research-glyph {display:inline;opacity:1!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .bio-home-content #clinical-evidence .bio-research-glyph {transition:none;}
 }
