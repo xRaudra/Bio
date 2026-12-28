@@ -4386,13 +4386,21 @@ setWorkflowMode(mode){
 },
 getWorkflowTargetSensor(){
   const cam=l.clone();cam.position.copy(new U(-.42,.025,.907).normalize().multiplyScalar(E));cam.lookAt(0,0,0);cam.updateMatrixWorld(true);
-  const sensor=new U(-.077,.0933,0).sub(y).project(cam);
+  const sensor=new U(-.0773,.0933,0).sub(y).project(cam);
   return {x:(sensor.x+1)*.5,y:(1-sensor.y)*.5};
 },
 getWorkflowSensor(){
   M.updateMatrixWorld(true);l.updateMatrixWorld(true);
-  const sensor=M.localToWorld(new U(-.077,.0933,0).sub(y)).project(l);
+  const sensor=M.localToWorld(new U(-.0773,.0933,0).sub(y)).project(l);
   return {x:(sensor.x+1)*.5,y:(1-sensor.y)*.5};
+},
+getWorkflowOptodes(){
+  M.updateMatrixWorld(true);l.updateMatrixWorld(true);
+  const project=(z)=>{const point=M.localToWorld(new U(-.0773,.0933,z).sub(y)).project(l);
+    return {x:(point.x+1)*.5,y:(1-point.y)*.5};};
+  const desired=new U(-.42,.025,.907).normalize(),actual=l.position.clone().sub(x.target).normalize();
+  const settled=bioWorkflowMode==='probe'&&!R&&Math.abs(M.rotation.y)<.003&&actual.dot(desired)>.99996;
+  return {center:project(0),source:project(-.009),detector:project(.009),settled};
 },
 setActive(ne){S=ne,x.enabled=ne,ne?(V(),Y(),k()):(N&&cancelAnimationFrame(N),N=0,z=0)}}}export{xy as createViewer};
 
