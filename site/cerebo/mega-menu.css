@@ -69,11 +69,40 @@
 
 /* PDF downloads appear only beside verified resource-bearing submenu entries. */
 .bio-mega-documents[hidden] {display:none!important;}
-.bio-mega-preview[data-has-documents='true'] {justify-content:flex-start;gap:8px;}
-.bio-mega-preview[data-has-documents='true'] .bio-mega-art {min-height:80px;height:88px;}
-.bio-mega-preview[data-has-documents='true'] .bio-mega-art img {height:88px;max-width:160px;object-fit:contain;}
-.bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy h2 {margin:0 0 8px;font-size:22px;}
-.bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy p {font-size:13px;}
+/* Resource previews retain the same glass surface: artwork left, copy
+   right, and a full-width document list directly below the introduction. */
+@media(width >= 768px) {
+  .bio-mega-preview[data-has-documents='true'] {
+    display:grid;grid-template-columns:minmax(64px, .85fr) minmax(0, 1.55fr);
+    grid-template-rows:auto 1fr;align-content:start;align-items:start;
+    column-gap:16px;row-gap:16px;padding:24px;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-art {
+    grid-column:1;grid-row:1;min-height:0;height:120px;align-self:center;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-art img {
+    width:100%;height:100%;max-width:144px;object-fit:contain;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy {
+    grid-column:2;grid-row:1;min-width:0;align-self:center;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy h2 {
+    margin:0 0 8px;font-size:22px;overflow-wrap:anywhere;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy p {
+    font-size:13px;line-height:1.5;overflow-wrap:anywhere;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-documents {
+    grid-column:1 / -1;grid-row:2;margin:0;align-self:start;
+  }
+}
+@media(768px <= width < 1200px) {
+  .bio-mega-preview[data-has-documents='true'] {
+    grid-template-columns:minmax(56px,.75fr) minmax(0,1.65fr);
+    column-gap:8px;row-gap:16px;padding:16px;
+  }
+  .bio-mega-preview[data-has-documents='true'] .bio-mega-art {height:96px;}
+}
 .bio-mega-documents,.bio-mega-mobile-pdfs {display:grid;gap:8px;margin-top:8px;min-width:0;}
 .bio-mega-pdf-link {
   display:grid;grid-template-columns:28px minmax(0,1fr) 16px;align-items:center;gap:8px;
