@@ -2727,7 +2727,7 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
   filter:drop-shadow(0 12px 15px rgba(23,44,58,.17));
 }
 .bio-rotate-cue {
-  position:absolute;left:70%;top:74%;width:39%;aspect-ratio:180/66;
+  position:absolute;left:var(--bio-cue-x,70%);top:var(--bio-cue-y,74%);width:var(--bio-cue-width,39%);aspect-ratio:180/66;
   transform:translate(-50%,-50%);
   visibility:hidden;pointer-events:none;
   color:#23699b;
