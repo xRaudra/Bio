@@ -365,6 +365,10 @@ function prepareScenes(home) {
     audience.classList.add('bio-scene');
     result.set(audience,[{slot,section:audience,yaw:-.65,side:'center',kind:'section',scene:'audience'}]);
   }
+  // The second journey begins in the FAQ wordmark, not at the news section.
+  const faq=home.querySelector('#faq');
+  const faqLetter=faq?.querySelector('.bio-faq-letter-slot');
+  if(faqLetter)result.set(faq,[{slot:faqLetter,section:faq,yaw:0,side:'inline',kind:'section',scene:'faq-letter',zone:'faq-letter'}]);
   markActiveFeature(tech);
   document.body.classList.add('bio-scene-active');
   return result;
@@ -404,6 +408,7 @@ export function mountJourney(root, home, showcase) {
   const sectionSlots = setupSlots(home);
   const heroMedia = heroAnchor.querySelector('.bio-hero-media');
   const meetLetter = showcase.querySelector('.bio-meet-letter-slot');
+  const footerSlot = home.querySelector('.bio-footer-model-slot');
   const footer = document.querySelector('footer.bio-compact-footer');
   if (!meetLetter) return null;
 
@@ -414,20 +419,21 @@ export function mountJourney(root, home, showcase) {
   stage.innerHTML = '<img class="bio-journey-poster" src="' + posterUrl + '" alt="CEREBO handheld screening device" decoding="async"><div class="bio-journey-canvas" hidden></div>';
   addRotationCue(stage);
   document.body.append(stage);
-  document.body.classList.add('bio-journey-active','bio-journey-ends-at-audience');
+  document.body.classList.add('bio-journey-active');
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
   const faqLetter=home.querySelector('.bio-faq-letter-slot');
   let viewer = null, viewerActive = false;
   let lastYaw = null, lastTransform = '', lastZone = '';
   let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
-  let journeyEndY = Infinity, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
+  let journeyEndY = Infinity, geometryDirty = true, cachedPoints = [], earlyPoints = [], resumedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
     ...[...home.querySelectorAll('.bio-section, #cerebo-showcase')].flatMap(section =>
       section === showcase ? [{slot:meetLetter,section,yaw:0,side:'inline',kind:'section',scene:'meet-letter',zone:'meet-letter'}] :
-      sectionSlots.get(section) || [])
+      sectionSlots.get(section) || []),
+    ...(footerSlot&&footer?[{slot:footerSlot,section:footer,yaw:.02,kind:'footer'}]:[])
   ];
   function pointFor(entry) {
     const rect=entry.slot.getBoundingClientRect();
@@ -548,6 +554,9 @@ export function mountJourney(root, home, showcase) {
     journeyEndY=audience?audience.getBoundingClientRect().bottom+scrollY:Infinity;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
+    // Sample these as separate tracks so there is no interpolation across News.
+    earlyPoints=cachedPoints.filter(p=>p.scene!=='faq-letter'&&p.kind!=='footer');
+    resumedPoints=cachedPoints.filter(p=>p.scene==='faq-letter'||p.kind==='footer');
     meetPoint=cachedPoints.find(p=>p.scene==='meet-letter')||null;
     geometryDirty=false;
   }
@@ -559,10 +568,16 @@ export function mountJourney(root, home, showcase) {
     // cached in document space and only remeasured when layout changes.
     if(geometryDirty||resized||!cachedPoints.length||(sy!==lastScroll&&sy<heroBottom))measure();
     if(!cachedPoints.length)return;
-    const pose=sample(cachedPoints,sy+innerHeight*.52);
+    const resume=!!faqPoint&&resumedPoints.length>0&&sy+innerHeight*.92>=faqPoint.slotTop;
+    const segment=resume?'faq-footer':'intro-audience';
+    const points=resume?resumedPoints:earlyPoints;
+    if(!points.length)return;
+    const pose=sample(points,sy+innerHeight*.52);
     const zone=pose.zone||pose.section?.id||(pose.kind==='hero'?'hero':pose.kind==='footer'?'footer':pose.kind);
-    target={...pose,y:pose.y-sy,zone,scale:Math.min(pose.width/440,pose.height/550)};
-    if(!displayed||resized||(Number.isFinite(lastScroll)&&Math.abs(sy-lastScroll)>innerHeight*.85))displayed={...target};
+    const segmentChanged=target?.segment!==segment;
+    target={...pose,y:pose.y-sy,zone,segment,scale:Math.min(pose.width/440,pose.height/550)};
+    // Reappear directly at the FAQ R (and snap back on reverse scroll), never fly across News.
+    if(!displayed||resized||segmentChanged||(Number.isFinite(lastScroll)&&Math.abs(sy-lastScroll)>innerHeight*.85))displayed={...target};
     lastScroll=sy;lastViewport=viewport;
     const sceneVisibility=new Map();
     for(const p of cachedPoints){
@@ -623,9 +638,9 @@ export function mountJourney(root, home, showcase) {
     const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), isOpticalDock=target.zone==='feature-0'||target.zone==='feature-1', x=isOpticalDock?p.x:clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
-    // End at the Who we serve heading; never travel into later sections.
+    // The first journey stops at Who we serve. The second resumes at the FAQ R.
     const absoluteY=y+scrollY;
-    const withinJourney=clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
+    const withinJourney=target.segment==='faq-footer'?1:clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
     const visible=y+p.height/2>0&&y-p.height/2<innerHeight&&withinJourney>0;
     stage.style.opacity=String(withinJourney);
     const interactive=visible&&target.zone==='meet-letter'&&!unsettled&&!!viewer;
