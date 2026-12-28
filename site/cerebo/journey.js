@@ -158,9 +158,20 @@ function technologyDemo(index,card) {
     const y=u*u*u*points[0][1]+3*u*u*t*points[1][1]+3*u*t*t*points[2][1]+t*t*t*points[3][1];
     dot(x,y,5,color,.14);dot(x,y,2.6,color,.95);
   }
-  function sensor(x,y,w=47){
-    box(x-w/2,y,w,16,5,'#f9fcfe',line);
-    dot(x-11,y+8,3.1,blue);dot(x+11,y+8,3.1,'#769aaf');
+  // Use the same transparent product renders as the website's device gallery.
+  // Crops remove only the transparent margins; the actual housing remains intact.
+  const probe=new Image(),display=new Image();
+  const probeCrop=[45,44,697,969],displayCrop=[45,45,536,977];
+  function downwardProbe(x,y,h){
+    const [sx,sy,sw,sh]=probeCrop,w=h*sh/sw;
+    if(!probe.complete||!probe.naturalWidth)return;
+    ctx.save();ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);
+    ctx.drawImage(probe,sx,sy,sw,sh,0,0,h,w);ctx.restore();
+  }
+  function resultDevice(cx,y,h){
+    const [sx,sy,sw,sh]=displayCrop,w=h*sw/sh;
+    if(!display.complete||!display.naturalWidth)return;
+    ctx.drawImage(display,sx,sy,sw,sh,cx-w/2,y,w,h);
   }
   function tissue(x,y,w,h){
     box(x,y,w,h,7,'#e3edf2',line);
@@ -173,24 +184,27 @@ function technologyDemo(index,card) {
   function draw(phase){
     ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,140);
     if(index===0){
-      tissue(8,43,344,89);sensor(185,9,62);
-      text('Scalp',17,50,10);text('Skull',17,64,10);text('Brain tissue',17,91,10);
-      text('NIR source',229,17,10,blue);
-      const paths=[[[168,25],[155,47],[134,87],[155,116]],[[186,25],[186,54],[185,82],[190,118]],[[204,25],[222,48],[244,84],[229,116]]];
+      tissue(8,76,344,56);
+      text('Scalp',17,83,9);text('Skull',17,97,9);text('Brain tissue',17,119,9);
+      text('CEREBO®',258,24,11,blue,'left',600);
+      text('Optical sensors',258,37,9,muted);
+      curve([[252,44],[203,44],[170,68]],line,1,[2,3]);
+      downwardProbe(141,1,73);
+      const paths=[[[161,72],[151,88],[133,107],[145,124]],[[166,72],[166,92],[168,106],[174,124]],[[171,72],[188,89],[205,110],[200,124]]];
       paths.forEach((p,i)=>{curve(p,blue,1.6);arrow(p[3][0],p[3][1],Math.PI/2,blue);pulse(p,phase,blue,i*.17);});
     }else if(index===1){
       text('More light returns',89,8,10,blue,'center',600);
       text('Greater absorption',270,8,10,'#98676a','center',600);
-      tissue(8,49,164,80);tissue(188,49,164,80);
-      sensor(90,22,53);sensor(270,22,53);
-      box(250,84,42,24,10,'rgba(170,95,95,.18)',null);
-      curve([[180,23],[180,131]],line,1,[3,4]);
-      const a=[[77,38],[43,68],[45,112],[91,97]],b=[[91,97],[132,94],[138,54],[102,38]];
-      const c=[[257,38],[225,67],[238,99],[265,95]],d=[[265,95],[296,85],[300,55],[282,38]];
+      tissue(8,76,164,56);tissue(188,76,164,56);
+      downwardProbe(61,15,59);downwardProbe(241,15,59);
+      box(250,107,35,19,8,'rgba(170,95,95,.18)',null);
+      curve([[180,18],[180,132]],line,1,[3,4]);
+      const a=[[75,72],[47,91],[50,123],[86,120]],b=[[86,120],[115,118],[115,90],[86,72]];
+      const c=[[255,72],[225,91],[241,118],[266,116]],d=[[266,116],[292,110],[294,91],[266,72]];
       [a,b].forEach((p,i)=>{curve(p,blue,1.6);pulse(p,phase,blue,i*.4);});
       curve(c,blue,1.6);pulse(c,phase,blue,.15);
       curve(d,'#99afbd',1.3,[4,4]);pulse(d,phase,'#91a8b7',.52);
-      arrow(102,38,-Math.PI*.62,blue);arrow(282,38,-Math.PI*.62,'#91a8b7');
+      arrow(86,72,-Math.PI*.62,blue);arrow(266,72,-Math.PI*.62,'#91a8b7');
     }else{
       box(8,28,103,77,9,'#f8fbfd',line);box(130,28,100,77,9,'#f8fbfd',line);box(249,28,103,77,9,'#f8fbfd',line);
       text('Optical signal',59.5,17,10,blue,'center',600);
@@ -206,9 +220,7 @@ function technologyDemo(index,card) {
       nodes.forEach((p,i)=>dot(...p,3.7,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
       curve([[112,67],[127,67]],blue,1.4);arrow(127,67,0,blue);
       curve([[231,67],[246,67]],blue,1.4);arrow(246,67,0,blue);
-      box(260,40,81,48,5,'#eef5f8',null);
-      curve([[266,60],[272,60],[277,52],[282,69],[288,60],[300,60]],blue,1.4);
-      curve([[307,55],[335,55]],line,1.5);curve([[307,63],[335,63]],line,1.5);curve([[307,71],[329,71]],line,1.5);
+      resultDevice(300.5,33,67);
       text('Supports clinical judgement',180,124,10,muted,'center');
     }
   }
@@ -228,6 +240,9 @@ function technologyDemo(index,card) {
   }else visible=true;
   new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['data-active']});
   reduced.addEventListener?.('change',sync);
+  probe.onload=sync;display.onload=sync;
+  if(index<2)probe.src=assets+'CEREBO_v37_03_sensor.webp';
+  else display.src=assets+'CEREBO_v37_02_display.webp';
   sync();
   return figure;
 }
