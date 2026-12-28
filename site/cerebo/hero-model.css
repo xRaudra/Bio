@@ -2884,3 +2884,9 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
   .bio-home-content .bio-scene-feature-stack .bio-feature-card {padding:24px;gap:24px;}
   .bio-home-content .bio-flow-demo {border-radius:16px;}
 }
+
+/* The travelling device ends at clinical evidence. Keep the existing footer
+   artwork stationary, without docking the shared scroll-following stage there. */
+body.bio-journey-active.bio-journey-before-audience .bio-footer-model-media {visibility:visible!important;opacity:1!important;}
+.bio-home-content .bio-audience-mosaic > .bio-section-copy {max-width:850px;margin-bottom:32px;}
+@media(max-width:767px){.bio-home-content .bio-audience-mosaic > .bio-section-copy {margin-bottom:24px;}}

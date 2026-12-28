@@ -3,7 +3,7 @@ const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
   ['#technology-research', 'right', 1.65],
-  ['#clinical-evidence', 'left', .25], ['#who-we-serve', 'center', -.65]
+  ['#clinical-evidence', 'left', .25]
 ];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -352,22 +352,6 @@ function prepareScenes(home) {
       result.set(tech,entries);
     }
   }
-  for(const [selector,scene,yaw] of [['#who-we-serve','audience',-.65]]) {
-    const section=home.querySelector(selector);
-    const heading=section?.querySelector('.bio-section-copy');
-    const grid=section?.querySelector('.bio-grid');
-    if(!section||!heading||!grid)continue;
-    const slot=deviceSlot(scene);
-    slot.classList.add('bio-audience-model-tile');
-    const header=element('div','bio-audience-header');
-    section.insertBefore(header,heading);
-    header.append(heading,slot);
-    section.classList.add('bio-scene');
-    result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
-  }
-  const faq=home.querySelector('#faq');
-  const faqLetter=faq?.querySelector('.bio-faq-letter-slot');
-  if(faqLetter)result.set(faq,[{slot:faqLetter,section:faq,yaw:0,side:'inline',kind:'section',scene:'faq-letter',zone:'faq-letter'}]);
   markActiveFeature(tech);
   document.body.classList.add('bio-scene-active');
   return result;
@@ -376,14 +360,6 @@ export function mountStaticScenes(home) { prepareScenes(home); }
 
 function setupSlots(home) {
   const result = prepareScenes(home);
-  const media=home.querySelector('#resources');
-  const mediaHeader=media?.querySelector('.bio-media-header');
-  if(mediaHeader){
-    const slot=makeSlot();
-    slot.className='bio-media-model-slot';
-    mediaHeader.append(slot);
-    result.set(media,[{slot,section:media,yaw:.6,side:'right',kind:'section',scene:'media',zone:'media'}]);
-  }
   for (const [selector, side, yaw] of placements) {
     const section = home.querySelector(selector);
     if (!section || result.has(section)) continue;
@@ -415,9 +391,8 @@ export function mountJourney(root, home, showcase) {
   const sectionSlots = setupSlots(home);
   const heroMedia = heroAnchor.querySelector('.bio-hero-media');
   const meetLetter = showcase.querySelector('.bio-meet-letter-slot');
-  const footerSlot = home.querySelector('.bio-footer-model-slot');
   const footer = document.querySelector('footer.bio-compact-footer');
-  if (!meetLetter || !footerSlot || !footer) return null;
+  if (!meetLetter) return null;
 
   const stage = document.createElement('div');
   stage.className = 'bio-journey-stage';
@@ -426,21 +401,20 @@ export function mountJourney(root, home, showcase) {
   stage.innerHTML = '<img class="bio-journey-poster" src="' + posterUrl + '" alt="CEREBO handheld screening device" decoding="async"><div class="bio-journey-canvas" hidden></div>';
   addRotationCue(stage);
   document.body.append(stage);
-  document.body.classList.add('bio-journey-active');
+  document.body.classList.add('bio-journey-active','bio-journey-before-audience');
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
   const faqLetter=home.querySelector('.bio-faq-letter-slot');
   let viewer = null, viewerActive = false;
   let lastYaw = null, lastTransform = '', lastZone = '';
   let target = null, displayed = null, motionFrame = 0, lastFrame = 0, lastViewport = '';
-  let mediaStoryBounds = null, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
+  let journeyEndY = Infinity, geometryDirty = true, cachedPoints = [], lastScroll = NaN, heroBottom = 0, faqPoint = null, meetPoint = null;
 
   const ordered = () => [
     {slot:heroMedia, section:hero, yaw:0, kind:'hero'},
     ...[...home.querySelectorAll('.bio-section, #cerebo-showcase')].flatMap(section =>
       section === showcase ? [{slot:meetLetter,section,yaw:0,side:'inline',kind:'section',scene:'meet-letter',zone:'meet-letter'}] :
-      sectionSlots.get(section) || []),
-    {slot:footerSlot, section:footer, yaw:.02, kind:'footer'}
+      sectionSlots.get(section) || [])
   ];
   function pointFor(entry) {
     const rect=entry.slot.getBoundingClientRect();
@@ -557,8 +531,8 @@ export function mountJourney(root, home, showcase) {
       p.start=Math.max(minStart,Math.min(p.start,fullCardStart));
       p.end=Math.min(maxEnd,Math.max(p.end,fullCardEnd));
     });
-    const mediaGrid=home.querySelector('.bio-media-grid')?.getBoundingClientRect();
-    mediaStoryBounds=mediaGrid?{top:mediaGrid.top+scrollY,bottom:mediaGrid.bottom+scrollY,left:mediaGrid.left,right:mediaGrid.right}:null;
+    const audience=home.querySelector('#who-we-serve');
+    journeyEndY=audience?audience.getBoundingClientRect().top+scrollY:Infinity;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
     meetPoint=cachedPoints.find(p=>p.scene==='meet-letter')||null;
@@ -636,13 +610,11 @@ export function mountJourney(root, home, showcase) {
     const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), isOpticalDock=target.zone==='feature-0'||target.zone==='feature-1', x=isOpticalDock?p.x:clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
-    const visible=y+p.height/2>0&&y-p.height/2<innerHeight;
+    // End at the last clinical-evidence anchor, never travel into Who we serve.
     const absoluteY=y+scrollY;
-    // Keep the moving model visible in the media heading, but fade it when
-    // its path intersects the news grid so it cannot obscure editorial content.
-    const storyOverlap=mediaStoryBounds&&x+p.width*.38>mediaStoryBounds.left&&x-p.width*.38<mediaStoryBounds.right
-      ?Math.max(0,Math.min(absoluteY+p.height*.4,mediaStoryBounds.bottom)-Math.max(absoluteY-p.height*.4,mediaStoryBounds.top)):0;
-    stage.style.opacity=String(1-clamp(storyOverlap/Math.max(12,p.height*.18),0,1));
+    const beforeAudience=clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
+    const visible=y+p.height/2>0&&y-p.height/2<innerHeight&&beforeAudience>0;
+    stage.style.opacity=String(beforeAudience);
     const interactive=visible&&target.zone==='meet-letter'&&!unsettled&&!!viewer;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
@@ -701,7 +673,7 @@ export function mountJourney(root, home, showcase) {
   window.addEventListener('resize',requestUpdate,{passive:true});
   window.visualViewport?.addEventListener('resize',requestUpdate,{passive:true});
   const ro=new ResizeObserver(requestUpdate);
-  ro.observe(home); ro.observe(hero); ro.observe(meetLetter); ro.observe(footer);
+  ro.observe(home); ro.observe(hero); ro.observe(meetLetter); if(footer)ro.observe(footer);
   for(const infos of sectionSlots.values()) for(const info of infos) ro.observe(info.slot);
   new MutationObserver(()=>{if(!heroAnchor.isConnected||!heroAnchor.parentElement?.getBoundingClientRect().width)placeHero();requestUpdate();}).observe(root,{childList:true,subtree:true});
   document.fonts?.ready.then(requestUpdate);
