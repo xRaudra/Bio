@@ -352,6 +352,19 @@ function prepareScenes(home) {
       result.set(tech,entries);
     }
   }
+  // Final scroll-following destination: the Who we serve heading.
+  const audience=home.querySelector('#who-we-serve');
+  const audienceHeading=audience?.querySelector('.bio-section-copy');
+  const audienceGrid=audience?.querySelector('.bio-grid');
+  if(audience && audienceHeading && audienceGrid){
+    const slot=deviceSlot('audience');
+    slot.classList.add('bio-audience-model-tile');
+    const header=element('div','bio-audience-header');
+    audience.insertBefore(header,audienceHeading);
+    header.append(audienceHeading,slot);
+    audience.classList.add('bio-scene');
+    result.set(audience,[{slot,section:audience,yaw:-.65,side:'center',kind:'section',scene:'audience'}]);
+  }
   markActiveFeature(tech);
   document.body.classList.add('bio-scene-active');
   return result;
@@ -401,7 +414,7 @@ export function mountJourney(root, home, showcase) {
   stage.innerHTML = '<img class="bio-journey-poster" src="' + posterUrl + '" alt="CEREBO handheld screening device" decoding="async"><div class="bio-journey-canvas" hidden></div>';
   addRotationCue(stage);
   document.body.append(stage);
-  document.body.classList.add('bio-journey-active','bio-journey-before-audience');
+  document.body.classList.add('bio-journey-active','bio-journey-ends-at-audience');
   const host = stage.querySelector('.bio-journey-canvas');
   const poster = stage.querySelector('.bio-journey-poster');
   const faqLetter=home.querySelector('.bio-faq-letter-slot');
@@ -532,7 +545,7 @@ export function mountJourney(root, home, showcase) {
       p.end=Math.min(maxEnd,Math.max(p.end,fullCardEnd));
     });
     const audience=home.querySelector('#who-we-serve');
-    journeyEndY=audience?audience.getBoundingClientRect().top+scrollY:Infinity;
+    journeyEndY=audience?audience.getBoundingClientRect().bottom+scrollY:Infinity;
     heroBottom=hero.getBoundingClientRect().bottom+scrollY;
     faqPoint=cachedPoints.find(p=>p.scene==='faq-letter')||null;
     meetPoint=cachedPoints.find(p=>p.scene==='meet-letter')||null;
@@ -610,11 +623,11 @@ export function mountJourney(root, home, showcase) {
     const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), isOpticalDock=target.zone==='feature-0'||target.zone==='feature-1', x=isOpticalDock?p.x:clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
-    // End at the last clinical-evidence anchor, never travel into Who we serve.
+    // End at the Who we serve heading; never travel into later sections.
     const absoluteY=y+scrollY;
-    const beforeAudience=clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
-    const visible=y+p.height/2>0&&y-p.height/2<innerHeight&&beforeAudience>0;
-    stage.style.opacity=String(beforeAudience);
+    const withinJourney=clamp((journeyEndY-(absoluteY+p.height*.5))/48,0,1)*clamp((journeyEndY-scrollY)/64,0,1);
+    const visible=y+p.height/2>0&&y-p.height/2<innerHeight&&withinJourney>0;
+    stage.style.opacity=String(withinJourney);
     const interactive=visible&&target.zone==='meet-letter'&&!unsettled&&!!viewer;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
