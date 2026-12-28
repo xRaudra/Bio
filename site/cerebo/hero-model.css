@@ -2714,3 +2714,57 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
 @media(max-width:767px) {
   .bio-home-content #bio-showcase-slot .bio-meet-rotate-hint span {font-size:11px;}
 }
+
+/* Pencil-style rotation cue: rear arc, device, then foreground arc. */
+.bio-home-content #bio-showcase-slot .bio-meet-rotate-hint {display:none!important;}
+.bio-journey-stage[data-zone="meet-letter"] .bio-journey-poster,
+.bio-journey-stage[data-zone="meet-letter"] .bio-journey-canvas {
+  z-index:1;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer {filter:none;}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer canvas {
+  position:relative;z-index:1;
+  filter:drop-shadow(0 12px 15px rgba(23,44,58,.17));
+}
+.bio-rotate-cue {
+  position:absolute;left:57%;top:74%;width:39%;aspect-ratio:180/66;
+  transform:translate(-50%,-50%);
+  visibility:hidden;pointer-events:none;
+  color:#23699b;
+}
+.bio-rotate-cue-back {z-index:0;}
+.bio-rotate-cue-front {z-index:2;}
+.bio-rotate-cue svg {display:block;width:100%;height:100%;overflow:visible;}
+.bio-rotate-cue path {
+  fill:none;stroke:currentColor;stroke-width:1.45;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:.78;
+}
+.bio-rotate-cue-label {
+  position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  margin-top:5px;white-space:nowrap;
+  font:400 10px/1.4 'Inter',system-ui,sans-serif;letter-spacing:0;
+  color:#23699b;-webkit-text-fill-color:#23699b;opacity:0;
+}
+[data-rotation-cue="true"] > .bio-rotate-cue {visibility:visible;}
+[data-rotation-cue="true"] > .bio-rotate-cue-back .bio-rotate-stroke {
+  animation:bio-pencil-draw .65s ease-out forwards;
+}
+[data-rotation-cue="true"] > .bio-rotate-cue-back .bio-rotate-tip {
+  animation:bio-pencil-draw .19s ease-out .57s forwards;
+}
+[data-rotation-cue="true"] > .bio-rotate-cue-front .bio-rotate-stroke {
+  animation:bio-pencil-draw .7s ease-out .48s forwards;
+}
+[data-rotation-cue="true"] > .bio-rotate-cue-front .bio-rotate-tip {
+  animation:bio-pencil-draw .19s ease-out 1.09s forwards;
+}
+[data-rotation-cue="true"] > .bio-rotate-cue-front .bio-rotate-cue-label {
+  animation:bio-pencil-label .35s ease-out 1.18s forwards;
+}
+@keyframes bio-pencil-draw {to {stroke-dashoffset:0;}}
+@keyframes bio-pencil-label {to {opacity:1;}}
+@media(prefers-reduced-motion:reduce) {
+  [data-rotation-cue="true"] > .bio-rotate-cue path {animation:none;stroke-dashoffset:0;}
+  [data-rotation-cue="true"] > .bio-rotate-cue .bio-rotate-cue-label {animation:none;opacity:1;}
+}
