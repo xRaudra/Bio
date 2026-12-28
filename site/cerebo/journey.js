@@ -130,7 +130,7 @@ function technologyDemo(index,card) {
   if(!ctx)return figure;
   const blue='#23699b',ink='#496379',muted='#7b94a5',line='#adc5d4';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false,frame=0;
+  let visible=false,frame=0,contactSince=null;
   function box(x,y,w,h,r,fill,stroke){
     ctx.beginPath();ctx.roundRect(x,y,w,h,r);
     if(fill){ctx.fillStyle=fill;ctx.fill();}
@@ -211,43 +211,69 @@ function technologyDemo(index,card) {
   function legend(label,x,y,color){
     dot(x,y,3.2,color);text(label,x+8,y,10,ink,'left',500);
   }
-  function beam(path,phase,color=blue,offset=0,dashed=false){
+  function beam(path,phase,color=blue,offset=0,dashed=false,progress=1){
+    if(progress<=0)return;
     ctx.save();ctx.shadowColor=color;ctx.shadowBlur=7;
-    curve(path,color,dashed?1.3:1.9,dashed?[4,4]:[]);ctx.restore();
-    pulse(path,phase,color,offset);
+    if(progress>=1)curve(path,color,dashed?1.3:1.9,dashed?[4,4]:[]);
+    else{
+      const points=[];
+      for(let i=0;i<=32;i++){const t=progress*i/32,u=1-t;
+        points.push([u*u*u*path[0][0]+3*u*u*t*path[1][0]+3*u*t*t*path[2][0]+t*t*t*path[3][0],
+          u*u*u*path[0][1]+3*u*u*t*path[1][1]+3*u*t*t*path[2][1]+t*t*t*path[3][1]]);}
+      curve(points,color,dashed?1.3:1.9,dashed?[4,4]:[]);
+    }
+    ctx.restore();
+    if(progress>=1)pulse(path,phase,color,offset);
   }
-  function draw(phase){
+  function draw(phase,now=performance.now()){
     ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,252);
+    // The scalp stays fixed in its card. No light or glow is rendered while
+    // the shared device is flying in, turning, or leaving the contact point.
+    const ty=139,bottom=225,sx=178;
     const raw=workflowSensorPoint?.(index,canvas);
-    const anchor=raw&&raw.x>75&&raw.x<290&&raw.y>95&&raw.y<165?raw:null;
-    const sx=anchor?.x??178,sy=anchor?.y??136;
-    const ty=clamp(sy+3,137,157),bottom=225;
+    const active=visible&&card.dataset.active==='true';
+    const landed=active&&(shared()?raw?.landed===true:probe.complete&&probe.naturalWidth>0);
     if(index<2){
+      if(landed){if(contactSince===null)contactSince=now;}
+      else contactSince=null;
+      const elapsed=contactSince===null?0:Math.max(0,now-contactSince-160);
+      const forward=reduced.matches&&landed?1:clamp(elapsed/650,0,1);
+      const returned=reduced.matches&&landed?1:clamp((elapsed-550)/650,0,1);
+      const lightPhase=(elapsed/2300)%1;
       ring(211,76,88,59);
-      // Keep only the travelling WebGL device on desktop; fallback render
-      // is used in the static/mobile layout, which has no travelling model.
       tissue(sx,ty,bottom);
+      // These positions are the two physical optical ports projected by the
+      // existing WebGL camera. Static mobile artwork has the same contact point.
+      const source=shared()&&raw?.source?[raw.source.x,raw.source.y]:[175,136];
+      const detector=shared()&&raw?.detector?[raw.detector.x,raw.detector.y]:[181,136];
       if(index===0){
-        const paths=[
-          [[sx-4,sy],[sx-13,ty+17],[sx-46,ty+45],[sx-32,bottom-14]],
-          [[sx,sy],[sx,ty+20],[sx+1,ty+43],[sx+4,bottom-13]],
-          [[sx+4,sy],[sx+14,ty+17],[sx+48,ty+45],[sx+36,bottom-14]]
-        ];
-        paths.forEach((p,i)=>beam(p,phase,blue,i*.23));
+        if(forward>0){
+          const [ex,ey]=source;
+          const paths=[
+            [[ex,ey],[ex-13,ty+17],[ex-46,ty+45],[ex-32,bottom-14]],
+            [[ex,ey],[ex,ty+20],[ex+1,ty+43],[ex+4,bottom-13]],
+            [[ex,ey],[ex+14,ty+17],[ex+48,ty+45],[ex+36,bottom-14]]
+          ];
+          paths.forEach((p,i)=>beam(p,lightPhase,blue,i*.23,false,forward));
+        }
         legend('Scalp',78,241,'#dcb9ac');legend('Skull',155,241,'#d8d1b9');legend('Brain tissue',227,241,'#a8c9da');
       }else{
-        const left=sx-6,right=sx+6,deep=Math.min(bottom-20,ty+56);
-        const hx=clamp(sx+48,200,264);
+        const deep=195,hx=226;
         const patch=ctx.createRadialGradient(hx,deep,2,hx,deep,28);patch.addColorStop(0,'rgba(165,88,92,.48)');patch.addColorStop(1,'rgba(165,88,92,0)');
         ctx.fillStyle=patch;ctx.beginPath();ctx.ellipse(hx,deep,30,17,0,0,Math.PI*2);ctx.fill();
-        const l1=[[left,sy],[left-38,ty+25],[left-62,deep],[left-32,deep]],l2=[[left-32,deep],[left+3,deep+5],[left+10,ty+14],[left,sy]];
-        const r1=[[right,sy],[right+35,ty+23],[right+64,deep],[right+44,deep]],r2=[[right+44,deep],[right+20,deep],[right+3,ty+18],[right,sy]];
-        beam(l1,phase,blue,0);beam(l2,phase,blue,.45);
-        beam(r1,phase,'#4c91b5',.15);beam(r2,phase,'#9aadb8',.52,true);
+        if(forward>0){
+          const [ex,ey]=source,[dx,dy]=detector;
+          const l1=[[ex,ey],[ex-38,ty+25],[ex-62,deep],[145,deep]],
+            l2=[[145,deep],[dx-5,deep+5],[dx+10,ty+14],[dx,dy]];
+          const r1=[[ex,ey],[ex+35,ty+23],[ex+64,deep],[226,deep]],
+            r2=[[226,deep],[dx+24,deep],[dx+3,ty+18],[dx,dy]];
+          beam(l1,lightPhase,blue,0,false,forward);beam(r1,lightPhase,'#4c91b5',.15,false,forward);
+          beam(l2,lightPhase,blue,.45,false,returned);beam(r2,lightPhase,'#9aadb8',.52,true,returned);
+        }
         legend('More light returns',48,241,blue);legend('Greater absorption',205,241,'#b78b8c');
       }
       fallbackModel(178,136,108,'probe');
-      dot(sx,sy,7,'#5aabc9',.10);dot(sx,sy,2,'#3a8ab5',.8);
+      if(forward>0){dot(source[0],source[1],7,'#5aabc9',.10*forward);dot(source[0],source[1],2,'#3a8ab5',.8*forward);}
     }else{
       ring(256,112,75,92);
       const panel=ctx.createLinearGradient(0,0,145,0);panel.addColorStop(0,'rgba(255,255,255,.90)');panel.addColorStop(1,'rgba(240,248,251,.72)');
@@ -272,7 +298,7 @@ function technologyDemo(index,card) {
   function update(now){
     frame=0;
     if(!visible||card.dataset.active!=='true'||reduced.matches){draw(.45);return;}
-    draw((now/2300)%1);
+    draw((now/2300)%1,now);
     frame=requestAnimationFrame(update);
   }
   const sync=()=>{
@@ -457,7 +483,7 @@ export function mountJourney(root, home, showcase) {
         const scale=width/440,dx=(sensor.x-.5)*440*scale,dy=(sensor.y-.5)*550*scale;
         const angle=-72*Math.PI/180,c=Math.cos(angle),sn=Math.sin(angle);
         x=rect.left+rect.width*(178/360)-(dx*c-dy*sn);
-        y=scrollY+rect.top+rect.height*(136/252)-(dx*sn+dy*c);
+        y=scrollY+rect.top+rect.height*(139/252)-(dx*sn+dy*c);
       }else{
         x=rect.left+rect.width*(256/360);
         y=scrollY+rect.top+rect.height*(117/252);
@@ -555,14 +581,20 @@ export function mountJourney(root, home, showcase) {
     renderMotion(now);
   }
   workflowSensorPoint=(index,canvas)=>{
-    if(!displayed||!target||target.zone!=='feature-'+index||index===2||innerWidth<1200)return null;
-    const p=displayed,rect=canvas.getBoundingClientRect();
-    if(!rect.width||!rect.height)return null;
-    const sensor=viewer?.getWorkflowSensor?.()??{x:.26,y:.36};
-    const dx=(sensor.x-.5)*440*p.scale,dy=(sensor.y-.5)*550*p.scale;
+    if(!displayed||!target||target.zone!=='feature-'+index||index===2||innerWidth<1200||!viewer)return null;
+    const p=displayed,rect=canvas.getBoundingClientRect(),optodes=viewer.getWorkflowOptodes?.();
+    if(!rect.width||!rect.height||!optodes||stage.dataset.state!=='ready')return null;
     const angle=p.roll*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
     const hw=Math.min(p.width/2,innerWidth/2),cx=clamp(p.x,hw,innerWidth-hw);
-    return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*252/rect.height};
+    const project=(sensor)=>{
+      const dx=(sensor.x-.5)*440*p.scale,dy=(sensor.y-.5)*550*p.scale;
+      return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*252/rect.height};
+    };
+    const center=project(optodes.center),source=project(optodes.source),detector=project(optodes.detector);
+    const close=Math.abs(center.x-178)<3&&Math.abs(center.y-139)<3;
+    const stageSettled=Math.abs(p.x-target.x)<1.5&&Math.abs(p.scale-target.scale)<.004&&Math.abs(p.roll-target.roll)<.35;
+    const landed=optodes.settled&&stageSettled&&close&&stage.style.visibility==='visible';
+    return {center,source,detector,landed};
   };
   function renderMotion(now) {
     if(!target||!displayed)return;
@@ -660,7 +692,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-6');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-7');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
