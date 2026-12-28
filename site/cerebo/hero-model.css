@@ -2682,3 +2682,35 @@ body.bio-journey-active .bio-home-content #bio-showcase-slot .bio-meet-letter-do
   pointer-events:none;
   background:linear-gradient(180deg,transparent 10%,color-mix(in srgb,var(--token-8382c315-2003-4b3b-88f4-1adefa8e1567,#f0f1f2) 40%,transparent) 55%,color-mix(in srgb,var(--token-8382c315-2003-4b3b-88f4-1adefa8e1567,#f0f1f2) 85%,transparent) 100%);
 }
+
+/* Rotate only in Meet CEREBO. No hero hint or interaction affordance. */
+header[data-framer-name="Hero"] .bio-hero-controls,
+header[data-framer-name="Hero"] .bio-hero-enable {display:none!important;}
+header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
+.bio-home-content #bio-showcase-slot .bio-meet-rotate-hint {
+  position:absolute;left:50%;top:calc(50% + 1.12em);
+  transform:translateX(-50%);z-index:3;display:none;
+  width:max-content;line-height:1;letter-spacing:0;pointer-events:none;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-rotate-hint span {
+  display:block;
+  color:#23699b;
+  -webkit-text-fill-color:#23699b;
+  font:400 12px/1.4 'Inter',system-ui,sans-serif;
+}
+.bio-home-content #bio-showcase-slot [data-meet-rotation="true"] .bio-meet-rotate-hint {display:block;}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:2.376em;height:2.97em;z-index:3;pointer-events:none;
+  filter:drop-shadow(0 12px 15px rgba(23,44,58,.17));
+}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer[hidden] {display:none!important;}
+.bio-home-content #bio-showcase-slot [data-local-ready="true"] .bio-meet-letter-poster {visibility:hidden!important;}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer canvas {
+  display:block;width:100%;height:100%;pointer-events:auto;cursor:grab;
+  touch-action:pan-y!important;
+}
+.bio-home-content #bio-showcase-slot .bio-meet-local-viewer canvas:active {cursor:grabbing;}
+@media(max-width:767px) {
+  .bio-home-content #bio-showcase-slot .bio-meet-rotate-hint span {font-size:11px;}
+}
