@@ -190,7 +190,7 @@ export function mountJourney(root, home, showcase) {
   if (!hero || !showcase) return null;
   const heroAnchor = document.createElement('div');
   heroAnchor.className = 'bio-hero-model bio-journey-hero-anchor';
-  heroAnchor.innerHTML = '<div class="bio-hero-media"><img class="bio-hero-poster bio-journey-mobile-poster" src="'+posterUrl+'" alt="CEREBO handheld screening device"></div><div class="bio-hero-controls"><span class="bio-hero-control-hint">Drag to Rotate</span></div>';
+  heroAnchor.innerHTML = '<div class="bio-hero-media"><img class="bio-hero-poster bio-journey-mobile-poster" src="'+posterUrl+'" alt="CEREBO handheld screening device"></div>';
   function placeHero() {
     hero = root.querySelector('header[data-framer-name="Hero"]') || hero;
     const candidates = [...hero.querySelectorAll('[data-framer-name="Phone Sticky"]')];
@@ -380,7 +380,7 @@ export function mountJourney(root, home, showcase) {
     const storyOverlap=mediaStoryBounds&&x+p.width*.38>mediaStoryBounds.left&&x-p.width*.38<mediaStoryBounds.right
       ?Math.max(0,Math.min(absoluteY+p.height*.4,mediaStoryBounds.bottom)-Math.max(absoluteY-p.height*.4,mediaStoryBounds.top)):0;
     stage.style.opacity=String(1-clamp(storyOverlap/Math.max(12,p.height*.18),0,1));
-    const interactive=visible&&target.kind==='hero'&&!unsettled;
+    const interactive=visible&&target.zone==='meet-letter'&&!unsettled&&!!viewer;
     stage.dataset.location=target.kind;stage.dataset.zone=target.zone;
     stage.dataset.interactive=String(interactive);
     stage.style.visibility=visible?'visible':'hidden';
@@ -402,7 +402,7 @@ export function mountJourney(root, home, showcase) {
       Math.abs(p.width-meetPoint.width)<Math.max(12,meetPoint.width*.20);
     meetLetter.classList.toggle('bio-meet-letter-docked',meetDocked);
     const canvas=host.querySelector('canvas');
-    if(canvas)canvas.tabIndex=interactive?0:-1;
+    if(canvas){canvas.tabIndex=interactive?0:-1;if(!interactive&&document.activeElement===canvas)canvas.blur();}
     if(viewer&&viewerActive!==(visible)){
       viewerActive=visible;viewer.setActive(viewerActive);
     }
@@ -452,6 +452,7 @@ export function mountJourney(root, home, showcase) {
       const {createViewer}=await import('./viewer.bundle.js?v=journey-4');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
+      showcase.dataset.meetRotation='true';
       poster.hidden=true;
       lastYaw=null;lastZone='';
       requestUpdate();
