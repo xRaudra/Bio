@@ -475,7 +475,7 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width,520,rect.height*.88);height=width*1.25;
     } else if(entry.scene==='feature-card') {
       const probe=entry.workflowMode==='probe';
-      width=probe?Math.min(rect.width*.46,rect.height*.72,280):Math.min(rect.width*.56,rect.height*.90,350);
+      width=probe?Math.min(rect.width*.54,rect.height*.84,310):Math.min(rect.width*.56,rect.height*.90,350);
       height=width*1.25;
       if(probe){
         // Dock the actual optical window at the curved scalp contact point.
@@ -585,15 +585,15 @@ export function mountJourney(root, home, showcase) {
     const p=displayed,rect=canvas.getBoundingClientRect(),optodes=viewer.getWorkflowOptodes?.();
     if(!rect.width||!rect.height||!optodes||stage.dataset.state!=='ready')return null;
     const angle=p.roll*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
-    const hw=Math.min(p.width/2,innerWidth/2),cx=clamp(p.x,hw,innerWidth-hw);
+    const cx=p.x; // The actual product, not the transparent stage bounds, is docked.
     const project=(sensor)=>{
       const dx=(sensor.x-.5)*440*p.scale,dy=(sensor.y-.5)*550*p.scale;
       return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*252/rect.height};
     };
     const center=project(optodes.center),source=project(optodes.source),detector=project(optodes.detector);
-    const close=Math.abs(center.x-178)<4&&Math.abs(center.y-139)<4;
+    const close=Math.hypot(center.x-178,center.y-139)<5;
     const stageSettled=Math.abs(p.x-target.x)<1.5&&Math.abs(p.scale-target.scale)<.004&&Math.abs(p.roll-target.roll)<.35;
-    const landed=optodes.settled&&stageSettled&&close&&stage.style.visibility==='visible';
+    const landed=optodes.facing&&optodes.settled&&stageSettled&&close&&stage.style.visibility==='visible';
     // Once the true 3D pose settles, request a final contact alignment pass.
     if(!landed)scheduleFrame();
     return {center,source,detector,landed};
@@ -622,7 +622,7 @@ export function mountJourney(root, home, showcase) {
         displayed[key]=mix(displayed[key],target[key],alpha);unsettled=true;
       }else displayed[key]=target[key];
     }
-    const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), x=clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
+    const p=displayed, halfWidth=Math.min(p.width/2,innerWidth/2), isOpticalDock=target.zone==='feature-0'||target.zone==='feature-1', x=isOpticalDock?p.x:clamp(p.x,halfWidth,innerWidth-halfWidth), y=p.y;
     const transform='translate3d('+(x-220).toFixed(2)+'px,'+(y-275).toFixed(2)+'px,0) scale('+p.scale.toFixed(5)+') rotate('+p.roll.toFixed(3)+'deg)';
     if(transform!==lastTransform){stage.style.transform=transform;lastTransform=transform;}
     const visible=y+p.height/2>0&&y-p.height/2<innerHeight;
@@ -659,7 +659,7 @@ export function mountJourney(root, home, showcase) {
     if(viewer&&viewerActive!==(visible)){
       viewerActive=visible;viewer.setActive(viewerActive);
     }
-    viewer?.setWorkflowMode?.(target.workflowMode??null);
+    viewer?.setWorkflowMode?.(target.workflowMode??null,isOpticalDock&&!unsettled);
     if(viewer&&(Math.abs(p.yaw-(lastYaw??Infinity))>.0005||target.zone!==lastZone)){
       viewer.setJourneyYaw?.(p.yaw,target.zone!==lastZone);lastYaw=p.yaw;
     }
@@ -703,7 +703,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-8');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-9');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
