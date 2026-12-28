@@ -178,7 +178,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
       left = Math.min(left, projectedEdge.x);
       right = Math.max(right, projectedEdge.x);
     }
-    const width = THREE.MathUtils.clamp((right - left) * 50 * 2.10, 33, 56);
+    const width = THREE.MathUtils.clamp((right - left) * 50 * 1.90, 30, 50);
     const cueX = (1 + (left + right) / 2) * 50;
     const cueY = (1 - projectedGrip.y) * 50;
     const bottom = projectedBottom();
