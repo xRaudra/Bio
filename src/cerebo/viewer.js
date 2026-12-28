@@ -6,6 +6,12 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const HERO_DIRECTION = new THREE.Vector3(-0.6576342583, 0.0364643559, 0.7524543405).normalize();
 const VIEW_ROTATION = Math.PI / 7.5;
+// The optical face points along -X in the CEREBO GLB. Rotate it down in
+// model space, then widen the camera framing for the sideways instrument.
+const PROBE_ROLL = Math.PI / 2;
+const PROBE_DIRECTION = new THREE.Vector3(0, -.18, .98).normalize();
+const DISPLAY_DIRECTION = new THREE.Vector3(1, .06, .13).normalize();
+const PROBE_DISTANCE = 1.3;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const touchDevice = matchMedia('(pointer: coarse)');
 const modelCache = new Map();
@@ -202,6 +208,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   let frameId = 0;
   let lastTime = 0;
   let frames = 0;
+  let workflowMode = null, targetRoll = 0, workflowStartedAt = 0, probeLocked = false;
 
   function schedule() {
     if (!frameId && active && visible) frameId = requestAnimationFrame(render);
@@ -222,7 +229,8 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     camera.updateProjectionMatrix();
     controls.minDistance = radius * 1.15;
     controls.maxDistance = initialDistance * 2.1;
-    cameraGoal = null;
+    if (workflowMode === null) cameraGoal = null;
+    else if (cameraGoal) cameraGoal.radius = initialDistance * (workflowMode === 'probe' ? PROBE_DISTANCE : 1);
     const direction = camera.position.lengthSq() ? camera.position.clone().normalize() : HERO_DIRECTION;
     camera.position.copy(direction).multiplyScalar(THREE.MathUtils.clamp(initialDistance * zoomRatio, controls.minDistance, controls.maxDistance));
     controls.update();
@@ -232,7 +240,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   }
 
   function scrollTarget() {
-    if (scrollMode === 'journey' || manuallyControlled || reducedMotion.matches) return;
+    if (workflowMode !== null || scrollMode === 'journey' || manuallyControlled || reducedMotion.matches) return;
     const element = typeof section === 'function' ? section() : section;
     if (!element) return;
     const rect = element.getBoundingClientRect();
@@ -270,6 +278,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     const changed = controls.update();
     const currentYaw = pivot.rotation.y;
     pivot.rotation.y = reducedMotion.matches ? targetYaw : THREE.MathUtils.damp(currentYaw, targetYaw, 5, delta);
+    pivot.rotation.z = reducedMotion.matches ? targetRoll : THREE.MathUtils.damp(pivot.rotation.z, targetRoll, 11, delta);
     renderer.render(scene, camera);
     updateGripCue();
     frames++;
@@ -278,7 +287,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     host.dataset.distance = camera.position.length().toFixed(6);
     host.dataset.azimuth = controls.getAzimuthalAngle().toFixed(5);
     host.dataset.frames = String(frames);
-    if (cameraGoal || changed || Math.abs(pivot.rotation.y - targetYaw) > .0005) schedule();
+    if (cameraGoal || changed || Math.abs(pivot.rotation.y - targetYaw) > .0005 || Math.abs(pivot.rotation.z - targetRoll) > .0005) schedule();
     else lastTime = 0;
   }
 
@@ -337,9 +346,69 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   host.dataset.triangles = String(renderer.info.render.triangles);
   host.dataset.drawCalls = String(renderer.info.render.calls);
 
+  // Geometry-driven docking API used by the single scrolling viewer.
+  // Coordinates are normalized to the transparent WebGL canvas.
+  function opticalPoint(px,py,pz,view=camera){
+    const p=pivot.localToWorld(new THREE.Vector3(px,py,pz).sub(center)).project(view);
+    return {x:(p.x+1)*.5,y:(1-p.y)*.5};
+  }
+
+  function lockProbePose(){
+    cameraGoal=null;targetYaw=0;targetRoll=PROBE_ROLL;
+    pivot.rotation.set(0,0,PROBE_ROLL);
+    controls.target.set(0,0,0);
+    camera.position.copy(PROBE_DIRECTION).multiplyScalar(initialDistance*PROBE_DISTANCE);
+    const damping=controls.enableDamping;
+    controls.enableDamping=false;controls.update();controls.enableDamping=damping;
+    camera.lookAt(0,0,0);camera.updateMatrixWorld(true);pivot.updateMatrixWorld(true);
+    renderer.render(scene,camera);
+    probeLocked=true;host.dataset.workflowPose='probe-locked';
+    schedule();
+  }
+
+  function setWorkflowMode(mode,dock=false){
+    if(mode===workflowMode){
+      if(mode==='probe'&&dock&&!probeLocked&&performance.now()-workflowStartedAt>=180)lockProbePose();
+      return;
+    }
+    workflowMode=mode;probeLocked=false;workflowStartedAt=performance.now();
+    targetRoll=mode==='probe'?PROBE_ROLL:0;
+    host.dataset.workflowPose=mode||'journey';
+    if(mode===null){reset();schedule();return;}
+    manuallyControlled=false;targetYaw=0;controls.target.set(0,0,0);
+    const direction=mode==='probe'?PROBE_DIRECTION:DISPLAY_DIRECTION;
+    const distance=initialDistance*(mode==='probe'?PROBE_DISTANCE:1);
+    aimAt(new THREE.Spherical().setFromVector3(direction.clone().multiplyScalar(distance)));
+    schedule();
+  }
+
+  function getWorkflowTargetSensor(){
+    const view=camera.clone();
+    view.position.copy(PROBE_DIRECTION).multiplyScalar(initialDistance*PROBE_DISTANCE);
+    view.lookAt(0,0,0);view.updateMatrixWorld(true);
+    const p=new THREE.Vector3(-.0773,.0933,0).sub(center)
+      .applyAxisAngle(new THREE.Vector3(0,0,1),PROBE_ROLL).project(view);
+    return {x:(p.x+1)*.5,y:(1-p.y)*.5};
+  }
+
+  function getWorkflowOptodes(){
+    pivot.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+    const center=opticalPoint(-.0773,.0933,0),screen=opticalPoint(.0267,.0913,0);
+    const facing=center.y>screen.y+.08;
+    const direction=camera.position.clone().sub(controls.target).normalize();
+    const settled=workflowMode==='probe'&&facing&&(probeLocked||
+      (!cameraGoal&&Math.abs(pivot.rotation.y)<.012&&Math.abs(pivot.rotation.z-PROBE_ROLL)<.018&&direction.dot(PROBE_DIRECTION)>.9995));
+    return {center,source:opticalPoint(-.0773,.0933,-.009),detector:opticalPoint(-.0773,.0933,.009),settled,facing};
+  }
+
   return {
     action,
+    setWorkflowMode,
+    getWorkflowTargetSensor,
+    getWorkflowOptodes,
     setJourneyYaw(value, resume = false) {
+      // Do not let the ordinary scroll-yaw controller fight the optical pose.
+      if (workflowMode !== null) return;
       if (resume && manuallyControlled) reset();
       if (manuallyControlled || !Number.isFinite(value)) return;
       targetYaw = value;
