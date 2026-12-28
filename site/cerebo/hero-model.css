@@ -2733,7 +2733,8 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
   color:#23699b;
 }
 .bio-rotate-cue-back {z-index:0;}
-.bio-rotate-cue-front {z-index:2;}
+/* Both strokes sit behind the transparent model render, so its silhouette occludes them. */
+.bio-rotate-cue-front {z-index:0;}
 .bio-rotate-cue svg {display:block;width:100%;height:100%;overflow:visible;}
 .bio-rotate-cue path {
   fill:none;stroke:currentColor;stroke-width:2;
@@ -2741,7 +2742,7 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
   stroke-dasharray:1;stroke-dashoffset:1;opacity:.88;
 }
 .bio-rotate-cue-label {
-  position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  position:absolute;left:50%;top:var(--bio-cue-label-top,100%);transform:translateX(-50%);
   margin-top:5px;white-space:nowrap;
   font:400 10px/1.4 'Inter',system-ui,sans-serif;letter-spacing:0;
   color:#23699b;-webkit-text-fill-color:#23699b;opacity:0;
