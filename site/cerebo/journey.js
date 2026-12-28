@@ -114,15 +114,15 @@ function alignProductFeatureConnectors(section) {
 let workflowSensorPoint=null;
 function technologyDemo(index,card) {
   const figure=element('div','bio-flow-demo');
-  figure.style.cssText='width:100%;min-width:0;aspect-ratio:3/2;position:relative;align-self:center;';
+  figure.style.cssText='width:100%;min-width:0;aspect-ratio:10/7;position:relative;align-self:center;';
   const canvas=element('canvas','bio-flow-demo-canvas');
-  canvas.style.cssText='display:block;width:100%;height:auto;aspect-ratio:3/2;';
+  canvas.style.cssText='display:block;width:100%;height:auto;aspect-ratio:10/7;';
   const labels=[
     'Illustration: near-infrared light travels through scalp and skull into tissue.',
     'Illustration: light scatters back from tissue; higher absorption changes the returned signal.',
     'Illustration: optical signals are processed by machine learning to support a screening result.'
   ];
-  canvas.width=720;canvas.height=480;
+  canvas.width=720;canvas.height=504;
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',labels[index]||'Illustrative technology diagram');
   figure.append(canvas);
@@ -172,58 +172,101 @@ function technologyDemo(index,card) {
     if(face==='display'){
       const w=h*sw/sh;ctx.drawImage(img,sx,sy,sw,sh,cx-w/2,cy-h/2,w,h);
     }else{
-      const w=h*sh/sw;ctx.save();ctx.translate(cx-w*.34,cy);ctx.rotate(-Math.PI/2);
-      ctx.drawImage(img,sx,sy,sw,sh,0,0,h,w);ctx.restore();
+      const w=h*sh/sw;ctx.save();ctx.translate(cx,cy);ctx.rotate(-Math.PI*72/180);
+      ctx.drawImage(img,sx,sy,sw,sh,-h*.035,-w*.21,h,w);ctx.restore();
     }
   }
-  function tissue(x,y,w,h){
-    box(x,y,w,h,7,'#e3edf2',line);
-    box(x+1,y+1,w-2,14,5,'#f0d9ce',null);
-    box(x+1,y+15,w-2,12,2,'#e4e3d8',null);
-    ctx.save();ctx.beginPath();ctx.rect(x+2,y+28,w-4,h-30);ctx.clip();
-    for(let k=0;k<5;k++)curve([[x+4,y+35+k*8],[x+w*.32,y+26+k*8],[x+w*.63,y+45+k*8],[x+w-4,y+34+k*8]],'#c2d8e4',1);
+  // A softly curved, schematic tissue cutaway; no patient-specific imagery.
+  function ring(cx,cy,rx,ry){
+    const glow=ctx.createRadialGradient(cx,cy,6,cx,cy,Math.max(rx,ry));
+    glow.addColorStop(0,'rgba(85,166,205,.13)');glow.addColorStop(.65,'rgba(85,166,205,.045)');glow.addColorStop(1,'rgba(85,166,205,0)');
+    ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(cx,cy,rx*1.22,ry*1.22,0,0,Math.PI*2);ctx.fill();
+    [1,.79].forEach((n,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,rx*n,ry*n,0,0,Math.PI*2);ctx.strokeStyle=i?'rgba(35,105,155,.06)':'rgba(35,105,155,.11)';ctx.lineWidth=1;ctx.setLineDash(i?[2,5]:[]);ctx.stroke();ctx.setLineDash([]);});
+  }
+  function dome(cx,top,bottom,inset,fill,stroke){
+    const x=30+inset,r=330-inset,t=top+inset*.45;
+    ctx.beginPath();ctx.moveTo(x,bottom-17);
+    ctx.bezierCurveTo(x+17,t+15,cx-55,t,cx,t);
+    ctx.bezierCurveTo(cx+55,t,r-17,t+15,r,bottom-17);
+    ctx.quadraticCurveTo(r+2,bottom,r-13,bottom);
+    ctx.lineTo(x+13,bottom);ctx.quadraticCurveTo(x-2,bottom,x,bottom-17);ctx.closePath();
+    ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+  }
+  function tissue(cx,top,bottom){
+    const scalp=ctx.createLinearGradient(0,top,0,bottom);scalp.addColorStop(0,'#ecdbd5');scalp.addColorStop(1,'#e1c9bd');
+    const skull=ctx.createLinearGradient(0,top,0,bottom);skull.addColorStop(0,'#faf4e8');skull.addColorStop(1,'#e5e4d9');
+    const brain=ctx.createLinearGradient(0,top,0,bottom);brain.addColorStop(0,'#e4f1f6');brain.addColorStop(1,'#cddfe9');
+    dome(cx,top,bottom,0,scalp,'#d6c5bd');
+    dome(cx,top+7,bottom-3,5,skull,'#e2d9c9');
+    dome(cx,top+16,bottom-7,11,brain,'#c5dce7');
+    ctx.save();
+    // Clip the subtle tissue pattern inside the innermost layer.
+    ctx.clip();
+    for(let i=0;i<5;i++){
+      const y=top+28+i*10;
+      curve([[33,y+8],[110,y-5],[240,y-4],[327,y+8]],'rgba(91,147,170,.14)',.8);
+    }
     ctx.restore();
   }
+  function legend(label,x,y,color){
+    dot(x,y,3.2,color);text(label,x+8,y,10,ink,'left',500);
+  }
+  function beam(path,phase,color=blue,offset=0,dashed=false){
+    ctx.save();ctx.shadowColor=color;ctx.shadowBlur=7;
+    curve(path,color,dashed?1.3:1.9,dashed?[4,4]:[]);ctx.restore();
+    pulse(path,phase,color,offset);
+  }
   function draw(phase){
-    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,240);
-    const anchor=workflowSensorPoint?.(index,canvas);
-    const sx=clamp(anchor?.x??164,88,280),sy=clamp(anchor?.y??133,87,159);
-    const ty=Math.max(139,sy+5);
-    if(index===0){
-      fallbackModel(164,133,112,'probe');
-      tissue(8,ty,344,226-ty);
-      text('Scalp',17,ty+7,10);text('Skull',17,ty+21,10);text('Brain tissue',17,ty+51,10);
-      const paths=[[[sx-5,sy],[sx-12,ty+19],[sx-40,ty+43],[sx-25,219]],[[sx,sy],[sx,ty+21],[sx+3,ty+47],[sx+8,219]],[[sx+5,sy],[sx+26,ty+21],[sx+52,ty+48],[sx+36,219]]];
-      paths.forEach((p,i)=>{curve(p,blue,1.7);arrow(p[3][0],p[3][1],Math.PI/2,blue);pulse(p,phase,blue,i*.17);});
-    }else if(index===1){
-      fallbackModel(164,133,112,'probe');
-      tissue(8,ty,344,218-ty);
-      const left=sx-6,right=sx+6,deep=ty+54;
-      box(clamp(sx+48,180,278),ty+35,42,23,9,'rgba(170,95,95,.18)',null);
-      const a=[[left,sy],[left-54,ty+22],[left-58,deep],[left-28,deep]],b=[[left-28,deep],[left-4,deep],[left+7,ty+25],[left,sy]];
-      const c=[[right,sy],[right+57,ty+20],[right+73,deep],[right+51,deep]],d=[[right+51,deep],[right+24,deep],[right+8,ty+24],[right,sy]];
-      [a,b].forEach((p,i)=>{curve(p,blue,1.7);pulse(p,phase,blue,i*.4);});
-      curve(c,blue,1.7);pulse(c,phase,blue,.15);
-      curve(d,'#99afbd',1.4,[4,4]);pulse(d,phase,'#91a8b7',.52);
-      arrow(left,sy,-Math.PI*.62,blue);arrow(right,sy,-Math.PI*.62,'#91a8b7');
-      text('More light returns',86,231,10,blue,'center',600);
-      text('Greater absorption',270,231,10,'#98676a','center',600);
+    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,252);
+    const raw=workflowSensorPoint?.(index,canvas);
+    const anchor=raw&&raw.x>75&&raw.x<290&&raw.y>95&&raw.y<165?raw:null;
+    const sx=anchor?.x??178,sy=anchor?.y??136;
+    const ty=clamp(sy+3,137,157),bottom=225;
+    if(index<2){
+      ring(211,76,88,59);
+      // Keep only the travelling WebGL device on desktop; fallback render
+      // is used in the static/mobile layout, which has no travelling model.
+      tissue(sx,ty,bottom);
+      if(index===0){
+        const paths=[
+          [[sx-4,sy],[sx-13,ty+17],[sx-46,ty+45],[sx-32,bottom-14]],
+          [[sx,sy],[sx,ty+20],[sx+1,ty+43],[sx+4,bottom-13]],
+          [[sx+4,sy],[sx+14,ty+17],[sx+48,ty+45],[sx+36,bottom-14]]
+        ];
+        paths.forEach((p,i)=>beam(p,phase,blue,i*.23));
+        legend('Scalp',78,241,'#dcb9ac');legend('Skull',155,241,'#d8d1b9');legend('Brain tissue',227,241,'#a8c9da');
+      }else{
+        const left=sx-6,right=sx+6,deep=Math.min(bottom-20,ty+56);
+        const hx=clamp(sx+48,200,264);
+        const patch=ctx.createRadialGradient(hx,deep,2,hx,deep,28);patch.addColorStop(0,'rgba(165,88,92,.48)');patch.addColorStop(1,'rgba(165,88,92,0)');
+        ctx.fillStyle=patch;ctx.beginPath();ctx.ellipse(hx,deep,30,17,0,0,Math.PI*2);ctx.fill();
+        const l1=[[left,sy],[left-38,ty+25],[left-62,deep],[left-32,deep]],l2=[[left-32,deep],[left+3,deep+5],[left+10,ty+14],[left,sy]];
+        const r1=[[right,sy],[right+35,ty+23],[right+64,deep],[right+44,deep]],r2=[[right+44,deep],[right+20,deep],[right+3,ty+18],[right,sy]];
+        beam(l1,phase,blue,0);beam(l2,phase,blue,.45);
+        beam(r1,phase,'#4c91b5',.15);beam(r2,phase,'#9aadb8',.52,true);
+        legend('More light returns',48,241,blue);legend('Greater absorption',205,241,'#b78b8c');
+      }
+      fallbackModel(178,136,108,'probe');
+      dot(sx,sy,7,'#5aabc9',.10);dot(sx,sy,2,'#3a8ab5',.8);
     }else{
-      box(8,24,127,72,10,'#f8fbfd',line);box(8,128,127,72,10,'#f8fbfd',line);
-      text('Optical signal',71,14,11,blue,'center',600);
-      text('Analysis',71,118,11,blue,'center',600);
-      for(let j=0;j<3;j++)curve([[18,43+j*18],[124,43+j*18]],'#e0edf3',1);
-      const signal=[[18,59],[30,59],[40,46],[48,75],[58,42],[70,63],[78,53],[89,73],[100,48],[124,59]];
-      curve(signal,blue,1.7);dot(18+106*phase,59,3,blue,.75);
-      const nodes=[[25,145],[25,164],[25,184],[70,151],[70,177],[115,165]];
-      for(const a of nodes.slice(0,3))for(const b of nodes.slice(3,5))curve([a,b],'#99b7c9',1);
-      for(const a of nodes.slice(3,5))curve([a,nodes[5]],'#99b7c9',1);
-      nodes.forEach((p,i)=>dot(...p,4,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
-      curve([[71,98],[71,109]],blue,1.4);arrow(71,109,Math.PI/2,blue);
-      curve([[137,165],[158,165],[158,123],[184,123]],blue,1.4,[3,3]);arrow(184,123,0,blue);
-      fallbackModel(266,118,162,'display');
-      text('Screening result',266,220,11,blue,'center',600);
-      text('Supports clinical judgement',180,233,9,muted,'center');
+      ring(256,112,75,92);
+      const panel=ctx.createLinearGradient(0,0,145,0);panel.addColorStop(0,'rgba(255,255,255,.90)');panel.addColorStop(1,'rgba(240,248,251,.72)');
+      box(16,24,125,75,12,panel,'rgba(35,105,155,.14)');
+      text('Optical signal',27,39,10,blue,'left',600);
+      for(let i=0;i<3;i++)curve([[27,54+i*13],[130,54+i*13]],'#dbe9ef',.8);
+      const signal=[[27,73],[39,73],[47,61],[54,87],[62,54],[72,74],[80,64],[90,80],[103,60],[130,73]];
+      curve(signal,blue,1.7);dot(27+103*phase,73,2.8,blue,.8);
+      box(16,137,125,75,12,panel,'rgba(35,105,155,.14)');
+      text('Machine learning',27,152,10,blue,'left',600);
+      const nodes=[[30,166],[30,182],[30,198],[76,174],[76,191],[123,183]];
+      for(const a of nodes.slice(0,3))for(const b of nodes.slice(3,5))curve([a,b],'#b3ccda',1);
+      for(const a of nodes.slice(3,5))curve([a,nodes[5]],'#b3ccda',1);
+      nodes.forEach((p,i)=>dot(...p,3.5,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
+      curve([[78,101],[78,131]],'#80acc4',1.2,[3,3]);arrow(78,131,Math.PI/2,blue);
+      curve([[145,183],[168,183],[168,124],[188,124]],'#80acc4',1.2,[3,3]);arrow(188,124,0,blue);
+      fallbackModel(256,117,174,'display');
+      text('Screening result',256,231,11,blue,'center',600);
+      text('Supports clinical judgement',256,245,9,muted,'center');
     }
   }
   function update(now){
@@ -406,24 +449,24 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width,520,rect.height*.88);height=width*1.25;
     } else if(entry.scene==='feature-card') {
       const probe=entry.workflowMode==='probe';
-      width=Math.min(rect.width*(probe?.58:.51),rect.height*(probe?.92:.84),340);
+      width=Math.min(rect.width*(probe?.60:.56),rect.height*(probe?.94:.90),350);
       height=width*1.25;
       if(probe){
-        // Place the real optical window at the tissue contact point, not
-        // the centre of the device's bounding box. The stage is rolled -90°.
+        // Dock the actual optical window at the curved scalp contact point.
         const sensor=viewer?.getWorkflowTargetSensor?.()??{x:.18,y:.23};
         const scale=width/440,dx=(sensor.x-.5)*440*scale,dy=(sensor.y-.5)*550*scale;
-        x=rect.left+rect.width*(164/360)-dy;
-        y=scrollY+rect.top+rect.height*(133/240)+dx;
+        const angle=-72*Math.PI/180,c=Math.cos(angle),sn=Math.sin(angle);
+        x=rect.left+rect.width*(178/360)-(dx*c-dy*sn);
+        y=scrollY+rect.top+rect.height*(136/252)-(dx*sn+dy*c);
       }else{
-        x=rect.left+rect.width*.74;
-        y=scrollY+rect.top+rect.height*.49;
+        x=rect.left+rect.width*(256/360);
+        y=scrollY+rect.top+rect.height*(117/252);
       }
       hold=Math.min(innerHeight*.22,rect.height*.46);
     } else {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
-    const roll=entry.scene==='feature-card'?(entry.workflowMode==='probe'?-90:0):entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
+    const roll=entry.scene==='feature-card'?(entry.workflowMode==='probe'?-72:0):entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
     return {...entry,anchorY:y,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
@@ -519,7 +562,7 @@ export function mountJourney(root, home, showcase) {
     const dx=(sensor.x-.5)*440*p.scale,dy=(sensor.y-.5)*550*p.scale;
     const angle=p.roll*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
     const hw=Math.min(p.width/2,innerWidth/2),cx=clamp(p.x,hw,innerWidth-hw);
-    return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*240/rect.height};
+    return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*252/rect.height};
   };
   function renderMotion(now) {
     if(!target||!displayed)return;
