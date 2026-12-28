@@ -1620,15 +1620,17 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   clip-path:inset(-64px 0 0 -64px round 0 0 var(--audience-radius) 0);
 }
 .bio-audience-mosaic .bio-audience-grid .bio-audience-photo::before {
-  content:"";position:absolute;right:0;bottom:0;width:var(--audience-art-width);height:100%;
+  content:"";position:absolute;right:0;bottom:0;width:auto;max-width:var(--audience-art-width);height:100%;aspect-ratio:var(--audience-art-ratio,1);
   background-image:var(--audience-art);background-repeat:no-repeat;background-position:right bottom;background-size:contain;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 28%);
   transform-origin:right bottom;transition:transform .42s cubic-bezier(.2,.7,.2,1),filter .42s ease;
 }
-.bio-audience-mosaic #audience-clinicians .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-clinicians-edge.png');}
-.bio-audience-mosaic #audience-hospitals .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-hospitals-edge.png');}
-.bio-audience-mosaic #audience-researchers .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-researchers-edge.png');}
-.bio-audience-mosaic #audience-patients .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-patients-edge.png');}
-.bio-audience-mosaic #audience-investors .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-investors-edge.png');}
+.bio-audience-mosaic #audience-clinicians .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-clinicians-edge.png');--audience-art-ratio:441 / 414;}
+.bio-audience-mosaic #audience-hospitals .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-hospitals-edge.png');--audience-art-ratio:424 / 302;}
+.bio-audience-mosaic #audience-researchers .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-researchers-edge.png');--audience-art-ratio:396 / 386;}
+.bio-audience-mosaic #audience-patients .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-patients-edge.png');--audience-art-ratio:430 / 422;}
+.bio-audience-mosaic #audience-investors .bio-audience-photo {--audience-art:url('/cerebo/assets/audience-investors-edge.png');--audience-art-ratio:448 / 423;}
 .bio-audience-mosaic .bio-audience-card:hover,.bio-audience-mosaic .bio-audience-card:focus-within {z-index:2;}
 .bio-audience-mosaic .bio-audience-caption {
   position:relative;z-index:1;grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;
