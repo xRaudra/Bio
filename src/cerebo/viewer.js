@@ -127,32 +127,46 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     }
   }
 
-  // Conservative silhouette bounds. Subdivide the large molded shell so
-  // its empty head/handle corners do not add excessive space to the label.
-  const silhouette = [];
-  function addCorners(mesh, bounds) {
-    const corners=[];
-    for (const x of [bounds.min.x,bounds.max.x])
-      for (const y of [bounds.min.y,bounds.max.y])
-        for (const z of [bounds.min.z,bounds.max.z])
-          corners.push(new THREE.Vector3(x,y,z));
-    silhouette.push({mesh,corners});
-  }
-  model.traverse(node => {
-    if (!node.isMesh || !node.geometry?.attributes.position) return;
-    node.geometry.computeBoundingBox();
-    const bounds=node.geometry.boundingBox;
-    if (node !== bodyMesh) {addCorners(node,bounds);return;}
-    const bands=Array.from({length:16},()=>new THREE.Box3());
-    const point=new THREE.Vector3(),positions=node.geometry.attributes.position;
-    const range=Math.max(1e-8,bounds.max.y-bounds.min.y);
-    for(let i=0;i<positions.count;i++){
-      point.fromBufferAttribute(positions,i);
-      const band=Math.min(15,Math.max(0,Math.floor((point.y-bounds.min.y)/range*16)));
-      bands[band].expandByPoint(point);
-    }
-    for(const band of bands)if(!band.isEmpty())addCorners(node,band);
+  // Cache real mesh vertices in pivot space. The lowest projected vertex
+  // gives the true visible silhouette edge, not the empty corners of a box.
+  const silhouetteMeshes=[];
+  let vertexCount=0;
+  model.traverse(node=>{
+    if(!node.isMesh||!node.geometry?.attributes.position)return;
+    silhouetteMeshes.push(node);vertexCount+=node.geometry.attributes.position.count;
   });
+  pivot.updateMatrixWorld(true);
+  const inversePivot=new THREE.Matrix4().copy(pivot.matrixWorld).invert();
+  const localTransform=new THREE.Matrix4();
+  const silhouetteVertices=new Float32Array(vertexCount*3);
+  const silhouettePoint=new THREE.Vector3();
+  let vertexOffset=0;
+  for(const mesh of silhouetteMeshes){
+    localTransform.multiplyMatrices(inversePivot,mesh.matrixWorld);
+    const positions=mesh.geometry.attributes.position;
+    for(let i=0;i<positions.count;i++){
+      silhouettePoint.fromBufferAttribute(positions,i).applyMatrix4(localTransform);
+      silhouetteVertices[vertexOffset++]=silhouettePoint.x;
+      silhouetteVertices[vertexOffset++]=silhouettePoint.y;
+      silhouetteVertices[vertexOffset++]=silhouettePoint.z;
+    }
+  }
+  const silhouetteProjection=new THREE.Matrix4();
+  function projectedBottom(){
+    // Only two clip-space components are needed; avoid allocating vectors
+    // or traversing the scene for every vertex on each animation frame.
+    const m=silhouetteProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(pivot.matrixWorld).elements;
+    let lowest=Infinity;
+    for(let i=0;i<silhouetteVertices.length;i+=3){
+      const x=silhouetteVertices[i],y=silhouetteVertices[i+1],z=silhouetteVertices[i+2];
+      const w=m[3]*x+m[7]*y+m[11]*z+m[15];
+      if(w>0){
+        const v=(m[1]*x+m[5]*y+m[9]*z+m[13])/w;
+        if(v<lowest)lowest=v;
+      }
+    }
+    return Number.isFinite(lowest)?(1-lowest)*50:100;
+  }
 
   function updateGripCue() {
     if (!trackMesh || !gripEdges || !media.querySelector('.bio-rotate-cue')) return;
@@ -167,15 +181,11 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     const width = THREE.MathUtils.clamp((right - left) * 50 * 2.10, 33, 56);
     const cueX = (1 + (left + right) / 2) * 50;
     const cueY = (1 - projectedGrip.y) * 50;
-    let bottom = -Infinity;
-    for (const {mesh,corners} of silhouette) for (const corner of corners) {
-      projectedEdge.copy(corner).applyMatrix4(mesh.matrixWorld).project(camera);
-      if(Number.isFinite(projectedEdge.y)) bottom=Math.max(bottom,(1-projectedEdge.y)*50);
-    }
+    const bottom = projectedBottom();
     const arrowHeight = media.clientWidth * width / 100 * 66 / 180;
     const cueTop = media.clientHeight * cueY / 100 - arrowHeight / 2;
     const modelBottom = media.clientHeight * bottom / 100;
-    const labelTop = Math.max(arrowHeight+8,modelBottom-cueTop+8);
+    const labelTop = Math.max(arrowHeight+5,modelBottom-cueTop+5);
     media.style.setProperty('--bio-cue-x',cueX.toFixed(3) + '%');
     media.style.setProperty('--bio-cue-y',cueY.toFixed(3) + '%');
     media.style.setProperty('--bio-cue-width',width.toFixed(3) + '%');
