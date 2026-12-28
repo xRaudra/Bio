@@ -1,3 +1,4 @@
+import { addRotationCue } from './hero-model.js?v=meet-rotate-1';
 const assets = '/cerebo/assets/';
 const posterUrl = assets + 'CEREBO_v37_01_side_three_quarter.webp';
 const placements = [
@@ -211,6 +212,7 @@ export function mountJourney(root, home, showcase) {
   stage.dataset.state = 'poster';
   stage.setAttribute('aria-label', 'CEREBO device travelling through the page');
   stage.innerHTML = '<img class="bio-journey-poster" src="' + posterUrl + '" alt="CEREBO handheld screening device" decoding="async"><div class="bio-journey-canvas" hidden></div>';
+  addRotationCue(stage);
   document.body.append(stage);
   document.body.classList.add('bio-journey-active');
   const host = stage.querySelector('.bio-journey-canvas');
@@ -351,7 +353,7 @@ export function mountJourney(root, home, showcase) {
   }
   function tick(now) {
     motionFrame=0;
-    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';faqLetter?.classList.remove('bio-faq-letter-docked');meetLetter.classList.remove('bio-meet-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
+    if(innerWidth<1200){stage.style.visibility='hidden';stage.dataset.interactive='false';stage.dataset.rotationCue='false';faqLetter?.classList.remove('bio-faq-letter-docked');meetLetter.classList.remove('bio-meet-letter-docked');if(viewer&&viewerActive){viewer.setActive(false);viewerActive=false;}return;}
     if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
     renderMotion(now);
   }
@@ -401,6 +403,7 @@ export function mountJourney(root, home, showcase) {
       Math.abs(y-(meetPoint.anchorY-scrollY))<Math.max(8,meetPoint.slotHeight*.18)&&
       Math.abs(p.width-meetPoint.width)<Math.max(12,meetPoint.width*.20);
     meetLetter.classList.toggle('bio-meet-letter-docked',meetDocked);
+    stage.dataset.rotationCue=String(interactive&&meetDocked);
     const canvas=host.querySelector('canvas');
     if(canvas){canvas.tabIndex=interactive?0:-1;if(!interactive&&document.activeElement===canvas)canvas.blur();}
     if(viewer&&viewerActive!==(visible)){
