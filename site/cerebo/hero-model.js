@@ -22,11 +22,11 @@ export function addRotationCue(container) {
   const back=document.createElement('div');
   back.className='bio-rotate-cue bio-rotate-cue-back';
   back.setAttribute('aria-hidden','true');
-  back.innerHTML='<svg viewBox="0 0 180 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="bio-rotate-stroke" pathLength="1" d="M14 39 C12 19 47 8 89 8 C131 7 164 17 167 33"/><path class="bio-rotate-tip" pathLength="1" d="M157 25 L167 33 L171 21"/></svg>';
+  back.innerHTML='<svg viewBox="0 0 180 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="bio-rotate-stroke" pathLength="1" d="M16 31 C20 16 48 8 89 8 C124 8 151 15 161 27"/><path class="bio-rotate-tip" pathLength="1" d="M150 25 L161 27 L158 16"/></svg>';
   const front=document.createElement('div');
   front.className='bio-rotate-cue bio-rotate-cue-front';
   front.setAttribute('aria-hidden','true');
-  front.innerHTML='<svg viewBox="0 0 180 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="bio-rotate-stroke" pathLength="1" d="M167 33 C170 48 137 59 92 59 C48 60 16 51 14 39"/><path class="bio-rotate-tip" pathLength="1" d="M24 47 L14 39 L9 51"/></svg><span class="bio-rotate-cue-label">Drag to Rotate</span>';
+  front.innerHTML='<svg viewBox="0 0 180 66" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="bio-rotate-stroke" pathLength="1" d="M166 42 C157 54 126 60 91 60 C54 60 32 54 18 44"/><path class="bio-rotate-tip" pathLength="1" d="M30 43 L18 44 L21 55"/></svg><span class="bio-rotate-cue-label">Drag to Rotate</span>';
   container.prepend(back);
   container.append(front);
 }
