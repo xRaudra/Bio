@@ -1607,8 +1607,8 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
 }
 .bio-audience-mosaic .bio-audience-grid .bio-audience-card::before,
 .bio-audience-mosaic .bio-audience-card::after {content:none;display:none;}
-.bio-audience-mosaic #audience-clinicians {grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--audience-art-width:37.74%;}
-.bio-audience-mosaic #audience-hospitals {grid-column:1;grid-row:2;}
+.bio-audience-mosaic #audience-hospitals {grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--audience-art-width:37.74%;}
+.bio-audience-mosaic #audience-clinicians {grid-column:1;grid-row:2;}
 .bio-audience-mosaic #audience-researchers {grid-column:2;grid-row:2;}
 .bio-audience-mosaic #audience-patients {grid-column:1;grid-row:3;}
 .bio-audience-mosaic #audience-investors {grid-column:2;grid-row:3;}
@@ -1639,7 +1639,7 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
 .bio-audience-mosaic .bio-audience-caption h3 {
   color:#17212b;font-size:clamp(20px,1.65vw,26px);line-height:1.18;letter-spacing:-.032em;margin:0;
 }
-.bio-audience-mosaic #audience-clinicians .bio-audience-caption h3 {font-size:clamp(24px,2vw,32px);}
+.bio-audience-mosaic #audience-hospitals .bio-audience-caption h3 {font-size:clamp(24px,2vw,32px);}
 .bio-audience-mosaic .bio-audience-caption p {
   max-width:55ch;color:#64707d;font-size:clamp(14px,1.15vw,16px);line-height:1.55;margin:0;
 }
@@ -1654,7 +1654,7 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
   .bio-audience-mosaic .bio-audience-header {grid-template-columns:minmax(0,1fr) 176px;gap:24px;}
   .bio-audience-mosaic .bio-audience-header .bio-audience-model-tile {width:176px;height:160px;}
   .bio-audience-mosaic .bio-audience-grid .bio-audience-card {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);--audience-art-width:39.22%;min-height:288px;}
-  .bio-audience-mosaic .bio-audience-grid #audience-clinicians {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--audience-art-width:37.74%;}
+  .bio-audience-mosaic .bio-audience-grid #audience-hospitals {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);--audience-art-width:37.74%;}
 }
 @media(max-width:767px) {
   .bio-audience-mosaic .bio-audience-header {grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:24px;}
@@ -1664,7 +1664,7 @@ header[data-framer-name="Hero"] .bio-hero-control-hint {color:#23699b;}
     grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:240px;--audience-art-width:40.82%;
   }
   .bio-audience-mosaic .bio-audience-grid .bio-audience-card {border:0;--audience-frame:5px;--audience-radius:20px;border-radius:20px;}
-  .bio-audience-mosaic #audience-clinicians .bio-audience-caption h3 {font-size:22px;}
+  .bio-audience-mosaic #audience-hospitals .bio-audience-caption h3 {font-size:22px;}
   .bio-audience-mosaic .bio-audience-caption {padding:16px;}
 }
 @media(max-width:380px) {
