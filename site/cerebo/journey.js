@@ -352,6 +352,15 @@ function prepareScenes(home) {
       result.set(tech,entries);
     }
   }
+  // Keep the shared device below the research heading without wrapping the carousel.
+  const research=home.querySelector('#clinical-evidence');
+  const researchIntro=research?.querySelector('.bio-research-intro');
+  if(researchIntro && supportsJourney()){
+    const slot=deviceSlot('research');
+    slot.classList.add('bio-research-model-slot');
+    researchIntro.append(slot);
+    result.set(research,[{slot,section:research,yaw:.25,side:'left',kind:'section',scene:'research'}]);
+  }
   // Final scroll-following destination: the Who we serve heading.
   const audience=home.querySelector('#who-we-serve');
   const audienceHeading=audience?.querySelector('.bio-section-copy');

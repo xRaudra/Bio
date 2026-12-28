@@ -2,7 +2,7 @@ import { mountHeroModel, mountMeetRotation } from './hero-model.js?v=meet-rotate
 import { mountContactPreviews } from './contact-preview.js?v=mobile-awards-33';
 import { mountBranding } from './branding.js';
 import { mountNavigation } from './navigation.js?v=pdf-resources-1';
-import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=audience-faq-gap-3';
+import { mountJourney, supportsJourney, mountStaticScenes } from './journey.js?v=research-carousel-1';
 const assets = '/cerebo/assets/';
 const views = [
   { id: '01_side_three_quarter', name: 'Three-quarter view', alt: 'CEREBO device showing its side branding, sensor housing and handle' },
@@ -193,6 +193,58 @@ function mountNewsScrollFades(home) {
  
 // The current navigation, home content and footer are server-rendered outside
 // the legacy animation runtime, so there is no retired view to flash.
+function mountResearchCarousel(home) {
+  const rail=home.querySelector('.bio-research-rail');
+  if(!rail)return;
+  const viewport=rail.querySelector('.bio-research-viewport');
+  const cards=[...viewport.querySelectorAll('.bio-research-card')];
+  const prev=rail.querySelector('.bio-research-prev'), next=rail.querySelector('.bio-research-next');
+  const progress=rail.querySelector('.bio-research-progress');
+  let frame=0, selected=0, hovered=null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const stops=()=>cards.map(card=>card.offsetLeft-cards[0].offsetLeft);
+  const maxScroll=()=>Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+  function paint(index){
+    cards.forEach((card,i)=>card.classList.toggle('is-active',i===(hovered??index)));
+  }
+  function update(){
+    frame=0;
+    const max=maxScroll(), left=Math.max(0,viewport.scrollLeft);
+    const positions=stops();
+    selected=left>=max-2&&max>2?cards.length-1:positions.reduce((best,position,i)=>Math.abs(position-left)<Math.abs(positions[best]-left)?i:best,0);
+    prev.disabled=left<=2;
+    next.disabled=left>=max-2;
+    const ratio=max>0?Math.min(1,left/max):1;
+    progress.style.setProperty('--research-progress',ratio.toFixed(4));
+    progress.setAttribute('aria-valuenow',String(Math.round(ratio*100)));
+    paint(selected);
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  function navigate(direction){
+    const positions=stops(), max=maxScroll(), left=viewport.scrollLeft;
+    const available=[...new Set(positions.map(pos=>Math.min(max,pos)))];
+    const target=direction>0?available.find(pos=>pos>left+3):[...available].reverse().find(pos=>pos<left-3);
+    hovered=null;
+    viewport.scrollTo({left:target??(direction>0?max:0),behavior:reduced.matches?'instant':'smooth'});
+  }
+  prev.addEventListener('click',()=>navigate(-1));
+  next.addEventListener('click',()=>navigate(1));
+  viewport.addEventListener('scroll',schedule,{passive:true});
+  viewport.addEventListener('keydown',event=>{
+    if(event.target!==viewport)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();navigate(event.key==='ArrowRight'?1:-1);}
+    if(event.key==='Home'||event.key==='End'){event.preventDefault();viewport.scrollTo({left:event.key==='Home'?0:maxScroll(),behavior:reduced.matches?'instant':'smooth'});}
+  });
+  cards.forEach((card,i)=>{
+    card.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovered=i;paint(selected);}});
+    card.addEventListener('pointerleave',()=>{hovered=null;paint(selected);});
+    card.addEventListener('focusin',()=>{hovered=i;paint(selected);});
+    card.addEventListener('focusout',event=>{if(!card.contains(event.relatedTarget)){hovered=null;paint(selected);}});
+  });
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(viewport);
+  update();
+}
+
 function mount() {
   const root = document.getElementById('main');
   const home = document.getElementById('bio-home-content');
@@ -203,6 +255,7 @@ function mount() {
   mountImpactCounters(home);
   mountAboutGallery(home);
   mountNewsScrollFades(home);
+  mountResearchCarousel(home);
   const awards=home.querySelector('.bio-awards-section');
   const track=awards?.querySelector('.bio-awards-track');
   if(track?.firstElementChild){
