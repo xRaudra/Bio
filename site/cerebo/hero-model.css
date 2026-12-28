@@ -2780,3 +2780,22 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
 @media(prefers-reduced-motion:reduce) {
   .bio-rotate-cue {transition:none;}
 }
+
+/* Compact clinical-technology schematics within the existing glass cards. */
+.bio-home-content .bio-scene-feature-stack .bio-feature-demo {
+  width:100%;min-width:0;
+  margin-top:var(--bio-space-16,16px);
+  padding:var(--bio-space-8,8px);
+  border-radius:16px;
+  border:1px solid rgba(35,105,155,.10);
+  background:rgba(246,250,252,.55);
+}
+.bio-home-content .bio-feature-demo-canvas {
+  display:block;width:100%;height:auto;aspect-ratio:18/7;
+}
+.bio-home-content .bio-feature-card[data-active="true"] .bio-feature-demo {
+  border-color:rgba(35,105,155,.22);
+}
+@media(max-width:767px){
+  .bio-home-content .bio-scene-feature-stack .bio-feature-demo {max-width:480px;}
+}
