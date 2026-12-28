@@ -66,3 +66,38 @@
 /* Preserve safe spacing on portrait tablets with chevrons occupying their own inline space. */
 @media (768px <= width < 900px) { .bio-nav .bio-nav-links { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .bio-menu-trigger::after { transition: none; } }
+
+/* PDF downloads appear only beside verified resource-bearing submenu entries. */
+.bio-mega-documents[hidden] {display:none!important;}
+.bio-mega-preview[data-has-documents='true'] {justify-content:flex-start;gap:8px;}
+.bio-mega-preview[data-has-documents='true'] .bio-mega-art {min-height:80px;height:88px;}
+.bio-mega-preview[data-has-documents='true'] .bio-mega-art img {height:88px;max-width:160px;object-fit:contain;}
+.bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy h2 {margin:0 0 8px;font-size:22px;}
+.bio-mega-preview[data-has-documents='true'] .bio-mega-preview-copy p {font-size:13px;}
+.bio-mega-documents,.bio-mega-mobile-pdfs {display:grid;gap:8px;margin-top:8px;min-width:0;}
+.bio-mega-pdf-link {
+  display:grid;grid-template-columns:28px minmax(0,1fr) 16px;align-items:center;gap:8px;
+  min-width:0;padding:8px;background:rgba(255,255,255,.70);border:1px solid rgba(35,105,155,.13);
+  border-radius:8px;color:#246b93;text-decoration:none;transition:background .16s,border-color .16s;
+}
+.bio-mega-pdf-link:hover,.bio-mega-pdf-link:focus-visible {background:#fff;border-color:#246b93;outline:none;}
+.bio-mega-pdf-icon {
+  width:26px;height:32px;box-sizing:border-box;display:grid;place-items:end center;padding-bottom:5px;
+  position:relative;background:#fff;border:1.5px solid #246b93;border-radius:3px;
+  color:#246b93;font:700 8px/1 'Inter',system-ui,sans-serif;
+}
+.bio-mega-pdf-icon::after {content:"";position:absolute;top:0;right:0;width:7px;height:7px;background:#dcecf4;border-left:1px solid #246b93;border-bottom:1px solid #246b93;border-bottom-left-radius:2px;}
+.bio-mega-pdf-copy {display:grid;gap:4px;min-width:0;}
+.bio-mega-pdf-copy strong {color:#142c46;font:600 12px/1.25 'Inter',system-ui,sans-serif;}
+.bio-mega-pdf-copy small {color:#637387;font:400 10px/1.25 'Inter',system-ui,sans-serif;}
+.bio-mega-pdf-download {font:600 19px/1 'Inter',system-ui,sans-serif;justify-self:center;}
+@media(width >= 768px) {
+  /* Keep choices left and the associated preview/downloads right in these menus. */
+  .bio-mega-menu[data-document-group='true'] .bio-mega-options {grid-column:1;grid-row:1;}
+  .bio-mega-menu[data-document-group='true'] .bio-mega-preview {grid-column:2;grid-row:1;}
+}
+@media(width < 768px) {
+  .bio-mega-mobile-pdfs {margin:0 8px 8px 16px;}
+  .bio-mega-mobile-pdfs .bio-mega-pdf-link {min-height:44px;}
+}
+@media(prefers-reduced-motion:reduce){.bio-mega-pdf-link{transition:none;}}

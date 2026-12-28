@@ -1,5 +1,5 @@
 import { applyRollingText } from './link-motion.js';
-import { mountMegaMenu } from './mega-menu.js?v=nav-impact-14';
+import { mountMegaMenu } from './mega-menu.js?v=pdf-resources-1';
 export function mountNavigation() {
   const nav = document.querySelector('.bio-nav');
   if (!nav || nav.dataset.initialized) return;

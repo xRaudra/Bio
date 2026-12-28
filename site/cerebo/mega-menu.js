@@ -6,7 +6,29 @@ const visuals = {
   profile: ['CEREBO_v37_04_side_profile.webp', 'CEREBO side profile and handle'],
   opposite: ['CEREBO_v37_05_opposite.webp', 'CEREBO opposite side'],
   brand: ['bioscan-logo.webp', 'Bioscan Research logo'],
+  research: ['audience-researchers-edge.png', 'Clinical research laboratory microscope'],
 };
+
+// Link directly to public publisher/institution PDFs. No unapproved manuals,
+// specification sheets, certificates or fabricated files are presented as downloads.
+const documents = {
+  triage: {label:'AI-assisted triage after head injury',source:'World Neurosurgery: X · 2024',href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10904977/pdf/',filename:'CEREBO-ai-assisted-triage-2024.pdf'},
+  screening: {label:'Portable CEREBO screening study',source:'IJMPR · 2025',href:'https://ijmpr.in/article/download/pdf/3083/',filename:'CEREBO-portable-screening-study-2025.pdf'},
+  icmr: {label:'ICMR annual report 2023–24',source:'ICMR · CEREBO feature',href:'https://www.icmr.gov.in/icmrobject/uploads/Documents/1744706555_icmr_annualreport_2023-24_78804328_1.pdf#page=114',filename:'ICMR-Annual-Report-2023-24.pdf'},
+  birac: {label:'BIRAC product catalogue',source:'BIRAC · CEREBO entry',href:'https://birac.nic.in/webcontent/1656069688_Product_Brochure.pdf#page=23',filename:'BIRAC-Product-Catalogue.pdf'}
+};
+function documentLink(doc){
+  const link=document.createElement('a');
+  link.className='bio-mega-pdf-link';
+  link.href=doc.href;
+  link.target='_blank';link.rel='noopener noreferrer';link.download=doc.filename;
+  link.setAttribute('aria-label', 'Open or download PDF: '+doc.label+' (opens in a new tab if direct download is unavailable)');
+  link.innerHTML='<span class="bio-mega-pdf-icon" aria-hidden="true">PDF</span><span class="bio-mega-pdf-copy"><strong></strong><small></small></span><span class="bio-mega-pdf-download" aria-hidden="true">↓</span>';
+  link.querySelector('strong').textContent=doc.label;
+  link.querySelector('small').textContent=doc.source;
+  return link;
+}
+function documentLinks(item){return (item.documents||[]).map(key=>documentLink(documents[key]));}
 
 const groups = {
   cerebo: {
@@ -40,8 +62,8 @@ const groups = {
   clinical: {
     title: "Research",
     items: [
-      {"label":"Clinical Studies","description":"Explore published clinical research.","href":"#clinical-evidence","image":"product","title":"Science behind the screening process.","text":"Review the clinical evidence and study information."},
-      {"label":"Publications","description":"Find research publications.","href":"#clinical-evidence","image":"display","title":"Research and publications.","text":"Explore published studies and their original research records."},
+      {"label":"Clinical Studies","description":"Explore published clinical research.","href":"#clinical-evidence","image":"research","title":"Science behind the screening process.","text":"Review the clinical evidence and study information.",documents:["triage","screening"]},
+      {"label":"Publications","description":"Find research publications.","href":"#clinical-evidence","image":"research","title":"Research and publications.","text":"Explore selected published studies and their original research records.",documents:["triage","screening"]},
       {"label":"Certifications & Approvals","description":"Certification details are pending client confirmation.","href":"#clinical-evidence","image":"brand","title":"Certifications & Approvals.","text":"Certification and approval information will be added once confirmed by the client."},
     ],
   },
@@ -68,7 +90,7 @@ const groups = {
     items: [
       {"label":"News & Media","description":"Explore recent company milestones.","href":"#resources","image":"brand","title":"News & Media.","text":"Explore current company and research milestones."},
       {"label":"Blogs & Insights","description":"Explore research insights; dedicated articles are pending.","href":"#clinical-evidence","image":"sensor","title":"Blogs & Insights.","text":"Explore published research while dedicated articles are being prepared."},
-      {"label":"Downloads","description":"Resource files are pending client confirmation.","href":"#resources","image":"display","title":"Downloads.","text":"Resource files will be added once approved by the client."},
+      {"label":"Downloads","description":"Access published research and public resources.","href":"#resources","image":"display","title":"Downloads.","text":"Access public research and institutional resources.",documents:["triage","screening","icmr","birac"]},
       {"label":"FAQ's","description":"Find answers about the device.","href":"#faq","image":"product","title":"CEREBO® questions, answered.","text":"Explore common questions about the device and its technology."},
     ],
   },
@@ -81,9 +103,10 @@ export function mountMegaMenu(nav, links, compact) {
   panel.setAttribute('role', 'group');
   panel.hidden = true;
   panel.innerHTML = `
-    <div class="bio-mega-preview" aria-hidden="true">
+    <div class="bio-mega-preview">
       <div class="bio-mega-art"><img alt="" width="320" height="230" decoding="async"></div>
       <div class="bio-mega-preview-copy"><h2></h2><p></p></div>
+      <div class="bio-mega-documents" aria-label="PDF documents" hidden></div>
     </div>
     <div class="bio-mega-options">
       <p class="bio-mega-group"></p>
@@ -94,6 +117,7 @@ export function mountMegaMenu(nav, links, compact) {
   const image = preview.querySelector('img');
   const previewTitle = preview.querySelector('h2');
   const previewCopy = preview.querySelector('p');
+  const pdfList = preview.querySelector('.bio-mega-documents');
   const groupTitle = panel.querySelector('.bio-mega-group');
   const list = panel.querySelector('.bio-mega-list');
   const triggers = [...links.querySelectorAll('[data-mega-group]')];
@@ -122,13 +146,17 @@ export function mountMegaMenu(nav, links, compact) {
   function selectItem(item, link) {
     if (compact.matches || activeItem === item) return;
     activeItem = item;
-    list.querySelectorAll('a').forEach(option => option.dataset.previewSelected = String(option === link));
+    list.querySelectorAll('.bio-mega-item').forEach(option => option.dataset.previewSelected = String(option === link));
     const [file, alt] = visuals[item.image];
     image.src = asset + file;
     image.alt = alt;
     preview.dataset.visual = item.image;
     previewTitle.textContent = item.title;
     previewCopy.textContent = item.text;
+    const files=documentLinks(item);
+    pdfList.replaceChildren(...files);
+    pdfList.hidden=files.length===0;
+    preview.dataset.hasDocuments=String(files.length>0);
     if (!reduceMotion.matches) preview.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
   }
 
@@ -141,6 +169,7 @@ export function mountMegaMenu(nav, links, compact) {
     activeItem = null;
     triggers.forEach(item => item.setAttribute('aria-expanded', String(item === trigger)));
     groupTitle.textContent = group.title;
+    panel.dataset.documentGroup = String(group.items.some(item => item.documents?.length));
     panel.setAttribute('aria-label', `${group.title} submenu`);
     list.replaceChildren(...group.items.map(item => {
       const row = document.createElement('li');
@@ -156,6 +185,10 @@ export function mountMegaMenu(nav, links, compact) {
       link.addEventListener('pointerenter', () => selectItem(item, link));
       link.addEventListener('focus', () => selectItem(item, link));
       row.append(link);
+      if(compact.matches && item.documents?.length){
+        const files=document.createElement('div');files.className='bio-mega-mobile-pdfs';
+        files.append(...documentLinks(item));row.append(files);
+      }
       return row;
     }));
     if (compact.matches) {
@@ -193,7 +226,8 @@ export function mountMegaMenu(nav, links, compact) {
   panel.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(true); }
     else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      const options = [...list.querySelectorAll('a')];
+      if(document.activeElement?.classList.contains('bio-mega-pdf-link'))return;
+      const options = [...list.querySelectorAll('.bio-mega-item')];
       const index = options.indexOf(document.activeElement);
       event.preventDefault();
       options[(index + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length]?.focus();
