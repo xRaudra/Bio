@@ -161,14 +161,33 @@ function technologyDemo(index,card) {
   // Use the same transparent product renders as the website's device gallery.
   // Crops remove only the transparent margins; the actual housing remains intact.
   const probe=new Image(),display=new Image();
+  let workflowRenderer=null,workflowRequested=false;
+  function loadWorkflow(){
+    if(workflowRequested||reduced.matches||navigator.connection?.saveData)return;
+    workflowRequested=true;
+    import('./viewer.bundle.js?v=journey-5').then(m=>m.createWorkflowRenderer(assets+'CEREBO_v37.glb')).then(renderer=>{
+      workflowRenderer=renderer;figure.dataset.model='3d';sync();
+    }).catch(error=>{figure.dataset.model='poster';console.warn('Workflow 3D unavailable; using product render',error);});
+  }
   const probeCrop=[45,44,697,969],displayCrop=[45,45,536,977];
-  function downwardProbe(x,y,h){
+  function downwardProbe(x,y,h,phase){
+    if(workflowRenderer){
+      const p=workflowRenderer.pose('probe',phase),scale=h/Math.max(1,p.height);
+      const anchorX=x+h*.34,anchorY=y+h-2;
+      ctx.drawImage(p.canvas,anchorX-p.anchorX*scale,anchorY-p.anchorY*scale,320*scale,320*scale);
+      return;
+    }
     const [sx,sy,sw,sh]=probeCrop,w=h*sh/sw;
     if(!probe.complete||!probe.naturalWidth)return;
     ctx.save();ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);
     ctx.drawImage(probe,sx,sy,sw,sh,0,0,h,w);ctx.restore();
   }
-  function resultDevice(cx,y,h){
+  function resultDevice(cx,y,h,phase){
+    if(workflowRenderer){
+      const p=workflowRenderer.pose('display',phase),scale=h/Math.max(1,p.height);
+      ctx.drawImage(p.canvas,cx-(p.left+p.right)*.5*scale,y-p.top*scale,320*scale,320*scale);
+      return;
+    }
     const [sx,sy,sw,sh]=displayCrop,w=h*sw/sh;
     if(!display.complete||!display.naturalWidth)return;
     ctx.drawImage(display,sx,sy,sw,sh,cx-w/2,y,w,h);
@@ -189,14 +208,14 @@ function technologyDemo(index,card) {
       text('CEREBO®',258,24,11,blue,'left',600);
       text('Optical sensors',258,37,9,muted);
       curve([[252,44],[203,44],[170,68]],line,1,[2,3]);
-      downwardProbe(141,1,73);
+      downwardProbe(141,1,73,phase);
       const paths=[[[161,72],[151,88],[133,107],[145,124]],[[166,72],[166,92],[168,106],[174,124]],[[171,72],[188,89],[205,110],[200,124]]];
       paths.forEach((p,i)=>{curve(p,blue,1.6);arrow(p[3][0],p[3][1],Math.PI/2,blue);pulse(p,phase,blue,i*.17);});
     }else if(index===1){
       text('More light returns',89,8,10,blue,'center',600);
       text('Greater absorption',270,8,10,'#98676a','center',600);
       tissue(8,76,164,56);tissue(188,76,164,56);
-      downwardProbe(61,15,59);downwardProbe(241,15,59);
+      downwardProbe(61,15,59,phase);downwardProbe(241,15,59,phase);
       box(250,107,35,19,8,'rgba(170,95,95,.18)',null);
       curve([[180,18],[180,132]],line,1,[3,4]);
       const a=[[75,72],[47,91],[50,123],[86,120]],b=[[86,120],[115,118],[115,90],[86,72]];
@@ -220,7 +239,7 @@ function technologyDemo(index,card) {
       nodes.forEach((p,i)=>dot(...p,3.7,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
       curve([[112,67],[127,67]],blue,1.4);arrow(127,67,0,blue);
       curve([[231,67],[246,67]],blue,1.4);arrow(246,67,0,blue);
-      resultDevice(300.5,33,67);
+      resultDevice(300.5,33,67,phase);
       text('Supports clinical judgement',180,124,10,muted,'center');
     }
   }
@@ -231,6 +250,7 @@ function technologyDemo(index,card) {
     frame=requestAnimationFrame(update);
   }
   const sync=()=>{
+    if(visible)loadWorkflow();
     if(visible&&card.dataset.active==='true'&&!reduced.matches){
       if(!frame)frame=requestAnimationFrame(update);
     }else{if(frame)cancelAnimationFrame(frame);frame=0;draw(.45);}
@@ -589,7 +609,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-4');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-5');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
