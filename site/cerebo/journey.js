@@ -359,7 +359,9 @@ function prepareScenes(home) {
     if(!section||!heading||!grid)continue;
     const slot=deviceSlot(scene);
     slot.classList.add('bio-audience-model-tile');
-    grid.append(slot);
+    const header=element('div','bio-audience-header');
+    section.insertBefore(header,heading);
+    header.append(heading,slot);
     section.classList.add('bio-scene');
     result.set(section,[{slot,section,yaw,side:'center',kind:'section',scene}]);
   }
