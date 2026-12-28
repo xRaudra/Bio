@@ -475,15 +475,15 @@ export function mountJourney(root, home, showcase) {
       width=Math.min(rect.width,520,rect.height*.88);height=width*1.25;
     } else if(entry.scene==='feature-card') {
       const probe=entry.workflowMode==='probe';
-      width=Math.min(rect.width*(probe?.60:.56),rect.height*(probe?.94:.90),350);
+      width=probe?Math.min(rect.width*.46,rect.height*.72,280):Math.min(rect.width*.56,rect.height*.90,350);
       height=width*1.25;
       if(probe){
         // Dock the actual optical window at the curved scalp contact point.
         const sensor=viewer?.getWorkflowTargetSensor?.()??{x:.18,y:.23};
         const scale=width/440,dx=(sensor.x-.5)*440*scale,dy=(sensor.y-.5)*550*scale;
-        const angle=-72*Math.PI/180,c=Math.cos(angle),sn=Math.sin(angle);
-        x=rect.left+rect.width*(178/360)-(dx*c-dy*sn);
-        y=scrollY+rect.top+rect.height*(139/252)-(dx*sn+dy*c);
+        // The probe is tilted in 3D, so the stage itself stays upright.
+        x=rect.left+rect.width*(178/360)-dx;
+        y=scrollY+rect.top+rect.height*(139/252)-dy;
       }else{
         x=rect.left+rect.width*(256/360);
         y=scrollY+rect.top+rect.height*(117/252);
@@ -492,7 +492,7 @@ export function mountJourney(root, home, showcase) {
     } else {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
-    const roll=entry.scene==='feature-card'?(entry.workflowMode==='probe'?-72:0):entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
+    const roll=entry.scene==='feature-card'?0:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
     return {...entry,anchorY:y,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
@@ -591,13 +591,24 @@ export function mountJourney(root, home, showcase) {
       return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*252/rect.height};
     };
     const center=project(optodes.center),source=project(optodes.source),detector=project(optodes.detector);
-    const close=Math.abs(center.x-178)<3&&Math.abs(center.y-139)<3;
+    const close=Math.abs(center.x-178)<4&&Math.abs(center.y-139)<4;
     const stageSettled=Math.abs(p.x-target.x)<1.5&&Math.abs(p.scale-target.scale)<.004&&Math.abs(p.roll-target.roll)<.35;
     const landed=optodes.settled&&stageSettled&&close&&stage.style.visibility==='visible';
+    // Once the true 3D pose settles, request a final contact alignment pass.
+    if(!landed)scheduleFrame();
     return {center,source,detector,landed};
   };
   function renderMotion(now) {
     if(!target||!displayed)return;
+    if((target.zone==='feature-0'||target.zone==='feature-1')&&viewer){
+      const optical=viewer.getWorkflowOptodes?.(),rect=target.slot?.querySelector('canvas')?.getBoundingClientRect();
+      if(optical?.settled&&rect?.width&&rect.height){
+        // Align the real projected optical face to the fixed scalp apex,
+        // correcting for camera perspective instead of relying on an estimate.
+        target.x=rect.left+rect.width*(178/360)-(optical.center.x-.5)*440*target.scale;
+        target.y=rect.top+rect.height*(139/252)-(optical.center.y-.5)*550*target.scale;
+      }
+    }
     const dt=lastFrame?Math.min(50,now-lastFrame):16.7;
     lastFrame=now;
     // The vertical coordinate follows scroll in the same animation frame;
@@ -692,7 +703,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-7');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-8');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
