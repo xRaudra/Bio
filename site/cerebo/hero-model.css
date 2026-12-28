@@ -2799,3 +2799,21 @@ header[data-framer-name="Hero"] .bio-hero-canvas {pointer-events:none;}
 @media(max-width:767px){
   .bio-home-content .bio-scene-feature-stack .bio-feature-demo {max-width:480px;}
 }
+
+/* Features: remove only the full-height glass plane. Leave the four
+   callout cards in their original grid positions and keep their glass finish. */
+.bio-home-content .bio-product-features .bio-feature-glass-plane {
+  display:none!important;
+}
+.bio-home-content .bio-product-features .bio-feature-ticks {
+  clip-path:none;
+}
+@media(min-width:901px) {
+  /* The original device track is 2.09fr beside a .91fr principles track.
+     Offset its 90%-wide instrument to the midpoint of the complete grid,
+     without changing either track or the callout placement. */
+  .bio-home-content .bio-product-features .bio-feature-instrument,
+  .bio-home-content .bio-product-features .bio-product-feature-device {
+    left:calc(-16.77% - var(--feature-gap,32px) / 2);
+  }
+}
