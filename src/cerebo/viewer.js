@@ -87,23 +87,30 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   pivot.add(model);
   scene.add(pivot);
 
-  // Locate the actual rubber grip in the GLB. Sample a horizontal slice
-  // through its middle, rather than anchoring the cue to the canvas.
-  let gripMesh = null;
+  // Track a cross-section near the lower end of the real handle. The
+  // rubber grip defines the height; the main polymer shell defines its width.
+  let gripMesh = null, bodyMesh = null;
   model.traverse(node => {
-    if (!gripMesh && node.isMesh && /grip.*wraparound.*overmold/i.test(node.name)) gripMesh = node;
+    if (!node.isMesh) return;
+    if (!gripMesh && /grip.*wraparound.*overmold/i.test(node.name)) gripMesh = node;
+    if (!bodyMesh && /main.*sculpted.*head/i.test(node.name)) bodyMesh = node;
   });
+  const trackMesh = bodyMesh || gripMesh;
   const gripPoint = new THREE.Vector3();
   const projectedGrip = new THREE.Vector3();
   const projectedEdge = new THREE.Vector3();
   let gripEdges = null;
-  if (gripMesh && gripMesh.geometry?.attributes.position) {
-    const geometry = gripMesh.geometry;
+  if (gripMesh && trackMesh?.geometry?.attributes.position) {
+    gripMesh.geometry.computeBoundingBox();
+    const gripBounds = gripMesh.geometry.boundingBox;
+    const gripY = gripBounds.min.y + (gripBounds.max.y - gripBounds.min.y) * .12;
+    const localGuide = trackMesh.worldToLocal(gripMesh.localToWorld(new THREE.Vector3(0,gripY,0)));
+    const geometry = trackMesh.geometry;
     geometry.computeBoundingBox();
     const bounds = geometry.boundingBox;
     const positions = geometry.attributes.position;
-    const y = (bounds.min.y + bounds.max.y) / 2;
-    const band = (bounds.max.y - bounds.min.y) * .08;
+    const y = localGuide.y;
+    const band = (bounds.max.y - bounds.min.y) * (trackMesh === bodyMesh ? .025 : .08);
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     for (let i = 0; i < positions.count; i++) {
       if (Math.abs(positions.getY(i) - y) > band) continue;
@@ -111,33 +118,68 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
       minX = Math.min(minX, x); maxX = Math.max(maxX, x);
       minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
     }
-    if (!Number.isFinite(minX)) {
-      minX = bounds.min.x; maxX = bounds.max.x;
-      minZ = bounds.min.z; maxZ = bounds.max.z;
+    if (Number.isFinite(minX)) {
+      gripPoint.set((minX + maxX) / 2, y, (minZ + maxZ) / 2);
+      gripEdges = [
+        new THREE.Vector3(minX,y,minZ),new THREE.Vector3(minX,y,maxZ),
+        new THREE.Vector3(maxX,y,minZ),new THREE.Vector3(maxX,y,maxZ)
+      ];
     }
-    gripPoint.set((minX + maxX) / 2, y, (minZ + maxZ) / 2);
-    gripEdges = [
-      new THREE.Vector3(minX,y,minZ),new THREE.Vector3(minX,y,maxZ),
-      new THREE.Vector3(maxX,y,minZ),new THREE.Vector3(maxX,y,maxZ)
-    ];
   }
 
+  // Conservative silhouette bounds. Subdivide the large molded shell so
+  // its empty head/handle corners do not add excessive space to the label.
+  const silhouette = [];
+  function addCorners(mesh, bounds) {
+    const corners=[];
+    for (const x of [bounds.min.x,bounds.max.x])
+      for (const y of [bounds.min.y,bounds.max.y])
+        for (const z of [bounds.min.z,bounds.max.z])
+          corners.push(new THREE.Vector3(x,y,z));
+    silhouette.push({mesh,corners});
+  }
+  model.traverse(node => {
+    if (!node.isMesh || !node.geometry?.attributes.position) return;
+    node.geometry.computeBoundingBox();
+    const bounds=node.geometry.boundingBox;
+    if (node !== bodyMesh) {addCorners(node,bounds);return;}
+    const bands=Array.from({length:16},()=>new THREE.Box3());
+    const point=new THREE.Vector3(),positions=node.geometry.attributes.position;
+    const range=Math.max(1e-8,bounds.max.y-bounds.min.y);
+    for(let i=0;i<positions.count;i++){
+      point.fromBufferAttribute(positions,i);
+      const band=Math.min(15,Math.max(0,Math.floor((point.y-bounds.min.y)/range*16)));
+      bands[band].expandByPoint(point);
+    }
+    for(const band of bands)if(!band.isEmpty())addCorners(node,band);
+  });
+
   function updateGripCue() {
-    if (!gripMesh || !gripEdges || !media.querySelector('.bio-rotate-cue')) return;
-    // The world transform includes both the model's yaw and user camera
-    // rotation; projection places the cue on the real grip at every angle.
-    gripMesh.localToWorld(projectedGrip.copy(gripPoint)).project(camera);
+    if (!trackMesh || !gripEdges || !media.querySelector('.bio-rotate-cue')) return;
+    projectedGrip.copy(gripPoint).applyMatrix4(trackMesh.matrixWorld).project(camera);
     if (!Number.isFinite(projectedGrip.x) || !Number.isFinite(projectedGrip.y)) return;
     let left = Infinity, right = -Infinity;
     for (const edge of gripEdges) {
-      gripMesh.localToWorld(projectedEdge.copy(edge)).project(camera);
+      projectedEdge.copy(edge).applyMatrix4(trackMesh.matrixWorld).project(camera);
       left = Math.min(left, projectedEdge.x);
       right = Math.max(right, projectedEdge.x);
     }
-    const width = THREE.MathUtils.clamp((right - left) * 50 * 1.75, 27, 48);
-    media.style.setProperty('--bio-cue-x',((projectedGrip.x + 1) * 50).toFixed(3) + '%');
-    media.style.setProperty('--bio-cue-y',((1 - projectedGrip.y) * 50).toFixed(3) + '%');
+    const width = THREE.MathUtils.clamp((right - left) * 50 * 2.10, 33, 56);
+    const cueX = (1 + (left + right) / 2) * 50;
+    const cueY = (1 - projectedGrip.y) * 50;
+    let bottom = -Infinity;
+    for (const {mesh,corners} of silhouette) for (const corner of corners) {
+      projectedEdge.copy(corner).applyMatrix4(mesh.matrixWorld).project(camera);
+      if(Number.isFinite(projectedEdge.y)) bottom=Math.max(bottom,(1-projectedEdge.y)*50);
+    }
+    const arrowHeight = media.clientWidth * width / 100 * 66 / 180;
+    const cueTop = media.clientHeight * cueY / 100 - arrowHeight / 2;
+    const modelBottom = media.clientHeight * bottom / 100;
+    const labelTop = Math.max(arrowHeight+8,modelBottom-cueTop+8);
+    media.style.setProperty('--bio-cue-x',cueX.toFixed(3) + '%');
+    media.style.setProperty('--bio-cue-y',cueY.toFixed(3) + '%');
     media.style.setProperty('--bio-cue-width',width.toFixed(3) + '%');
+    if(Number.isFinite(labelTop))media.style.setProperty('--bio-cue-label-top',labelTop.toFixed(2)+'px');
     media.dataset.gripTracked = 'true';
   }
 
