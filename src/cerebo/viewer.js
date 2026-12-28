@@ -87,6 +87,60 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   pivot.add(model);
   scene.add(pivot);
 
+  // Locate the actual rubber grip in the GLB. Sample a horizontal slice
+  // through its middle, rather than anchoring the cue to the canvas.
+  let gripMesh = null;
+  model.traverse(node => {
+    if (!gripMesh && node.isMesh && /grip.*wraparound.*overmold/i.test(node.name)) gripMesh = node;
+  });
+  const gripPoint = new THREE.Vector3();
+  const projectedGrip = new THREE.Vector3();
+  const projectedEdge = new THREE.Vector3();
+  let gripEdges = null;
+  if (gripMesh && gripMesh.geometry?.attributes.position) {
+    const geometry = gripMesh.geometry;
+    geometry.computeBoundingBox();
+    const bounds = geometry.boundingBox;
+    const positions = geometry.attributes.position;
+    const y = (bounds.min.y + bounds.max.y) / 2;
+    const band = (bounds.max.y - bounds.min.y) * .08;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (let i = 0; i < positions.count; i++) {
+      if (Math.abs(positions.getY(i) - y) > band) continue;
+      const x = positions.getX(i), z = positions.getZ(i);
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+    }
+    if (!Number.isFinite(minX)) {
+      minX = bounds.min.x; maxX = bounds.max.x;
+      minZ = bounds.min.z; maxZ = bounds.max.z;
+    }
+    gripPoint.set((minX + maxX) / 2, y, (minZ + maxZ) / 2);
+    gripEdges = [
+      new THREE.Vector3(minX,y,minZ),new THREE.Vector3(minX,y,maxZ),
+      new THREE.Vector3(maxX,y,minZ),new THREE.Vector3(maxX,y,maxZ)
+    ];
+  }
+
+  function updateGripCue() {
+    if (!gripMesh || !gripEdges || !media.querySelector('.bio-rotate-cue')) return;
+    // The world transform includes both the model's yaw and user camera
+    // rotation; projection places the cue on the real grip at every angle.
+    gripMesh.localToWorld(projectedGrip.copy(gripPoint)).project(camera);
+    if (!Number.isFinite(projectedGrip.x) || !Number.isFinite(projectedGrip.y)) return;
+    let left = Infinity, right = -Infinity;
+    for (const edge of gripEdges) {
+      gripMesh.localToWorld(projectedEdge.copy(edge)).project(camera);
+      left = Math.min(left, projectedEdge.x);
+      right = Math.max(right, projectedEdge.x);
+    }
+    const width = THREE.MathUtils.clamp((right - left) * 50 * 1.75, 27, 48);
+    media.style.setProperty('--bio-cue-x',((projectedGrip.x + 1) * 50).toFixed(3) + '%');
+    media.style.setProperty('--bio-cue-y',((1 - projectedGrip.y) * 50).toFixed(3) + '%');
+    media.style.setProperty('--bio-cue-width',width.toFixed(3) + '%');
+    media.dataset.gripTracked = 'true';
+  }
+
   let initialDistance = 0;
   let active = false;
   let visible = false;
@@ -165,6 +219,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
     const currentYaw = pivot.rotation.y;
     pivot.rotation.y = reducedMotion.matches ? targetYaw : THREE.MathUtils.damp(currentYaw, targetYaw, 5, delta);
     renderer.render(scene, camera);
+    updateGripCue();
     frames++;
     // Expose minimal diagnostic state for the automated interaction test.
     host.dataset.yaw = pivot.rotation.y.toFixed(5);
@@ -226,6 +281,7 @@ export async function createViewer({ section, media, host, modelUrl, scrollMode 
   resize();
   reset(true);
   renderer.render(scene, camera);
+  updateGripCue();
   host.dataset.triangles = String(renderer.info.render.triangles);
   host.dataset.drawCalls = String(renderer.info.render.calls);
 
