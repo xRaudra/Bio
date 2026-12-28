@@ -1,28 +1,11 @@
 const asset = '/cerebo/assets/';
 
+// The hero remains a non-interactive product preview on non-journey devices.
 export function mountHeroModel(root) {
   const shell = document.createElement('div');
   shell.className = 'bio-hero-model';
   shell.dataset.state = 'poster';
-  shell.innerHTML = `
-    <div class="bio-hero-media">
-      <img class="bio-hero-poster" src="${asset}CEREBO_v37_01_side_three_quarter.webp" alt="CEREBO handheld screening device" decoding="async" fetchpriority="high">
-      <div class="bio-hero-canvas" hidden></div>
-    </div>
-    <div class="bio-hero-controls" hidden>
-      <span class="bio-hero-control-hint">Drag to Rotate</span>
-    </div>
-    <button class="bio-hero-enable" type="button" hidden>Explore in 3D</button>
-    <p class="bio-hero-status" role="status" aria-live="polite"></p>`;
-  const media = shell.querySelector('.bio-hero-media');
-  const host = shell.querySelector('.bio-hero-canvas');
-  const poster = shell.querySelector('.bio-hero-poster');
-  const controls = shell.querySelector('.bio-hero-controls');
-  const enable = shell.querySelector('.bio-hero-enable');
-  const status = shell.querySelector('.bio-hero-status');
-  let viewer;
-  let loading;
-
+  shell.innerHTML = `<div class="bio-hero-media"><img class="bio-hero-poster" src="${asset}CEREBO_v37_01_side_three_quarter.webp" alt="CEREBO handheld screening device" decoding="async" fetchpriority="high"></div>`;
   function place() {
     const candidates = [...root.querySelectorAll('header[data-framer-name="Hero"] [data-framer-name="Phone Sticky"]')];
     const target = candidates.find(element => element.getBoundingClientRect().width > 0) || candidates[0];
@@ -31,46 +14,56 @@ export function mountHeroModel(root) {
   place();
   new MutationObserver(() => { if (!shell.isConnected || !shell.parentElement?.getBoundingClientRect().width) place(); }).observe(root, { childList: true, subtree: true });
   window.addEventListener('resize', place, { passive: true });
+}
 
-  function fallback(error) {
-    if (error) console.warn('The hero product viewer could not initialize', error);
-    shell.dataset.state = 'fallback';
-    host.hidden = true;
-    poster.hidden = false;
-    controls.hidden = true;
-    enable.hidden = true;
-    status.textContent = 'Product preview';
+// Tablets, mobile and reduced-motion visitors use a stationary viewer at Meet CEREBO.
+export function mountMeetRotation(section) {
+  const wordmark=section?.querySelector('.bio-meet-wordmark');
+  if(!wordmark || section.dataset.meetBound==='true')return;
+  section.dataset.meetBound='true';
+  const hint=document.createElement('div');
+  hint.className='bio-meet-rotate-hint';
+  hint.innerHTML='<span>Drag to Rotate</span>';
+  wordmark.append(hint);
+  const host=document.createElement('div');
+  host.className='bio-meet-local-viewer';
+  host.hidden=true;
+  wordmark.append(host);
+  let viewer, loading=false, visible=false, failed=false;
+  const shared=()=>document.body.classList.contains('bio-journey-active')&&innerWidth>=1200;
+  function update() {
+    const local=!shared();
+    host.hidden=!local||(!viewer&&!loading);
+    if(!local){
+      viewer?.setActive(false);
+      section.dataset.localReady='false';
+      return;
+    }
+    section.dataset.meetRotation=String(!!viewer);
+    section.dataset.localReady=String(!!viewer);
+    if(viewer){viewer.setActive(visible);return;}
+    if(!visible||loading||failed||navigator.connection?.saveData)return;
+    loading=true;
+    host.hidden=false;
+    import('./viewer.bundle.js?v=rotation-only-1').then(module=>module.createViewer({
+      section:()=>section,media:host,host,modelUrl:asset+'CEREBO_v37.glb',fitScale:.68,
+    })).then(result=>{
+      viewer=result;
+      host.querySelector('canvas')?.setAttribute('aria-label','Interactive CEREBO device. Drag or use arrow keys to rotate. Press Home to reset.');
+      loading=false;
+      update();
+    }).catch(error=>{
+      console.warn('Meet CEREBO interactive preview unavailable',error);
+      failed=true;loading=false;host.hidden=true;
+    });
   }
-
-  async function initialize() {
-    if (loading || viewer) return;
-    let probe;
-    try { probe = document.createElement('canvas').getContext('webgl2'); }
-    catch (error) { fallback(error); return; }
-    if (!probe) { fallback(); return; }
-    probe.getExtension('WEBGL_lose_context')?.loseContext();
-    shell.dataset.state = 'loading';
-    status.textContent = 'Loading interactive 3D…';
-    enable.hidden = true;
-    host.hidden = false;
-    loading = import('./viewer.bundle.js?v=rotation-only-1').then(module => module.createViewer({
-      section: () => shell.closest('header'), media, host, modelUrl: `${asset}CEREBO_v37.glb`, ...(matchMedia('(min-width:1200px)').matches ? {scrollMode:'hero'} : {}), fitScale: .68,
-    })).then(result => {
-      viewer = result;
-      host.querySelector('canvas')?.setAttribute('aria-label', 'Interactive CEREBO device. Drag or use arrow keys to rotate. Press Home to reset.');
-      viewer.setActive(true);
-      shell.dataset.state = 'ready';
-      poster.hidden = true;
-      controls.hidden = false;
-      status.textContent = '';
-    }).catch(fallback);
-  }
-  enable.addEventListener('click', initialize);
-  if (navigator.connection?.saveData) enable.hidden = false;
-  else {
-    const visible = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { visible.disconnect(); initialize(); }
-    }, { rootMargin: '120px 0px' });
-    visible.observe(media);
-  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      visible=entries.some(entry=>entry.isIntersecting);
+      update();
+    },{rootMargin:'100px 0px'});
+    observer.observe(wordmark);
+  }else{visible=true;update();}
+  window.addEventListener('resize',update,{passive:true});
+  update();
 }
