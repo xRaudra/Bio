@@ -111,15 +111,18 @@ function alignProductFeatureConnectors(section) {
 }
 
 /* Small explanatory diagrams, intentionally schematic rather than clinical imagery. */
+let workflowSensorPoint=null;
 function technologyDemo(index,card) {
-  const figure=element('div','bio-feature-demo');
-  const canvas=element('canvas','bio-feature-demo-canvas');
+  const figure=element('div','bio-flow-demo');
+  figure.style.cssText='width:100%;min-width:0;aspect-ratio:3/2;position:relative;align-self:center;';
+  const canvas=element('canvas','bio-flow-demo-canvas');
+  canvas.style.cssText='display:block;width:100%;height:auto;aspect-ratio:3/2;';
   const labels=[
     'Illustration: near-infrared light travels through scalp and skull into tissue.',
     'Illustration: light scatters back from tissue; higher absorption changes the returned signal.',
     'Illustration: optical signals are processed by machine learning to support a screening result.'
   ];
-  canvas.width=720;canvas.height=280;
+  canvas.width=720;canvas.height=480;
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label',labels[index]||'Illustrative technology diagram');
   figure.append(canvas);
@@ -158,39 +161,20 @@ function technologyDemo(index,card) {
     const y=u*u*u*points[0][1]+3*u*u*t*points[1][1]+3*u*t*t*points[2][1]+t*t*t*points[3][1];
     dot(x,y,5,color,.14);dot(x,y,2.6,color,.95);
   }
-  // Use the same transparent product renders as the website's device gallery.
-  // Crops remove only the transparent margins; the actual housing remains intact.
   const probe=new Image(),display=new Image();
-  let workflowRenderer=null,workflowRequested=false;
-  function loadWorkflow(){
-    if(workflowRequested||reduced.matches||navigator.connection?.saveData)return;
-    workflowRequested=true;
-    import('./viewer.bundle.js?v=journey-5').then(m=>m.createWorkflowRenderer(assets+'CEREBO_v37.glb')).then(renderer=>{
-      workflowRenderer=renderer;figure.dataset.model='3d';sync();
-    }).catch(error=>{figure.dataset.model='poster';console.warn('Workflow 3D unavailable; using product render',error);});
-  }
   const probeCrop=[45,44,697,969],displayCrop=[45,45,536,977];
-  function downwardProbe(x,y,h,phase){
-    if(workflowRenderer){
-      const p=workflowRenderer.pose('probe',phase),scale=h/Math.max(1,p.height);
-      const anchorX=x+h*.34,anchorY=y+h-2;
-      ctx.drawImage(p.canvas,anchorX-p.anchorX*scale,anchorY-p.anchorY*scale,320*scale,320*scale);
-      return;
+  const shared=()=>document.body.classList.contains('bio-journey-active')&&innerWidth>=1200;
+  function fallbackModel(cx,cy,h,face){
+    if(shared())return;
+    const img=face==='display'?display:probe;
+    if(!img.complete||!img.naturalWidth)return;
+    const [sx,sy,sw,sh]=face==='display'?displayCrop:probeCrop;
+    if(face==='display'){
+      const w=h*sw/sh;ctx.drawImage(img,sx,sy,sw,sh,cx-w/2,cy-h/2,w,h);
+    }else{
+      const w=h*sh/sw;ctx.save();ctx.translate(cx-w*.34,cy);ctx.rotate(-Math.PI/2);
+      ctx.drawImage(img,sx,sy,sw,sh,0,0,h,w);ctx.restore();
     }
-    const [sx,sy,sw,sh]=probeCrop,w=h*sh/sw;
-    if(!probe.complete||!probe.naturalWidth)return;
-    ctx.save();ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);
-    ctx.drawImage(probe,sx,sy,sw,sh,0,0,h,w);ctx.restore();
-  }
-  function resultDevice(cx,y,h,phase){
-    if(workflowRenderer){
-      const p=workflowRenderer.pose('display',phase),scale=h/Math.max(1,p.height);
-      ctx.drawImage(p.canvas,cx-(p.left+p.right)*.5*scale,y-p.top*scale,320*scale,320*scale);
-      return;
-    }
-    const [sx,sy,sw,sh]=displayCrop,w=h*sw/sh;
-    if(!display.complete||!display.naturalWidth)return;
-    ctx.drawImage(display,sx,sy,sw,sh,cx-w/2,y,w,h);
   }
   function tissue(x,y,w,h){
     box(x,y,w,h,7,'#e3edf2',line);
@@ -201,46 +185,45 @@ function technologyDemo(index,card) {
     ctx.restore();
   }
   function draw(phase){
-    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,140);
+    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,240);
+    const anchor=workflowSensorPoint?.(index,canvas);
+    const sx=clamp(anchor?.x??164,88,280),sy=clamp(anchor?.y??133,87,159);
+    const ty=Math.max(139,sy+5);
     if(index===0){
-      tissue(8,76,344,56);
-      text('Scalp',17,83,9);text('Skull',17,97,9);text('Brain tissue',17,119,9);
-      text('CEREBO®',258,24,11,blue,'left',600);
-      text('Optical sensors',258,37,9,muted);
-      curve([[252,44],[203,44],[170,68]],line,1,[2,3]);
-      downwardProbe(141,1,73,phase);
-      const paths=[[[161,72],[151,88],[133,107],[145,124]],[[166,72],[166,92],[168,106],[174,124]],[[171,72],[188,89],[205,110],[200,124]]];
-      paths.forEach((p,i)=>{curve(p,blue,1.6);arrow(p[3][0],p[3][1],Math.PI/2,blue);pulse(p,phase,blue,i*.17);});
+      fallbackModel(164,133,112,'probe');
+      tissue(8,ty,344,226-ty);
+      text('Scalp',17,ty+7,10);text('Skull',17,ty+21,10);text('Brain tissue',17,ty+51,10);
+      const paths=[[[sx-5,sy],[sx-12,ty+19],[sx-40,ty+43],[sx-25,219]],[[sx,sy],[sx,ty+21],[sx+3,ty+47],[sx+8,219]],[[sx+5,sy],[sx+26,ty+21],[sx+52,ty+48],[sx+36,219]]];
+      paths.forEach((p,i)=>{curve(p,blue,1.7);arrow(p[3][0],p[3][1],Math.PI/2,blue);pulse(p,phase,blue,i*.17);});
     }else if(index===1){
-      text('More light returns',89,8,10,blue,'center',600);
-      text('Greater absorption',270,8,10,'#98676a','center',600);
-      tissue(8,76,164,56);tissue(188,76,164,56);
-      downwardProbe(61,15,59,phase);downwardProbe(241,15,59,phase);
-      box(250,107,35,19,8,'rgba(170,95,95,.18)',null);
-      curve([[180,18],[180,132]],line,1,[3,4]);
-      const a=[[75,72],[47,91],[50,123],[86,120]],b=[[86,120],[115,118],[115,90],[86,72]];
-      const c=[[255,72],[225,91],[241,118],[266,116]],d=[[266,116],[292,110],[294,91],[266,72]];
-      [a,b].forEach((p,i)=>{curve(p,blue,1.6);pulse(p,phase,blue,i*.4);});
-      curve(c,blue,1.6);pulse(c,phase,blue,.15);
-      curve(d,'#99afbd',1.3,[4,4]);pulse(d,phase,'#91a8b7',.52);
-      arrow(86,72,-Math.PI*.62,blue);arrow(266,72,-Math.PI*.62,'#91a8b7');
+      fallbackModel(164,133,112,'probe');
+      tissue(8,ty,344,218-ty);
+      const left=sx-6,right=sx+6,deep=ty+54;
+      box(clamp(sx+48,180,278),ty+35,42,23,9,'rgba(170,95,95,.18)',null);
+      const a=[[left,sy],[left-54,ty+22],[left-58,deep],[left-28,deep]],b=[[left-28,deep],[left-4,deep],[left+7,ty+25],[left,sy]];
+      const c=[[right,sy],[right+57,ty+20],[right+73,deep],[right+51,deep]],d=[[right+51,deep],[right+24,deep],[right+8,ty+24],[right,sy]];
+      [a,b].forEach((p,i)=>{curve(p,blue,1.7);pulse(p,phase,blue,i*.4);});
+      curve(c,blue,1.7);pulse(c,phase,blue,.15);
+      curve(d,'#99afbd',1.4,[4,4]);pulse(d,phase,'#91a8b7',.52);
+      arrow(left,sy,-Math.PI*.62,blue);arrow(right,sy,-Math.PI*.62,'#91a8b7');
+      text('More light returns',86,231,10,blue,'center',600);
+      text('Greater absorption',270,231,10,'#98676a','center',600);
     }else{
-      box(8,28,103,77,9,'#f8fbfd',line);box(130,28,100,77,9,'#f8fbfd',line);box(249,28,103,77,9,'#f8fbfd',line);
-      text('Optical signal',59.5,17,10,blue,'center',600);
-      text('Analysis',180,17,10,blue,'center',600);
-      text('Screening result',300.5,17,10,blue,'center',600);
-      for(let j=0;j<3;j++)curve([[17,45+j*18],[102,45+j*18]],'#e0edf3',1);
-      const signal=[[17,72],[29,72],[36,60],[43,88],[52,50],[61,75],[67,66],[75,81],[85,63],[102,72]];
-      curve(signal,blue,1.6);
-      dot(18+83*phase,72,3,blue,.75);
-      const nodes=[[145,46],[145,66],[145,85],[180,53],[180,79],[214,66]];
+      box(8,24,127,72,10,'#f8fbfd',line);box(8,128,127,72,10,'#f8fbfd',line);
+      text('Optical signal',71,14,11,blue,'center',600);
+      text('Analysis',71,118,11,blue,'center',600);
+      for(let j=0;j<3;j++)curve([[18,43+j*18],[124,43+j*18]],'#e0edf3',1);
+      const signal=[[18,59],[30,59],[40,46],[48,75],[58,42],[70,63],[78,53],[89,73],[100,48],[124,59]];
+      curve(signal,blue,1.7);dot(18+106*phase,59,3,blue,.75);
+      const nodes=[[25,145],[25,164],[25,184],[70,151],[70,177],[115,165]];
       for(const a of nodes.slice(0,3))for(const b of nodes.slice(3,5))curve([a,b],'#99b7c9',1);
       for(const a of nodes.slice(3,5))curve([a,nodes[5]],'#99b7c9',1);
-      nodes.forEach((p,i)=>dot(...p,3.7,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
-      curve([[112,67],[127,67]],blue,1.4);arrow(127,67,0,blue);
-      curve([[231,67],[246,67]],blue,1.4);arrow(246,67,0,blue);
-      resultDevice(300.5,33,67,phase);
-      text('Supports clinical judgement',180,124,10,muted,'center');
+      nodes.forEach((p,i)=>dot(...p,4,Math.floor(phase*nodes.length)===i?blue:'#9bbdcc'));
+      curve([[71,98],[71,109]],blue,1.4);arrow(71,109,Math.PI/2,blue);
+      curve([[137,165],[158,165],[158,123],[184,123]],blue,1.4,[3,3]);arrow(184,123,0,blue);
+      fallbackModel(266,118,162,'display');
+      text('Screening result',266,220,11,blue,'center',600);
+      text('Supports clinical judgement',180,233,9,muted,'center');
     }
   }
   function update(now){
@@ -250,7 +233,6 @@ function technologyDemo(index,card) {
     frame=requestAnimationFrame(update);
   }
   const sync=()=>{
-    if(visible)loadWorkflow();
     if(visible&&card.dataset.active==='true'&&!reduced.matches){
       if(!frame)frame=requestAnimationFrame(update);
     }else{if(frame)cancelAnimationFrame(frame);frame=0;draw(.45);}
@@ -260,6 +242,7 @@ function technologyDemo(index,card) {
   }else visible=true;
   new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['data-active']});
   reduced.addEventListener?.('change',sync);
+  window.addEventListener('resize',sync,{passive:true});
   probe.onload=sync;display.onload=sync;
   if(index<2)probe.src=assets+'CEREBO_v37_03_sensor.webp';
   else display.src=assets+'CEREBO_v37_02_display.webp';
@@ -289,11 +272,12 @@ function prepareScenes(home) {
         const copy=element('div','bio-feature-text');copy.append(...card.childNodes);
         const list=element('ul','bio-feature-points');
         tags[i]?.forEach(label=>list.append(element('li','',label)));
-        copy.append(list,technologyDemo(i,card));
-        const slot=deviceSlot('feature-card',views[i]);
+        copy.append(list);
+        const slot=makeSlot();slot.dataset.scene='feature-card';
+        const demo=technologyDemo(i,card);slot.append(demo);
         card.classList.add('bio-feature-card');
         card.append(copy,slot);
-        entries.push({slot,section:tech,yaw:angles[i]??0,side:'right',kind:'section',scene:'feature-card',zone:'feature-'+i});
+        entries.push({slot:demo,section:tech,yaw:angles[i]??0,side:'right',kind:'section',scene:'feature-card',zone:'feature-'+i,workflowMode:i===2?'display':'probe'});
       });
       tech.replaceChildren(intro,stack);tech.classList.add('bio-scene','bio-scene-feature-stack');
       result.set(tech,entries);
@@ -421,12 +405,25 @@ export function mountJourney(root, home, showcase) {
       // Slightly enlarge only this showcase, preserving the shared anchor and glass alignment.
       width=Math.min(rect.width,520,rect.height*.88);height=width*1.25;
     } else if(entry.scene==='feature-card') {
-      width=Math.min(rect.width*.94,rect.height*.82,small?290:430);
+      const probe=entry.workflowMode==='probe';
+      width=Math.min(rect.width*(probe?.58:.51),rect.height*(probe?.92:.84),340);
       height=width*1.25;
+      if(probe){
+        // Place the real optical window at the tissue contact point, not
+        // the centre of the device's bounding box. The stage is rolled -90°.
+        const sensor=viewer?.getWorkflowTargetSensor?.()??{x:.18,y:.23};
+        const scale=width/440,dx=(sensor.x-.5)*440*scale,dy=(sensor.y-.5)*550*scale;
+        x=rect.left+rect.width*(164/360)-dy;
+        y=scrollY+rect.top+rect.height*(133/240)+dx;
+      }else{
+        x=rect.left+rect.width*.74;
+        y=scrollY+rect.top+rect.height*.49;
+      }
+      hold=Math.min(innerHeight*.22,rect.height*.46);
     } else {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
-    const roll=entry.scene==='feature-card'?-12:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
+    const roll=entry.scene==='feature-card'?(entry.workflowMode==='probe'?-90:0):entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
     return {...entry,anchorY:y,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
@@ -455,7 +452,7 @@ export function mountJourney(root, home, showcase) {
         const safeY=clamp(viewportY,safeHalf+12,Math.max(safeHalf+12,innerHeight-safeHalf-12));
         viewportY=mix(viewportY,safeY,arc);
         return {kind:'transition',x:mix(p.x,q.x,t),y:focus-innerHeight*.52+viewportY,
-          width,height,yaw:mix(p.yaw,q.yaw,t)+.16*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?4:-4)*arc,opacity:1};
+          width,height,yaw:mix(p.yaw,q.yaw,t)+.16*arc,roll:mix(p.roll,q.roll,t)+(q.x>p.x?4:-4)*arc,workflowMode:(t<.5?p:q).workflowMode??null,opacity:1};
       }
     }
     return {...points[points.length-1],y:points[points.length-1].anchorY};
@@ -514,6 +511,16 @@ export function mountJourney(root, home, showcase) {
     if(geometryDirty||scrollY!==lastScroll||lastViewport!==innerWidth+'x'+innerHeight||!target)update();
     renderMotion(now);
   }
+  workflowSensorPoint=(index,canvas)=>{
+    if(!displayed||!target||target.zone!=='feature-'+index||index===2||innerWidth<1200)return null;
+    const p=displayed,rect=canvas.getBoundingClientRect();
+    if(!rect.width||!rect.height)return null;
+    const sensor=viewer?.getWorkflowSensor?.()??{x:.26,y:.36};
+    const dx=(sensor.x-.5)*440*p.scale,dy=(sensor.y-.5)*550*p.scale;
+    const angle=p.roll*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+    const hw=Math.min(p.width/2,innerWidth/2),cx=clamp(p.x,hw,innerWidth-hw);
+    return {x:(cx+dx*c-dy*s-rect.left)*360/rect.width,y:(p.y+dx*s+dy*c-rect.top)*240/rect.height};
+  };
   function renderMotion(now) {
     if(!target||!displayed)return;
     const dt=lastFrame?Math.min(50,now-lastFrame):16.7;
@@ -566,6 +573,7 @@ export function mountJourney(root, home, showcase) {
     if(viewer&&viewerActive!==(visible)){
       viewerActive=visible;viewer.setActive(viewerActive);
     }
+    viewer?.setWorkflowMode?.(target.workflowMode??null);
     if(viewer&&(Math.abs(p.yaw-(lastYaw??Infinity))>.0005||target.zone!==lastZone)){
       viewer.setJourneyYaw?.(p.yaw,target.zone!==lastZone);lastYaw=p.yaw;
     }
@@ -609,7 +617,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-5');
+      const {createViewer}=await import('./viewer.bundle.js?v=journey-6');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
