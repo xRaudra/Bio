@@ -447,7 +447,7 @@ export function mountJourney(root, home, showcase) {
     let width=Math.min(rect.width,small?290:central?520:440), height;
     let y=scrollY+rect.top+rect.height/2;
     let x=rect.left+rect.width/2;
-    let hold=Math.min(innerHeight*.19,rect.height*.22);
+    let hold=Math.min(innerHeight*.19,rect.height*.22),focusY=null,cardTop=null,cardBottom=null;
     if(entry.kind==='hero') {
       width=Math.min(rect.width,550); height=Math.min(rect.height,width*1.25);
       hold=Math.min(innerHeight*.30,rect.height*.32);
@@ -488,12 +488,17 @@ export function mountJourney(root, home, showcase) {
         x=rect.left+rect.width*(256/360);
         y=scrollY+rect.top+rect.height*(117/252);
       }
-      hold=Math.min(innerHeight*.22,rect.height*.46);
+      // Scroll focus follows the whole card, not the model's upper anchor.
+      // Otherwise the selected card could already be in transition.
+      const card=entry.slot.closest('.bio-feature-card')?.getBoundingClientRect()||rect;
+      cardTop=scrollY+card.top;cardBottom=scrollY+card.bottom;
+      focusY=(cardTop+cardBottom)/2;
+      hold=Math.min(innerHeight*.32,card.height*.43);
     } else {
       width=Math.min(width,rect.height*.8);height=width*1.25;
     }
     const roll=entry.scene==='feature-card'?0:entry.kind!=='section'?0:entry.side==='left'?-5:entry.side==='right'?5:0;
-    return {...entry,anchorY:y,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
+    return {...entry,anchorY:y,focusY:focusY??y,cardTop,cardBottom,hold,x,width,height,roll,opacity:1,slotTop:scrollY+rect.top,slotBottom:scrollY+rect.bottom,slotWidth:rect.width,slotHeight:rect.height};
   }
   function sample(points,focus) {
     if(focus<=points[0].start)return {...points[0],y:points[0].anchorY};
@@ -528,11 +533,15 @@ export function mountJourney(root, home, showcase) {
   }
   function measure() {
     placeHero();
-    cachedPoints=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.anchorY-b.anchorY);
+    cachedPoints=ordered().map(pointFor).filter(p=>p.scene==='faq-letter'?p.width>18&&p.height>18:p.width>30&&p.height>30).sort((a,b)=>a.focusY-b.focusY);
     cachedPoints.forEach((p,i)=>{
       const prev=cachedPoints[i-1],next=cachedPoints[i+1];
-      p.start=p.anchorY-Math.min(p.hold,prev?(p.anchorY-prev.anchorY)*.30:p.hold);
-      p.end=p.anchorY+Math.min(p.hold,next?(next.anchorY-p.anchorY)*.30:p.hold);
+      p.start=p.focusY-Math.min(p.hold,prev?(p.focusY-prev.focusY)*.30:p.hold);
+      p.end=p.focusY+Math.min(p.hold,next?(next.focusY-p.focusY)*.30:p.hold);
+      if(p.scene==='feature-card'&&p.cardTop!==null){
+        const margin=Math.min(48,(p.cardBottom-p.cardTop)*.12);
+        p.start=p.cardTop+margin;p.end=p.cardBottom-margin;
+      }
     });
     // Dock the device while the compact About card is visible, rather than
     // letting its short default hold send the model through the adjacent copy.
@@ -703,7 +712,7 @@ export function mountJourney(root, home, showcase) {
       if(!probe) throw new Error('WebGL unavailable');
       probe.getExtension('WEBGL_lose_context')?.loseContext();
       host.hidden=false;
-      const {createViewer}=await import('./viewer.bundle.js?v=journey-9');
+      const {createViewer}=await import('./viewer.bundle.js?v=optical-contact-v1');
       viewer=await createViewer({section:()=>hero,media:stage,host,modelUrl:assets+'CEREBO_v37.glb',scrollMode:'journey',fitScale:.68});
       stage.dataset.state='ready';
       showcase.dataset.meetRotation='true';
